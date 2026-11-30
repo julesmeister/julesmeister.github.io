@@ -48,6 +48,26 @@ For projects using the shared timeline, feature, image-text, or text sections, d
 
 Use `{projectName}.module.css` only for genuinely project-specific visuals. Custom JSX pages should import shared layout styles and add only their unique rules; `ProjectImageViewer` provides the shared interaction styles when used. See the [Project Layout Guide](PROJECT_LAYOUT_GUIDE.md) for the schema and examples.
 
+### Technology Icons
+
+Every technology label renders through `TechIcon` in `app/components/tech-icon/`: the home grid,
+the stacking cards, the TECH STACK list on project pages, and the profile skills. One file, `tech-icons.js`, controls
+all of them, so fix an icon there and every view updates.
+
+To add or fix an icon:
+
+1. Find the brand on [Simple Icons](https://simpleicons.org). The export name is `si` plus the
+   slug with a capital first letter: Apollo GraphQL is `siApollographql`, Next.js is `siNextdotjs`.
+2. Confirm the installed version has it:
+   `node -e "import('simple-icons').then(m => console.log(!!m.siApollographql))"`
+3. Import it in `tech-icons.js` and add the lowercase label to `byName`.
+4. If no brand exists, add the lowercase label to `glyphByName` with one of the built-in glyphs:
+   `code`, `components`, `server`, `sparkles`, `chart`, `stack`, `plugin`, `grid`, `file`,
+   `cloud`, `database`.
+5. Run `npm run build`, then check the home grid, the stacking view and the project page.
+
+Unknown labels fall back to the `</>` code glyph. Very dark brand colors render in the text color.
+
 The portfolio's visual direction is inspired by [Switberto III L. Silvosa](https://www.switberto.com/).
 
 See [LICENSE](LICENSE) for licensing terms.

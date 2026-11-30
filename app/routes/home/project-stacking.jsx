@@ -4,6 +4,7 @@ import { HomeCardGlow } from '~/components/home-card-glow';
 import { deviceModels } from '~/components/model/device-models';
 import { useHydrated } from '~/hooks/useHydrated';
 import { media } from '~/utils/style';
+import { TechIcon } from "~/components/tech-icon";
 import styles from './project-stacking.module.css';
 
 // Lazy load the Model component
@@ -81,7 +82,10 @@ const StackingCard = ({ project, index, totalProjects }) => {
           <p className={styles.cardDescription}>{project.description}</p>
           <div className={styles.cardTech}>
             {project.technologies.slice(0, 4).map((tech, i) => (
-              <span key={i} className={styles.techBadge}>{tech}</span>
+              <span key={i} className={styles.techBadge}>
+                <TechIcon name={tech} className={styles.techBadgeIcon} />
+                {tech}
+              </span>
             ))}
           </div>
           <a href={project.link} className={styles.cardButton}>
