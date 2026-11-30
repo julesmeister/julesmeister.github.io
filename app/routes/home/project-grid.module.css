@@ -480,3 +480,28 @@
     margin-top: var(--spaceM);
   }
 }
+
+/* Floating phone screens on the active project card */
+@keyframes phoneScreenFloat {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -0.3deg;
+  }
+
+  50% {
+    translate: 0 -7px;
+    rotate: 0.3deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projectCard .phoneScreenshot {
+    animation: phoneScreenFloat 7s ease-in-out infinite;
+  }
+
+  .projectCard .phoneScreenshot:nth-child(2) {
+    animation-duration: 8.4s;
+    animation-delay: -3.2s;
+  }
+}

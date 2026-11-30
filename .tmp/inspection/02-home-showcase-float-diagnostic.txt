@@ -1,0 +1,3987 @@
+HOME PROJECT SHOWCASE FLOATING ANIMATION DIAGNOSTIC
+Generated: 2026-11-30 15:55:48
+Root: C:\Users\jules.leslie.s.lee\Documents\julesmeister.github.io
+
+=== 1. FILE INDEX ===
+[01] EXISTS  app\routes\home\home.jsx
+[02] EXISTS  app\routes\home\home.module.css
+[03] EXISTS  app\routes\home\project-summary.jsx
+[04] EXISTS  app\routes\home\project-summary.module.css
+[05] EXISTS  app\routes\home\project-grid.jsx
+[06] EXISTS  app\routes\home\project-stacking.jsx
+[07] EXISTS  app\routes\home\projects-data.js
+[08] EXISTS  app\hooks\use-home-page.js
+[09] EXISTS  app\utils\home-observers.js
+[10] EXISTS  app\hooks\useParallax.js
+[11] EXISTS  app\hooks\useInViewport.js
+[12] EXISTS  app\components\carousel\carousel.jsx
+[13] EXISTS  app\utils\three.js
+[14] EXISTS  app\components\model\device-models.js
+[15] EXISTS  app\components\model\index.js
+[16] EXISTS  app\components\model\model.jsx
+[17] EXISTS  app\components\model\model.module.css
+[18] EXISTS  app\components\model\model.stories.jsx
+
+=== 2. ANIMATION CALLS ALREADY IN HOME AND MODEL CODE (first 80) ===
+app\routes\home\intro.jsx:5: import { useReducedMotion } from 'framer-motion';
+app\routes\home\intro.jsx:12: const reduceMotion = useReducedMotion();
+app\routes\home\intro.module.css:138: animation: availabilityBorderRotate 6s linear infinite;
+app\routes\home\intro.module.css:149: @keyframes availabilityBorderRotate {
+app\routes\home\intro.module.css:157: animation: none;
+app\routes\home\intro.module.css:253: @keyframes introTextReveal {
+app\routes\home\intro.module.css:335: @keyframes introLine {
+app\routes\home\intro.module.css:379: @keyframes introScrollIndicator {
+app\routes\home\intro.module.css:424: animation: introScrollIndicator 2s ease infinite;
+app\routes\home\intro.module.css:449: @keyframes introMobileScrollIndicator {
+app\routes\home\profile-portrait.jsx:62: frame = requestAnimationFrame(() => {
+app\routes\home\profile.module.css:266: animation: 88s linear infinite skillMarqueeLoop;
+app\routes\home\profile.module.css:270: animation: 112s linear infinite reverse skillMarqueeLoop;
+app\routes\home\profile.module.css:306: @keyframes skillMarqueeLoop {
+app\routes\home\profile.module.css:322: animation: none;
+app\routes\home\project-grid.jsx:3: import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+app\routes\home\project-grid.jsx:163: const reduceMotion = useReducedMotion();
+app\routes\home\solar-system-background.jsx:70: let current = { x: 0, y: 0, rotation: 0 };
+app\routes\home\solar-system-background.jsx:93: rotation: maxTravel ? 15 + (x / maxTravel) * 30 : 0,
+app\routes\home\solar-system-background.jsx:102: `translate3d(${position.x}px, ${position.y}px, 0) rotate(${position.rotation}deg)`;
+app\routes\home\solar-system-background.module.css:67: animation: starTwinkle var(--twinkleDuration) ease-in-out var(--twinkleDelay) infinite;
+app\routes\home\solar-system-background.module.css:84: animation: constellationLinePulse 8s ease-in-out infinite;
+app\routes\home\solar-system-background.module.css:90: animation: constellationStarPulse 8s ease-in-out infinite;
+app\routes\home\solar-system-background.module.css:104: animation: shockwave var(--waveDuration) linear infinite;
+app\routes\home\solar-system-background.module.css:146: animation: revolve var(--period) linear infinite,
+app\routes\home\solar-system-background.module.css:178: @keyframes shockwave {
+app\routes\home\solar-system-background.module.css:198: @keyframes orbitPulse {
+app\routes\home\solar-system-background.module.css:210: @keyframes revolve {
+app\routes\home\solar-system-background.module.css:220: @keyframes constellationLinePulse {
+app\routes\home\solar-system-background.module.css:231: @keyframes constellationStarPulse {
+app\routes\home\solar-system-background.module.css:244: @keyframes starTwinkle {
+app\routes\home\solar-system-background.module.css:277: animation: none;
+app\routes\home\solar-system-background.module.css:282: animation: none;
+app\routes\home\solar-system-background.module.css:287: animation: none;
+app\routes\home\solar-system-background.module.css:292: animation: none;
+app\routes\home\tickets-skills.jsx:4: import { useReducedMotion, useSpring } from 'framer-motion';
+app\routes\home\tickets-skills.jsx:42: update(time, rotationX = 0, rotationY = 0) {
+app\routes\home\tickets-skills.jsx:50: // Add rotation influence
+app\routes\home\tickets-skills.jsx:51: const rotationInfluenceX = rotationY * 50; // Using rotationY for X movement
+app\routes\home\tickets-skills.jsx:52: const rotationInfluenceY = rotationX * 50; // Using rotationX for Y movement
+app\routes\home\tickets-skills.jsx:55: this.x = this.baseX + orbitX + rotationInfluenceX;
+app\routes\home\tickets-skills.jsx:56: this.y = this.baseY + orbitY + rotationInfluenceY;
+app\routes\home\tickets-skills.jsx:84: const reduceMotion = useReducedMotion();
+app\routes\home\tickets-skills.jsx:87: const rotationX = useSpring(0, springConfig);
+app\routes\home\tickets-skills.jsx:88: const rotationY = useSpring(0, springConfig);
+app\routes\home\tickets-skills.jsx:122: // Update and draw particles with rotation values
+app\routes\home\tickets-skills.jsx:124: particle.update(time, rotationX.get(), rotationY.get());
+app\routes\home\tickets-skills.jsx:186: const drawTicket = (x, y, text, color, rotation, scale = 1, zIndex = 0, ticketIndex) => {
+app\routes\home\tickets-skills.jsx:190: context.rotate(rotation);
+app\routes\home\tickets-skills.jsx:324: rotationX.set(position.y / 2);
+app\routes\home\tickets-skills.jsx:325: rotationY.set(position.x / 2);
+app\routes\home\tickets-skills.jsx:335: }, [isInViewport, reduceMotion, rotationX, rotationY]);
+app\routes\home\tickets-skills.jsx:340: animation = requestAnimationFrame(animate);
+app\routes\home\tickets-skills.jsx:361: //   const tangentRotation = baseAngle + Math.PI / 2;
+app\routes\home\tickets-skills.jsx:363: //   const mouseRotation = Math.atan2(
+app\routes\home\tickets-skills.jsx:364: //     rotationY.get() * Math.PI,
+app\routes\home\tickets-skills.jsx:365: //     rotationX.get() * Math.PI
+app\routes\home\tickets-skills.jsx:368: //   const finalRotation = tangentRotation + wobble + mouseRotation;
+app\routes\home\tickets-skills.jsx:376: //     finalRotation,
+app\routes\home\tickets-skills.jsx:399: //   const randomRotation = (Math.random() - 0.5) * Math.PI;
+app\routes\home\tickets-skills.jsx:406: //   drawTicket(x, y, skill, colors[index], randomRotation, randomScale, index, index);
+app\routes\home\tickets-skills.jsx:413: }, [isInViewport, reduceMotion, rotationX, rotationY, theme]);
+app\components\model\device-models.js:15: animation: ModelAnimationType.SpringUp,
+app\components\model\device-models.js:22: animation: ModelAnimationType.LaptopOpen,
+app\components\model\model.jsx:1: import { animate, useReducedMotion, useSpring } from 'framer-motion';
+app\components\model\model.jsx:50: const rotationSpringConfig = {
+app\components\model\model.jsx:87: const reduceMotion = useReducedMotion();
+app\components\model\model.jsx:88: const rotationX = useSpring(0, rotationSpringConfig);
+app\components\model\model.jsx:89: const rotationY = useSpring(0, rotationSpringConfig);
+app\components\model\model.jsx:121: camera.current.position.set(cameraPosition.x, cameraPosition.y, cameraPosition.z);
+app\components\model\model.jsx:186: fillPlane.current.position.y -= 0.00001;
+app\components\model\model.jsx:199: shadowCamera.current.rotation.x = Math.PI / 2;
+app\components\model\model.jsx:208: uniform float darkness;
+app\components\model\model.jsx:224: const unsubscribeX = rotationX.on('change', renderFrame);
+app\components\model\model.jsx:225: const unsubscribeY = rotationY.on('change', renderFrame);
+app\components\model\model.jsx:297: modelGroup.current.rotation.x = rotationX.get();
+app\components\model\model.jsx:298: modelGroup.current.rotation.y = rotationY.get();
+app\components\model\model.jsx:301: }, [blurShadow, rotationX, rotationY]);
+app\components\model\model.jsx:313: rotationY.set(position.x / 2);
+app\components\model\model.jsx:314: rotationX.set(position.y / 2);
+
+=== 3. FILE CONTENTS (first 450 lines each) ===
+
+------------------------------------------------------------
+FILE 01: app\routes\home\home.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { Icon } from '~/components/icon';
+0004: import { baseMeta } from '~/utils/meta';
+0005: import { Intro } from './intro';
+0006: import { Profile } from './profile';
+0007: import { ProjectSummary } from './project-summary';
+0008: import { ProjectGrid } from './project-grid';
+0009: import { ProjectStacking } from './project-stacking';
+0010: import { projectsData } from './projects-data';
+0011: import { useViewMode } from '~/contexts/view-context';
+0012: import { useHomePage } from '~/hooks/use-home-page';
+0013: import { Link as RouterLink } from '@remix-run/react';
+0014: import { useEffect, useRef, useState } from 'react';
+0015: import config from '~/config.json';
+0016: import { gearItems } from '~/utils/gear';
+0017: import { certificatesData } from '~/routes/certificates/certificates-data';
+0018: import styles from './home.module.css';
+0019: import projectCounterStyles from './project-counter.module.css';
+0020: 
+0021: // Prefetch draco decoader wasm
+0022: export const links = () => {
+0023:   return [
+0024:     {
+0025:       rel: 'prefetch',
+0026:       href: '/draco/draco_wasm_wrapper.js',
+0027:       as: 'script',
+0028:       type: 'text/javascript',
+0029:       importance: 'low',
+0030:     },
+0031:     {
+0032:       rel: 'prefetch',
+0033:       href: '/draco/draco_decoder.wasm',
+0034:       as: 'fetch',
+0035:       type: 'application/wasm',
+0036:       importance: 'low',
+0037:     },
+0038:   ];
+0039: };
+0040: 
+0041: export const meta = () => {
+0042:   return baseMeta({
+0043:     title: 'Developer + React',
+0044:     description: `${config.name} — Full-stack developer specializing in React, Flutter, React Native, and Salesforce. Explore my portfolio featuring modern web & mobile applications including Orbit and Chill (Next.js 15 astrology platform), Blueprint.js Flutter, and enterprise solutions. Expert in TypeScript, responsive design, and 3D web experiences.`,
+0045:   });
+0046: };
+0047: 
+0048: const ProjectCounter = ({ current, total, visible }) => (
+0049:   <div className={projectCounterStyles.counter} data-visible={visible}>
+0050:     Project {current}/{total}
+0051:   </div>
+0052: );
+0053: 
+0054: const SectionHeading = ({ id, eyebrow, title, description }) => (
+0055:   <header className={styles.sectionHeader}>
+0056:     <p className={styles.eyebrow}>{eyebrow}</p>
+0057:     <h2 id={id}>{title}</h2>
+0058:     {description && <p className={styles.sectionDescription}>{description}</p>}
+0059:   </header>
+0060: );
+0061: 
+0062: const experienceItems = [
+0063:   {
+0064:     title: 'Android Developer',
+0065:     organization: 'Accenture, Mandaluyong City',
+0066:     dates: 'July 2026 - Present',
+0067:     details: [
+0068:       'Completed hands-on Angular training through coding exercises, assessments, and application projects.',
+0069:       'Built Contact Management and Inventory Manager applications with Angular, TypeScript, Angular Material, RxJS, Signals, Reactive Forms, Routing, and JSON Server.',
+0070:       'Applied CRUD, validation, responsive layouts, route guards, lazy loading, dependency injection, and service-based architecture.',
+0071:     ],
+0072:   },
+0073:   {
+0074:     title: 'Software Developer & General Manager',
+0075:     organization: 'Serenity Pension Inn, Zamboanga City',
+0076:     dates: 'January 2019 - June 2026',
+0077:     details: [
+0078:       'Developed and maintained an internal business system with Kotlin, Firebase, and Firestore.',
+0079:       'Implemented authentication, role-based access, CRUD, PDF reporting, and sales-trend monitoring.',
+0080:       'Managed staff coordination, procurement, inventory, financial reconciliation, payroll, and sales audits.',
+0081:     ],
+0082:   },
+0083:   {
+0084:     title: 'Temporary German Language Instructor',
+0085:     organization: 'Volant Academy, Silang, Cavite',
+0086:     dates: 'September 2022 - October 2022',
+0087:     details: ['Taught German at the A1 proficiency level.'],
+0088:   },
+0089:   {
+0090:     title: 'iOS Developer Intern',
+0091:     organization: '4k Software under UKLWD LTD., Baguio City',
+0092:     dates: 'January 2016 - July 2016',
+0093:     details: [
+0094:       'Contributed to an MVP for iOS after the team shifted focus from a Laravel backend.',
+0095:     ],
+0096:   },
+0097: ];
+0098: 
+0099: const educationItems = [
+0100:   {
+0101:     title: 'Bachelor of Science in Computer Science',
+0102:     organization: 'University of the Cordilleras',
+0103:     dates: '2014 - 2016',
+0104:     details: [
+0105:       'GPA: 83.05% (2.5).',
+0106:       'Vice President, UC CITCS College Student Council (2016).',
+0107:       'Auditor, UC CITCS College Student Council (2015).',
+0108:     ],
+0109:   },
+0110: ];
+0111: 
+0112: const ResumeTimeline = ({ items }) => (
+0113:   <ol className={styles.resumeTimeline}>
+0114:     {items.map(item => (
+0115:       <li className={styles.resumeTimelineItem} key={item.title}>
+0116:         <span className={styles.resumeNode} aria-hidden="true" />
+0117:         <div>
+0118:           <p className={styles.resumeTimelineTitle}>{item.title}</p>
+0119:           <p className={styles.resumeTimelineMeta}>{item.organization}</p>
+0120:           <p className={styles.resumeTimelineMeta}>{item.dates}</p>
+0121:           <ul>
+0122:             {item.details.map(detail => <li key={detail}>{detail}</li>)}
+0123:           </ul>
+0124:         </div>
+0125:       </li>
+0126:     ))}
+0127:   </ol>
+0128: );
+0129: 
+0130: const CareerSnapshot = () => {
+0131:   const [activeTab, setActiveTab] = useState('experience');
+0132:   const mobileItems = activeTab === 'experience' ? experienceItems : educationItems;
+0133: 
+0134:   return (
+0135:     <section className={styles.section} id="career" aria-labelledby="career-title">
+0136:       <div className={styles.sectionInner}>
+0137:         <SectionHeading
+0138:           id="career-title"
+0139:           eyebrow="[ resume.log ]"
+0140:           title="Résumé snapshot"
+0141:           description="Experience and education, distilled into one concise view."
+0142:         />
+0143:         <div className={styles.resumeDesktop} data-home-magic-card>
+0144:           <HomeCardGlow />
+0145:           <div className={styles.resumeHeader}>
+0146:             <span className={styles.resumeCommandTitle}>[RESUME.LOG]</span>
+0147:             <span className={styles.resumeCommandStatus}>PROFILE / 01</span>
+0148:           </div>
+0149:           <div className={styles.resumeCommandBody}>
+0150:             <article className={`${styles.resumePanel} ${styles.resumeExperiencePanel}`}>
+0151:               <p className={styles.resumeKicker}>[experience]</p>
+0152:               <h3>Professional experience</h3>
+0153:               <ResumeTimeline items={experienceItems} />
+0154:             </article>
+0155:             <article className={`${styles.resumePanel} ${styles.resumeEducationPanel}`}>
+0156:               <p className={styles.resumeKicker}>[education]</p>
+0157:               <h3>Bachelor of Science in Computer Science</h3>
+0158:               <p className={styles.resumeEducationMeta}>
+0159:                 University of the Cordilleras<br />
+0160:                 2014 - 2016
+0161:               </p>
+0162:               <p className={styles.resumeKicker}>[academic record]</p>
+0163:               <ul className={styles.resumeEducationFocus}>
+0164:                 {educationItems[0].details.map(detail => <li key={detail}>{detail}</li>)}
+0165:               </ul>
+0166:             </article>
+0167:           </div>
+0168:         </div>
+0169:         <div className={styles.resumeMobile} data-home-magic-card>
+0170:           <HomeCardGlow />
+0171:           <div className={styles.resumeHeader}>
+0172:             <span className={styles.resumeCommandTitle}>[resume.log]</span>
+0173:             <span className={styles.resumeCommandStatus} aria-live="polite">
+0174:               {activeTab === 'experience' ? '01' : '02'} / 02
+0175:             </span>
+0176:           </div>
+0177:           <div className={styles.resumeMobileTabs} role="tablist" aria-label="Résumé sections">
+0178:             <button
+0179:               className={styles.resumeMobileTab}
+0180:               id="experience-tab"
+0181:               type="button"
+0182:               role="tab"
+0183:               aria-selected={activeTab === 'experience'}
+0184:               aria-controls="experience-panel"
+0185:               onClick={() => setActiveTab('experience')}
+0186:             >
+0187:               <span className={styles.resumeMobileTabNumber}>01</span> Experience
+0188:             </button>
+0189:             <button
+0190:               className={styles.resumeMobileTab}
+0191:               id="education-tab"
+0192:               type="button"
+0193:               role="tab"
+0194:               aria-selected={activeTab === 'education'}
+0195:               aria-controls="education-panel"
+0196:               onClick={() => setActiveTab('education')}
+0197:             >
+0198:               <span className={styles.resumeMobileTabNumber}>02</span> Education
+0199:             </button>
+0200:           </div>
+0201:           <div
+0202:             className={styles.resumeMobileContent}
+0203:             id={`${activeTab}-panel`}
+0204:             role="tabpanel"
+0205:             aria-labelledby={`${activeTab}-tab`}
+0206:             tabIndex={0}
+0207:           >
+0208:             <ResumeTimeline items={mobileItems} />
+0209:           </div>
+0210:         </div>
+0211:       </div>
+0212:     </section>
+0213:   );
+0214: };
+0215: 
+0216: const CertificationsSnapshot = () => (
+0217:   <section className={styles.section} id="certificates" aria-labelledby="certificates-title">
+0218:     <div className={styles.sectionInner}>
+0219:       <SectionHeading
+0220:         id="certificates-title"
+0221:         eyebrow="[Learning / credentials]"
+0222:         title="Certificates"
+0223:         description={`${certificatesData.length} course entries across software development and creative tools.`}
+0224:       />
+0225:       <div className={styles.credentialList}>
+0226:         {certificatesData.map(({ title, issuer, date, documents }) => (
+0227:           <article className={styles.credential} key={title}>
+0228:             <p className={styles.entryLabel}>
+0229:               {issuer ? [issuer, date].filter(Boolean).join(' / ') : `${documents.length} module certificates`}
+0230:             </p>
+0231:             <h3>{title}</h3>
+0232:           </article>
+0233:         ))}
+0234:       </div>
+0235:       <RouterLink className={styles.textLink} to="/certificates">
+0236:         View all {certificatesData.length} certificate entries <span aria-hidden="true">&#8599;</span>
+0237:       </RouterLink>
+0238:     </div>
+0239:   </section>
+0240: );
+0241: 
+0242: const GearSnapshot = () => {
+0243:   return (
+0244:     <section className={styles.section} id="gear" aria-labelledby="gear-title">
+0245:       <div className={styles.sectionInner}>
+0246:         <SectionHeading
+0247:           id="gear-title"
+0248:           eyebrow="[Tools / setup]"
+0249:           title="Gear"
+0250:           description="The hardware and everyday tools behind my work."
+0251:         />
+0252:         <dl className={styles.gearGrid}>
+0253:           {gearItems.map(({ label, value }) => (
+0254:             <div key={label}>
+0255:               <dt>{label}</dt>
+0256:               <dd>{value}</dd>
+0257:             </div>
+0258:           ))}
+0259:         </dl>
+0260:         <RouterLink className={styles.textLink} to="/uses">
+0261:           View the full setup <span aria-hidden="true">&#8599;</span>
+0262:         </RouterLink>
+0263:       </div>
+0264:     </section>
+0265:   );
+0266: };
+0267: 
+0268: const ActivitySnapshot = () => (
+0269:   <section className={styles.section} id="activity" aria-labelledby="activity-title">
+0270:     <div className={styles.sectionInner}>
+0271:       <SectionHeading
+0272:         id="activity-title"
+0273:           eyebrow="[Notes / open source]"
+0274:         title="Writing and code"
+0275:         description="Thoughts from the build process and the projects behind it."
+0276:       />
+0277:       <div className={styles.activityGrid}>
+0278:         <RouterLink
+0279:           className={styles.activityLink}
+0280:           data-cut-corner="top-right"
+0281:           data-home-magic-card
+0282:           to="/articles"
+0283:         >
+0284:           <span className={styles.entryLabel}>Articles</span>
+0285:           <span className={styles.activityTitle}>Read notes on learning, work, and building</span>
+0286:           <span aria-hidden="true" className={styles.activityArrow}>&#8599;</span>
+0287:           <HomeCardGlow />
+0288:         </RouterLink>
+0289:         <a
+0290:           className={styles.activityLink}
+0291:           data-cut-corner="top-right"
+0292:           data-home-magic-card
+0293:           href={`https://github.com/${config.github}`}
+0294:           target="_blank"
+0295:           rel="noopener noreferrer"
+0296:         >
+0297:           <span className={styles.entryLabel}>GitHub</span>
+0298:           <span className={styles.activityTitle}>Explore my public repositories</span>
+0299:           <span aria-hidden="true" className={styles.activityArrow}>&#8599;</span>
+0300:           <HomeCardGlow />
+0301:         </a>
+0302:       </div>
+0303:     </div>
+0304:   </section>
+0305: );
+0306: 
+0307: const ContactSnapshot = () => (
+0308:   <section className={styles.contact} id="contact" aria-labelledby="contact-title">
+0309:     <div className={styles.contactInner}>
+0310:       <h2 id="contact-title">Let&apos;s connect</h2>
+0311:       <p className={styles.contactDescription}>
+0312:         For project opportunities, collaboration, or a conversation about my work, reach me here.
+0313:       </p>
+0314:       <ul className={styles.socialLinks} aria-label="Social profiles">
+0315:         <li className={styles.socialItem}>
+0316:           <a
+0317:             className={styles.socialLink}
+0318:             data-social="github"
+0319:             href={`https://github.com/${config.github}`}
+0320:             target="_blank"
+0321:             rel="noopener noreferrer"
+0322:             aria-label="Open GitHub profile"
+0323:           >
+0324:             <Icon icon="github" size={20} />
+0325:           </a>
+0326:           <span className={styles.socialTooltip} aria-hidden="true">GitHub</span>
+0327:         </li>
+0328:         <li className={styles.socialItem}>
+0329:           <a
+0330:             className={styles.socialLink}
+0331:             data-social="linkedin"
+0332:             href={`https://www.linkedin.com/in/${config.linkedin}`}
+0333:             target="_blank"
+0334:             rel="noopener noreferrer"
+0335:             aria-label="Open LinkedIn profile"
+0336:           >
+0337:             <Icon icon="linkedin" size={20} />
+0338:           </a>
+0339:           <span className={styles.socialTooltip} aria-hidden="true">LinkedIn</span>
+0340:         </li>
+0341:       </ul>
+0342:     </div>
+0343:   </section>
+0344: );
+0345: 
+0346: export const Home = () => {
+0347:   const { viewMode } = useViewMode();
+0348:   const homeRef = useRef(null);
+0349: 
+0350:   console.log('VIEW MODE:', viewMode);
+0351:   console.log('PROJECT COUNT:', projectsData.length);
+0352:   console.log(
+0353:     'PROJECTS:',
+0354:     projectsData.map(project => project.id)
+0355:   );
+0356: 
+0357:   useEffect(() => {
+0358:     const home = homeRef.current;
+0359:     if (!home) return undefined;
+0360: 
+0361:     let activeCard = null;
+0362: 
+0363:     const findCard = target =>
+0364:       target instanceof Element ? target.closest('[data-home-magic-card]') : null;
+0365: 
+0366:     const clearCard = card => {
+0367:       card.style.setProperty('--home-card-glow-opacity', '0');
+0368:       if (activeCard === card) activeCard = null;
+0369:     };
+0370: 
+0371:     const handlePointerMove = event => {
+0372:       if (event.pointerType === 'touch') return;
+0373: 
+0374:       const card = findCard(event.target);
+0375:       if (!card || !home.contains(card)) {
+0376:         if (activeCard) clearCard(activeCard);
+0377:         return;
+0378:       }
+0379: 
+0380:       if (activeCard && activeCard !== card) clearCard(activeCard);
+0381: 
+0382:       const bounds = card.getBoundingClientRect();
+0383:       card.style.setProperty('--home-card-glow-x', `${event.clientX - bounds.left}px`);
+0384:       card.style.setProperty('--home-card-glow-y', `${event.clientY - bounds.top}px`);
+0385:       card.style.setProperty('--home-card-glow-opacity', '1');
+0386:       activeCard = card;
+0387:     };
+0388: 
+0389:     const handlePointerOut = event => {
+0390:       const card = findCard(event.target);
+0391:       if (card && !card.contains(event.relatedTarget)) clearCard(card);
+0392:     };
+0393: 
+0394:     home.addEventListener('pointermove', handlePointerMove, { passive: true });
+0395:     home.addEventListener('pointerout', handlePointerOut, { passive: true });
+0396: 
+0397:     return () => {
+0398:       home.removeEventListener('pointermove', handlePointerMove);
+0399:       home.removeEventListener('pointerout', handlePointerOut);
+0400:     };
+0401:   }, []);
+0402:   
+0403:   const {
+0404:     visibleSections,
+0405:     currentProject,
+0406:     intro,
+0407:     details,
+0408:     projectRefs
+0409:   } = useHomePage(projectsData.length);
+0410: 
+0411:   return (
+0412:     <div className={styles.home} ref={homeRef}>
+0413:       <ProjectCounter current={currentProject} total={projectsData.length} visible={currentProject > 0} />
+0414:       <Intro id="intro" index={0} sectionRef={intro} />
+0415: 
+0416:       {viewMode === 'stacking' && (
+0417:         <ProjectStacking projects={projectsData} />
+0418:       )}
+0419:       {viewMode === 'scroll' &&
+0420:         projectsData.map((project, index) => (
+0421:           <ProjectSummary
+0422:             key={project.id}
+0423:             id={`project-${index + 1}`}
+0424:             sectionRef={projectRefs[index]}
+0425:             visible={visibleSections.includes(projectRefs[index].current)}
+0426:             index={index + 1}
+0427:             title={project.title}
+0428:             description={project.description}
+0429:             buttonText="View project"
+0430:             buttonLink={project.link}
+0431:             model={{
+0432:               type: project.scrollView.modelType,
+0433:               alt: project.scrollView.alt,
+0434:               textures: project.scrollView.textures,
+0435:             }}
+0436:           />
+0437:         ))}
+0438:       {viewMode === 'grid' && <ProjectGrid projects={projectsData} />}
+0439: 
+0440:       <Profile
+0441:         sectionRef={details}
+0442:         visible={visibleSections.includes(details.current)}
+0443:         id="details"
+0444:       />
+0445:       <CareerSnapshot />
+0446:       <CertificationsSnapshot />
+0447:       <GearSnapshot />
+0448:       <ActivitySnapshot />
+0449:       <ContactSnapshot />
+0450:       <Footer />
+[TRUNCATED: 453 lines total]
+
+------------------------------------------------------------
+FILE 02: app\routes\home\home.module.css
+------------------------------------------------------------
+0001: .home {
+0002:   --background: #11100f;
+0003:   --backgroundLight: #1b1a18;
+0004:   --primary: #a8e063;
+0005:   --accent: #a8e063;
+0006:   --text: #f1f0ec;
+0007:   --textTitle: #f1f0ec;
+0008:   --textBody: #c9c6c0;
+0009:   --textLight: #a19e97;
+0010: 
+0011:   color: var(--textBody);
+0012:   background: var(--background);
+0013:   font-family: var(--monoFontStack);
+0014:   overflow-x: hidden;
+0015: }
+0016: 
+0017: :global(body[data-theme='light']) .home {
+0018:   --background: #f4f6f2;
+0019:   --backgroundLight: #ffffff;
+0020:   --primary: #4d742d;
+0021:   --accent: #4d742d;
+0022:   --text: #1c241c;
+0023:   --textTitle: #182019;
+0024:   --textBody: #414b41;
+0025:   --textLight: #626e62;
+0026: }
+0027: 
+0028: .section {
+0029:   padding: var(--space5XL) var(--spaceOuter);
+0030:   border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0031: 
+0032:   @media (--mediaTablet) {
+0033:     padding-block: var(--space4XL);
+0034:   }
+0035: }
+0036: 
+0037: .sectionInner {
+0038:   max-width: 1160px;
+0039:   margin: 0 auto;
+0040: }
+0041: 
+0042: .sectionHeader {
+0043:   max-width: 680px;
+0044:   margin-bottom: var(--space3XL);
+0045: 
+0046:   & h2 {
+0047:     margin: 0;
+0048:     color: var(--textTitle);
+0049:     font-family: var(--fontStack);
+0050:     font-size: var(--fontSizeH2);
+0051:     line-height: var(--lineHeightTitle);
+0052:   }
+0053: 
+0054:   @media (--mediaMobile) {
+0055:     margin-bottom: var(--space2XL);
+0056: 
+0057:     & h2 {
+0058:       font-size: var(--fontSizeH3);
+0059:     }
+0060:   }
+0061: }
+0062: 
+0063: .eyebrow,
+0064: .entryLabel {
+0065:   margin: 0 0 var(--spaceM);
+0066:   color: var(--accent);
+0067:   font-size: var(--fontSizeBodyXS);
+0068:   text-transform: uppercase;
+0069: }
+0070: 
+0071: .sectionDescription {
+0072:   max-width: 560px;
+0073:   margin: var(--spaceM) 0 0;
+0074:   color: var(--textBody);
+0075:   font-size: var(--fontSizeBodyS);
+0076:   line-height: var(--lineHeightBody);
+0077: }
+0078: 
+0079: .snapshotGrid {
+0080:   display: grid;
+0081:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0082:   gap: var(--spaceL);
+0083: 
+0084:   @media (--mediaTablet) {
+0085:     grid-template-columns: minmax(0, 1fr);
+0086:   }
+0087: }
+0088: 
+0089: .resumePanel {
+0090:   height: min(70vh, 36rem);
+0091:   min-height: min(24rem, 70vh);
+0092:   display: flex;
+0093:   flex-direction: column;
+0094:   border: 1px solid color-mix(in lab, var(--text) 22%, transparent);
+0095:   background: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0096:   overflow: hidden;
+0097: }
+0098: 
+0099: .resumeHeader {
+0100:   min-height: 42px;
+0101:   padding: 0 var(--spaceL);
+0102:   display: flex;
+0103:   align-items: center;
+0104:   justify-content: space-between;
+0105:   gap: var(--spaceM);
+0106:   border-bottom: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0107:   min-height: 48px;
+0108:   display: inline-flex;
+0109:   align-items: center;
+0110:   gap: var(--spaceS);
+0111:   padding: 0 var(--spaceL);
+0112:   border: 0;
+0113:   border-bottom: 2px solid transparent;
+0114:   background: transparent;
+0115:   color: var(--textLight);
+0116:   font: inherit;
+0117:   font-size: var(--fontSizeBodyS);
+0118:   cursor: pointer;
+0119: 
+0120:   & span {
+0121:     color: var(--accent);
+0122:     font-size: var(--fontSizeBodyXS);
+0123:   }
+0124: 
+0125:   &[aria-selected='true'] {
+0126:     border-bottom-color: var(--accent);
+0127:     color: var(--textTitle);
+0128:   }
+0129: 
+0130:   &:focus-visible {
+0131:     outline-color: var(--accent);
+0132:     outline-offset: -3px;
+0133:   }
+0134: }
+0135: 
+0136: .resumeTimeline {
+0137:   min-height: 0;
+0138:   flex: 1 1 auto;
+0139:   padding: 0 var(--spaceL);
+0140:   overflow-y: auto;
+0141:   overscroll-behavior: contain;
+0142:   scrollbar-width: thin;
+0143:   scrollbar-color: color-mix(in lab, var(--text) 28%, transparent) transparent;
+0144: }
+0145: 
+0146: .resumeEntry {
+0147:   display: grid;
+0148:   grid-template-columns: 36px minmax(0, 1fr);
+0149:   align-items: start;
+0150:   column-gap: var(--spaceM);
+0151:   padding: var(--spaceL) 0;
+0152:   border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0153: 
+0154:   &:last-child {
+0155:     border-bottom: 0;
+0156:   }
+0157: 
+0158:   & ul {
+0159:     grid-column: 2;
+0160:     margin: var(--spaceS) 0 0;
+0161:     padding-left: var(--spaceL);
+0162:     color: var(--textBody);
+0163:     font-size: var(--fontSizeBodyS);
+0164:     line-height: var(--lineHeightBody);
+0165:   }
+0166: 
+0167:   & li + li {
+0168:     margin-top: var(--spaceXS);
+0169:   }
+0170: }
+0171: 
+0172: .resumeNode {
+0173:   grid-row: span 3;
+0174:   padding-top: 2px;
+0175:   color: var(--accent);
+0176:   font-size: var(--fontSizeBodyXS);
+0177: }
+0178: 
+0179: .resumeEntryHeading {
+0180:   display: flex;
+0181:   align-items: baseline;
+0182:   justify-content: space-between;
+0183:   gap: var(--spaceM);
+0184: 
+0185:   & h3 {
+0186:     margin: 0;
+0187:     color: var(--textTitle);
+0188:     font-family: var(--fontStack);
+0189:     font-size: var(--fontSizeH5);
+0190:     line-height: var(--lineHeightTitle);
+0191:   }
+0192: 
+0193:   & time {
+0194:     flex: 0 0 auto;
+0195:     color: var(--textLight);
+0196:     font-size: var(--fontSizeBodyXS);
+0197:   }
+0198: 
+0199:   @media (--mediaMobile) {
+0200:     align-items: flex-start;
+0201:     flex-direction: column;
+0202:     gap: var(--spaceXS);
+0203:   }
+0204: }
+0205: 
+0206: .resumeOrganization {
+0207:   grid-column: 2;
+0208:   margin: var(--spaceS) 0 0;
+0209:   color: var(--textLight);
+0210:   font-size: var(--fontSizeBodyS);
+0211: }
+0212: 
+0213: .resumeDesktop,
+0214: .resumeMobile {
+0215:   height: min(70vh, 36rem);
+0216:   min-height: min(24rem, 70vh);
+0217:   border: 1px solid color-mix(in lab, var(--text) 22%, transparent);
+0218:   border-radius: 4px;
+0219:   background: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0220:   overflow: hidden;
+0221: }
+0222: 
+0223: .resumeDesktop {
+0224:   display: flex;
+0225:   flex-direction: column;
+0226: }
+0227: 
+0228: .resumeCommandTitle {
+0229:   color: var(--textTitle);
+0230:   font-size: var(--fontSizeBodyXS);
+0231:   font-weight: var(--fontWeightMedium);
+0232: }
+0233: 
+0234: .resumeCommandStatus {
+0235:   display: flex;
+0236:   justify-content: flex-end;
+0237:   color: var(--textLight);
+0238:   font-size: var(--fontSizeBodyXS);
+0239:   text-transform: uppercase;
+0240: }
+0241: 
+0242: .resumeCommandBody {
+0243:   min-height: 0;
+0244:   flex: 1;
+0245:   display: grid;
+0246:   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+0247:   align-items: stretch;
+0248: }
+0249: 
+0250: .resumePanel {
+0251:   height: 100%;
+0252:   min-width: 0;
+0253:   min-height: 0;
+0254:   padding: clamp(0.9rem, 1.8vw, 1.25rem) clamp(1rem, 2.2vw, 1.35rem);
+0255:   position: relative;
+0256:   isolation: isolate;
+0257:   overflow: hidden;
+0258:   background: transparent;
+0259:   border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0260:   transition: border-color 0.22s ease, background-color 0.22s ease,
+0261:     box-shadow 0.22s ease;
+0262: 
+0263:   &::before {
+0264:     content: '';
+0265:     position: absolute;
+0266:     inset: 0;
+0267:     z-index: 0;
+0268:     border-radius: inherit;
+0269:     background: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0270:     box-shadow: inset 0 0 0 1px color-mix(in lab, var(--text) 12%, transparent);
+0271:     pointer-events: none;
+0272:     transition: background-color 0.22s ease, box-shadow 0.22s ease;
+0273:   }
+0274: 
+0275:   & > * {
+0276:     position: relative;
+0277:     z-index: 1;
+0278:   }
+0279: 
+0280:   &:hover {
+0281:     border-color: color-mix(in lab, var(--text) 34%, transparent);
+0282:   }
+0283: 
+0284:   &:hover::before {
+0285:     background: color-mix(in lab, var(--backgroundLight) 90%, var(--text));
+0286:     box-shadow: inset 0 0 0 1px color-mix(in lab, var(--text) 22%, transparent),
+0287:       inset 0 1px 0 color-mix(in lab, var(--text) 26%, transparent);
+0288:   }
+0289: }
+0290: 
+0291: .resumeExperiencePanel {
+0292:   grid-column: 1;
+0293:   border-right: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0294: }
+0295: 
+0296: .resumeEducationPanel {
+0297:   grid-column: 2;
+0298: }
+0299: 
+0300: .resumeKicker {
+0301:   margin: 0 0 var(--spaceS);
+0302:   color: var(--textLight);
+0303:   font-size: var(--fontSizeBodyXS);
+0304: }
+0305: 
+0306: .resumePanel h3 {
+0307:   max-width: 28ch;
+0308:   margin: 0.25rem 0 0;
+0309:   color: var(--textTitle);
+0310:   font-family: var(--fontStack);
+0311:   font-size: var(--fontSizeH5);
+0312:   line-height: 1.35;
+0313: }
+0314: 
+0315: .resumeEducationPanel h3 {
+0316:   max-width: 24ch;
+0317: }
+0318: 
+0319: .resumeEducationMeta {
+0320:   margin: var(--spaceM) 0;
+0321:   padding-block: var(--spaceM);
+0322:   border-block: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0323:   color: var(--textBody);
+0324:   font-size: var(--fontSizeBodyXS);
+0325:   line-height: var(--lineHeightBody);
+0326: }
+0327: 
+0328: .resumeEducationFocus {
+0329:   margin: var(--spaceS) 0 0;
+0330:   padding-left: var(--spaceL);
+0331:   color: var(--textBody);
+0332:   font-size: var(--fontSizeBodyS);
+0333:   line-height: var(--lineHeightBody);
+0334: 
+0335:   & li + li {
+0336:     margin-top: var(--spaceS);
+0337:   }
+0338: }
+0339: 
+0340: .resumeTimeline {
+0341:   display: grid;
+0342:   gap: 0;
+0343:   margin: 1rem 0 0;
+0344:   padding: 0 0 0 0.5rem;
+0345:   list-style: none;
+0346:   position: relative;
+0347:   overflow: visible;
+0348: 
+0349: }
+0350: 
+0351: .resumePanel .resumeTimeline {
+0352:   min-height: 0;
+0353:   flex: 1 1 auto;
+0354:   overflow-y: auto;
+0355:   overscroll-behavior: contain;
+0356:   scrollbar-width: thin;
+0357:   scrollbar-color: color-mix(in lab, var(--text) 28%, transparent) transparent;
+0358: }
+0359: 
+0360: .resumeTimelineItem {
+0361:   min-width: 0;
+0362:   padding: 0 0 1.4rem 1.05rem;
+0363:   position: relative;
+0364:   border-left: 1px solid color-mix(in lab, var(--text) 34%, transparent);
+0365:   transition: border-left-color 0.18s ease;
+0366: 
+0367:   &:hover {
+0368:     border-left-color: var(--accent);
+0369:   }
+0370: 
+0371:   & ul {
+0372:     margin: var(--spaceS) 0 0;
+0373:     padding-left: var(--spaceL);
+0374:     color: var(--textBody);
+0375:     font-size: var(--fontSizeBodyXS);
+0376:     line-height: var(--lineHeightBody);
+0377:   }
+0378: 
+0379:   & li + li {
+0380:     margin-top: var(--spaceXS);
+0381:   }
+0382: }
+0383: 
+0384: .resumeNode {
+0385:   width: 0.6rem;
+0386:   height: 0.6rem;
+0387:   position: absolute;
+0388:   top: 0.2rem;
+0389:   left: -0.32rem;
+0390:   z-index: 1;
+0391:   border: 1px solid var(--accent);
+0392:   border-radius: 50%;
+0393:   background: var(--backgroundLight);
+0394:   box-shadow: 0 0 0 0.18rem var(--backgroundLight);
+0395: }
+0396: 
+0397: .resumeTimelineTitle {
+0398:   margin: 0;
+0399:   color: var(--textTitle);
+0400:   font-size: var(--fontSizeBodyS);
+0401:   font-weight: var(--fontWeightMedium);
+0402:   line-height: 1.35;
+0403: }
+0404: 
+0405: .resumeTimelineMeta {
+0406:   margin: 0.12rem 0 0;
+0407:   color: var(--textLight);
+0408:   font-size: var(--fontSizeBodyXS);
+0409:   line-height: 1.4;
+0410: }
+0411: 
+0412: .resumeMobile {
+0413:   display: none;
+0414:   flex-direction: column;
+0415: }
+0416: 
+0417: .resumeMobileTabs {
+0418:   min-width: 0;
+0419:   margin: 0.65rem 0.8rem;
+0420:   padding: 0.2rem;
+0421:   display: grid;
+0422:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0423:   gap: 0.2rem;
+0424:   border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0425:   background: var(--backgroundLight);
+0426: }
+0427: 
+0428: .resumeMobileTab {
+0429:   min-width: 0;
+0430:   min-height: 2.5rem;
+0431:   padding: 0.35rem 0.2rem 0.45rem;
+0432:   display: inline-flex;
+0433:   align-items: center;
+0434:   justify-content: center;
+0435:   gap: 0.25rem;
+0436:   border: 0;
+0437:   border-radius: 3px;
+0438:   background: transparent;
+0439:   color: var(--textLight);
+0440:   font: inherit;
+0441:   font-size: var(--fontSizeBodyXS);
+0442:   font-weight: var(--fontWeightMedium);
+0443:   cursor: pointer;
+0444: 
+0445:   &[aria-selected='true'] {
+0446:     background: color-mix(in lab, var(--text) 8%, var(--backgroundLight));
+0447:     color: var(--textTitle);
+0448:   }
+0449: 
+0450:   &:focus-visible {
+[TRUNCATED: 789 lines total]
+
+------------------------------------------------------------
+FILE 03: app\routes\home\project-summary.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { Divider } from '~/components/divider';
+0004: import { Heading } from '~/components/heading';
+0005: import { deviceModels } from '~/components/model/device-models';
+0006: import { Section } from '~/components/section';
+0007: import { Text } from '~/components/text';
+0008: import { useTheme } from '~/components/theme-provider';
+0009: import { Transition } from '~/components/transition';
+0010: import { Loader } from '~/components/loader';
+0011: import { useWindowSize } from '~/hooks';
+0012: import { Suspense, lazy, useState } from 'react';
+0013: import { cssProps, media } from '~/utils/style';
+0014: import { useHydrated } from '~/hooks/useHydrated';
+0015: import katakana from './katakana.svg';
+0016: import styles from './project-summary.module.css';
+0017: 
+0018: const Model = lazy(() =>
+0019:   import('~/components/model').then(module => ({ default: module.Model }))
+0020: );
+0021: 
+0022: export function ProjectSummary({
+0023:   id,
+0024:   visible: sectionVisible,
+0025:   sectionRef,
+0026:   index,
+0027:   title,
+0028:   description,
+0029:   model,
+0030:   buttonText,
+0031:   buttonLink,
+0032:   alternate,
+0033:   ...rest
+0034: }) {
+0035:   const [focused, setFocused] = useState(false);
+0036:   const [modelLoaded, setModelLoaded] = useState(false);
+0037:   const { theme } = useTheme();
+0038:   const { width } = useWindowSize();
+0039:   const isHydrated = useHydrated();
+0040:   const titleId = `${id}-title`;
+0041:   const isMobile = width <= media.tablet;
+0042:   const svgOpacity = theme === 'light' ? 0.7 : 1;
+0043:   const indexText = index < 10 ? `0${index}` : index;
+0044:   const phoneSizes = `(max-width: ${media.tablet}px) 30vw, 20vw`;
+0045:   const laptopSizes = `(max-width: ${media.tablet}px) 80vw, 40vw`;
+0046: 
+0047:   function handleModelLoad() {
+0048:     setModelLoaded(true);
+0049:   }
+0050: 
+0051:   function renderKatakana(device, visible) {
+0052:     return (
+0053:       <svg
+0054:         type="project"
+0055:         data-visible={visible && modelLoaded}
+0056:         data-light={theme === 'light'}
+0057:         style={cssProps({ opacity: svgOpacity })}
+0058:         className={styles.svg}
+0059:         data-device={device}
+0060:         viewBox="0 0 751 136"
+0061:       >
+0062:         <use href={`${katakana}#katakana-project`} />
+0063:       </svg>
+0064:     );
+0065:   }
+0066: 
+0067:   function renderDetails(visible) {
+0068:     return (
+0069:       <div className={styles.details}>
+0070:         <div aria-hidden className={styles.index}>
+0071:           <Divider
+0072:             notchWidth="64px"
+0073:             notchHeight="8px"
+0074:             collapsed={!visible}
+0075:             collapseDelay={1000}
+0076:           />
+0077:           <span className={styles.indexNumber} data-visible={visible}>
+0078:             {indexText}
+0079:           </span>
+0080:         </div>
+0081:         <Heading
+0082:           level={3}
+0083:           as="h2"
+0084:           className={styles.title}
+0085:           data-visible={visible}
+0086:           id={titleId}
+0087:         >
+0088:           {title}
+0089:         </Heading>
+0090:         <Text className={styles.description} data-visible={visible} as="p">
+0091:           {description}
+0092:         </Text>
+0093:         <div className={styles.button} data-visible={visible}>
+0094:           <Button iconHoverShift href={buttonLink} iconEnd="arrow-right">
+0095:             {buttonText}
+0096:           </Button>
+0097:         </div>
+0098:       </div>
+0099:     );
+0100:   }
+0101: 
+0102:   function renderPreview(visible) {
+0103:     return (
+0104:       <div className={styles.preview} data-home-magic-card>
+0105:         <HomeCardGlow />
+0106:         {model.type === 'laptop' && (
+0107:           <>
+0108:             {renderKatakana('laptop', visible)}
+0109:             <div className={styles.model} data-device="laptop">
+0110:               {!modelLoaded && (
+0111:                 <Loader center className={styles.loader} data-visible={visible} />
+0112:               )}
+0113:               {isHydrated && visible && (
+0114:                 <Suspense>
+0115:                   <Model
+0116:                     alt={model.alt}
+0117:                     cameraPosition={{ x: 0, y: 0, z: 8 }}
+0118:                     showDelay={700}
+0119:                     onLoad={handleModelLoad}
+0120:                     show={visible}
+0121:                     models={[
+0122:                       {
+0123:                         ...deviceModels.laptop,
+0124:                         texture: {
+0125:                           ...model.textures[0],
+0126:                           sizes: laptopSizes,
+0127:                         },
+0128:                       },
+0129:                     ]}
+0130:                   />
+0131:                 </Suspense>
+0132:               )}
+0133:             </div>
+0134:           </>
+0135:         )}
+0136:         {model.type === 'phone' && (
+0137:           <>
+0138:             {renderKatakana('phone', visible)}
+0139:             <div className={styles.model} data-device="phone">
+0140:               {!modelLoaded && (
+0141:                 <Loader center className={styles.loader} data-visible={visible} />
+0142:               )}
+0143:               {isHydrated && visible && (
+0144:                 <Suspense>
+0145:                   <Model
+0146:                     alt={model.alt}
+0147:                     cameraPosition={{ x: 0, y: 0, z: 11.5 }}
+0148:                     showDelay={300}
+0149:                     onLoad={handleModelLoad}
+0150:                     show={visible}
+0151:                     models={[
+0152:                       {
+0153:                         ...deviceModels.phone,
+0154:                         position: { x: -0.6, y: 1.1, z: 0 },
+0155:                         texture: {
+0156:                           ...model.textures[0],
+0157:                           sizes: phoneSizes,
+0158:                         },
+0159:                       },
+0160:                       {
+0161:                         ...deviceModels.phone,
+0162:                         position: { x: 0.6, y: -0.5, z: 0.3 },
+0163:                         texture: {
+0164:                           ...model.textures[1],
+0165:                           sizes: phoneSizes,
+0166:                         },
+0167:                       },
+0168:                     ]}
+0169:                   />
+0170:                 </Suspense>
+0171:               )}
+0172:             </div>
+0173:           </>
+0174:         )}
+0175:       </div>
+0176:     );
+0177:   }
+0178: 
+0179:   return (
+0180:     <Section
+0181:       className={styles.summary}
+0182:       data-alternate={alternate}
+0183:       data-first={index === 1}
+0184:       onFocus={() => setFocused(true)}
+0185:       onBlur={() => setFocused(false)}
+0186:       as="section"
+0187:       aria-labelledby={titleId}
+0188:       ref={sectionRef}
+0189:       id={id}
+0190:       tabIndex={-1}
+0191:       {...rest}
+0192:     >
+0193:       <div className={styles.content}>
+0194:         <Transition in={sectionVisible || focused}>
+0195:           {({ visible }) => (
+0196:             <>
+0197:               {!alternate && !isMobile && (
+0198:                 <>
+0199:                   {renderDetails(visible)}
+0200:                   {renderPreview(visible)}
+0201:                 </>
+0202:               )}
+0203:               {(alternate || isMobile) && (
+0204:                 <>
+0205:                   {renderPreview(visible)}
+0206:                   {renderDetails(visible)}
+0207:                 </>
+0208:               )}
+0209:             </>
+0210:           )}
+0211:         </Transition>
+0212:       </div>
+0213:     </Section>
+0214:   );
+0215: }
+0216: 
+
+------------------------------------------------------------
+FILE 04: app\routes\home\project-summary.module.css
+------------------------------------------------------------
+0001: .summary {
+0002:   height: 100vh;
+0003:   width: 100%;
+0004:   max-height: 1080px;
+0005:   padding-bottom: var(--spaceL);
+0006:   margin: 120px 0;
+0007:   position: relative;
+0008:   display: flex;
+0009:   align-items: center;
+0010:   justify-content: center;
+0011: 
+0012:   @media (--mediaDesktop) {
+0013:     margin: var(--space2XL) 0;
+0014:   }
+0015: 
+0016:   @media (--mediaTablet) {
+0017:     height: auto;
+0018:     margin: var(--space3XL) 0;
+0019:   }
+0020: 
+0021:   @media (--mediaMobile) {
+0022:     padding-bottom: var(--space4XL);
+0023:     margin-bottom: 0;
+0024:   }
+0025: 
+0026:   &[data-first='true'] {
+0027:     margin-top: 0;
+0028: 
+0029:     @media (--mediaTablet) {
+0030:       margin-top: 0;
+0031:     }
+0032:   }
+0033: }
+0034: 
+0035: .content {
+0036:   --textColumnWidth: 36%;
+0037: 
+0038:   width: 100%;
+0039:   max-width: var(--maxWidthL);
+0040:   align-items: center;
+0041:   justify-content: center;
+0042:   display: grid;
+0043:   grid-template-columns: var(--textColumnWidth) 1fr;
+0044:   grid-column-gap: var(--space2XL);
+0045: 
+0046:   .summary[data-alternate='true'] & {
+0047:     grid-template-columns: 1fr var(--textColumnWidth);
+0048:   }
+0049: 
+0050:   @media (--mediaLaptop) {
+0051:     --textColumnWidth: 40%;
+0052:   }
+0053: 
+0054:   @media (--mediaTablet) {
+0055:     .summary[data-alternate='true'] & {
+0056:       grid-template-columns: 100%;
+0057:     }
+0058: 
+0059:     grid-template-columns: 100%;
+0060:     flex-direction: column-reverse;
+0061:     height: auto;
+0062:   }
+0063: }
+0064: 
+0065: .details {
+0066:   z-index: var(--zIndex1);
+0067:   position: relative;
+0068: 
+0069:   @media (--mediaTablet) {
+0070:     flex: 0 0 auto;
+0071:     max-width: 410px;
+0072:     grid-row: 2;
+0073:     grid-column: 1;
+0074:     justify-self: center;
+0075:   }
+0076: }
+0077: 
+0078: .preview {
+0079:   position: relative;
+0080:   display: flex;
+0081:   align-items: center;
+0082:   justify-self: center;
+0083:   justify-content: center;
+0084:   height: 100%;
+0085:   width: 100%;
+0086: }
+0087: 
+0088: .model {
+0089:   --width: 180%;
+0090:   --aspectRatio: 12 / 10;
+0091: 
+0092:   min-width: var(--width);
+0093:   aspect-ratio: var(--aspectRatio);
+0094:   display: grid;
+0095:   position: relative;
+0096: 
+0097:   &[data-device='laptop'] {
+0098:     top: 6%;
+0099:     left: 14%;
+0100: 
+0101:     @media (--mediaDesktop) {
+0102:       --width: 180%;
+0103:     }
+0104: 
+0105:     @media (--mediaTablet) {
+0106:       --width: 140%;
+0107: 
+0108:       top: 10%;
+0109:       left: 0;
+0110:     }
+0111:   }
+0112: 
+0113:   &[data-device='phone'] {
+0114:     --width: 116%;
+0115:     --aspectRatio: 7 / 10;
+0116: 
+0117:     top: 5%;
+0118:     left: -10%;
+0119: 
+0120:     @media (--mediaDesktop) {
+0121:       --width: 108%;
+0122: 
+0123:       left: 0;
+0124:     }
+0125: 
+0126:     @media (--mediaTablet) {
+0127:       --width: 108%;
+0128: 
+0129:       left: 0;
+0130:       max-height: 60vh;
+0131:     }
+0132: 
+0133:     @media (--mediaMobile) {
+0134:       --width: 108%;
+0135: 
+0136:       left: 0;
+0137:       max-height: none;
+0138:     }
+0139:   }
+0140: }
+0141: 
+0142: .loader {
+0143:   opacity: 0;
+0144:   transition: opacity 400ms ease 1000ms;
+0145: 
+0146:   &[data-visible='true'] {
+0147:     opacity: 1;
+0148:   }
+0149: }
+0150: 
+0151: .svg {
+0152:   opacity: 0;
+0153:   transition: opacity 1200ms ease 1400ms;
+0154:   fill: var(--textTitle);
+0155: 
+0156:   &[data-visible='true'] {
+0157:     opacity: var(--opacity);
+0158:   }
+0159: 
+0160:   &[data-device='laptop'] {
+0161:     position: absolute;
+0162:     width: 100%;
+0163:     right: -36%;
+0164:     bottom: 24%;
+0165:     transform: translateY(50%);
+0166: 
+0167:     @media (--mediaTablet) {
+0168:       width: 80%;
+0169:       right: -10%;
+0170:       bottom: 18%;
+0171:     }
+0172: 
+0173:     @media (--mediaMobile) {
+0174:       right: 0;
+0175:     }
+0176:   }
+0177: 
+0178:   &[data-device='phone'] {
+0179:     position: absolute;
+0180:     bottom: 23%;
+0181:     transform: translateY(50%);
+0182:     width: 100%;
+0183:     transition-delay: 800ms;
+0184: 
+0185:     @media (--mediaTablet) {
+0186:       width: 80%;
+0187:       bottom: 23%;
+0188:     }
+0189:   }
+0190: }
+0191: 
+0192: .index {
+0193:   position: relative;
+0194:   display: grid;
+0195:   grid-template-columns: 90px 1fr;
+0196:   gap: var(--spaceM);
+0197:   align-items: center;
+0198:   margin-bottom: var(--spaceXL);
+0199: }
+0200: 
+0201: .indexNumber {
+0202:   font-size: var(--fontSizeBodyS);
+0203:   font-weight: var(--fontWeightMedium);
+0204:   color: var(--primary);
+0205:   opacity: 0;
+0206:   transition-property: opacity;
+0207:   transition-timing-function: var(--bezierFastoutSlowin);
+0208:   transition-duration: var(--durationM);
+0209:   transition-delay: 1.3s;
+0210: 
+0211:   @media (--mediaUseMotion) {
+0212:     transition-property: transform, opacity;
+0213:     transform: translateX(calc(var(--spaceM) * -1));
+0214:   }
+0215: 
+0216:   &[data-visible='true'] {
+0217:     transform: translateX(0);
+0218:     opacity: 1;
+0219:   }
+0220: }
+0221: 
+0222: .title {
+0223:   margin-bottom: var(--spaceL);
+0224:   transition-property: opacity;
+0225:   transition-timing-function: var(--bezierFastoutSlowin);
+0226:   transition-duration: var(--durationXL);
+0227:   transition-delay: var(--durationM);
+0228:   opacity: 0;
+0229: 
+0230:   @media (--mediaUseMotion) {
+0231:     transition-property: transform, opacity;
+0232:     transform: translate3d(0, var(--spaceL), 0);
+0233:   }
+0234: 
+0235:   &[data-visible='true'] {
+0236:     transform: none;
+0237:     opacity: 1;
+0238:   }
+0239: }
+0240: 
+0241: .description {
+0242:   margin-bottom: var(--spaceXL);
+0243:   transition-property: opacity;
+0244:   transition-timing-function: var(--bezierFastoutSlowin);
+0245:   transition-duration: var(--durationXL);
+0246:   transition-delay: var(--durationL);
+0247:   opacity: 0;
+0248: 
+0249:   @media (--mediaUseMotion) {
+0250:     transition-property: transform, opacity;
+0251:     transform: translate3d(0, var(--spaceL), 0);
+0252:   }
+0253: 
+0254:   &[data-visible='true'] {
+0255:     transform: none;
+0256:     opacity: 1;
+0257:   }
+0258: }
+0259: 
+0260: .button {
+0261:   transition-property: opacity;
+0262:   transition-timing-function: var(--bezierFastoutSlowin);
+0263:   transition-duration: var(--durationXL);
+0264:   transition-delay: var(--durationXL);
+0265:   transform: translate3d(0, var(--spaceL), 0);
+0266:   opacity: 0;
+0267: 
+0268:   @media (--mediaUseMotion) {
+0269:     transition-property: transform, opacity;
+0270:     transform: translate3d(0, var(--spaceL), 0);
+0271:   }
+0272: 
+0273:   &[data-visible='true'] {
+0274:     transform: none;
+0275:     opacity: 1;
+0276:   }
+0277: }
+0278: 
+
+------------------------------------------------------------
+FILE 05: app\routes\home\project-grid.jsx
+------------------------------------------------------------
+0001: import { useState } from 'react';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+0004: import {
+0005:   siAndroid,
+0006:   siAngular,
+0007:   siDart,
+0008:   siElectron,
+0009:   siExpo,
+0010:   siFirebase,
+0011:   siFlutter,
+0012:   siJavascript,
+0013:   siJetpackcompose,
+0014:   siKotlin,
+0015:   siNextdotjs,
+0016:   siReact,
+0017:   siDotnet,
+0018:   siLightning,
+0019:   siSupabase,
+0020:   siTailwindcss,
+0021:   siTypescript,
+0022: } from 'simple-icons';
+0023: import styles from './project-grid.module.css';
+0024: 
+0025: const cardVariants = {
+0026:   enter: direction => ({ opacity: 0, x: direction * 48 }),
+0027:   visible: { opacity: 1, x: 0 },
+0028:   exit: direction => ({ opacity: 0, x: direction * -48 }),
+0029: };
+0030: 
+0031: const phoneGradients = [
+0032:   { base: '#123745', middle: '#087f8c', highlight: '#20aaa4', end: '#17618a', glow: '#51f2da', plane: '#39b8eb' },
+0033:   { base: '#4a2830', middle: '#a9434a', highlight: '#ef7954', end: '#c44b59', glow: '#ffd078', plane: '#fa966d' },
+0034:   { base: '#102f5b', middle: '#1266aa', highlight: '#19b3ca', end: '#16477d', glow: '#58ddeb', plane: '#5c9cff' },
+0035:   { base: '#1c3b32', middle: '#5b881e', highlight: '#a6bd2f', end: '#177c80', glow: '#d2ef58', plane: '#6bd4c1' },
+0036:   { base: '#573622', middle: '#b85d26', highlight: '#e4a53c', end: '#247c83', glow: '#ffa87a', plane: '#75d7c7' },
+0037:   { base: '#283445', middle: '#337e87', highlight: '#d65a4d', end: '#3c5863', glow: '#fc8769', plane: '#83dbcd' },
+0038: ];
+0039: 
+0040: const technologyIcons = {
+0041:   Angular: siAngular,
+0042:   'Angular Material': siAngular,
+0043:   'Next.js': siNextdotjs,
+0044:   TypeScript: siTypescript,
+0045:   'Tailwind CSS': siTailwindcss,
+0046:   Firebase: siFirebase,
+0047:   'Jetpack Compose': siJetpackcompose,
+0048:   Kotlin: siKotlin,
+0049:   Android: siAndroid,
+0050:   Flutter: siFlutter,
+0051:   Dart: siDart,
+0052:   Nextron: siElectron,
+0053:   Electron: siElectron,
+0054:   React: siReact,
+0055:   Flutterflow: siFlutter,
+0056:   Supabase: siSupabase,
+0057:   Salesforce: siLightning,
+0058:   LWC: siLightning,
+0059:   JavaScript: siJavascript,
+0060:   'React Native': siReact,
+0061:   Expo: siExpo,
+0062:   'C#': siDotnet,
+0063: };
+0064: 
+0065: const brandIcons = [...new Map(Object.values(technologyIcons).map(icon => [icon.slug, icon])).values()];
+0066: 
+0067: const fallbackTechnologyIcons = {
+0068:   'JSON Server': 'database',
+0069:   'Custom Components': 'components',
+0070:   TurboDB: 'database',
+0071:   AI: 'sparkles',
+0072:   cTrader: 'chart',
+0073:   Trading: 'chart',
+0074: };
+0075: 
+0076: const fallbackIcons = [
+0077:   { slug: 'code', path: 'M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16' },
+0078:   { slug: 'components', path: 'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z' },
+0079:   { slug: 'database', path: 'M12 3c-4.4 0-8 1.34-8 3v12c0 1.66 3.6 3 8 3s8-1.34 8-3V6c0-1.66-3.6-3-8-3zm0 2c3.87 0 6 .94 6 1s-2.13 1-6 1-6-.94-6-1 2.13-1 6-1zm-6 4c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1V9zm0 5c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1v-2z' },
+0080:   { slug: 'sparkles', path: 'M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z' },
+0081:   { slug: 'chart', path: 'M3 3v18h18v-2H5V3H3zm4 13 4-4 3 2 6-7-1.5-1.3-4.8 5.6-3.2-2.1L5.6 14.6 7 16z' },
+0082: ];
+0083: 
+0084: const ProjectCardContent = ({ project, index, preview = false }) => {
+0085:   const phoneScreens = project.scrollView?.modelType === 'phone'
+0086:     ? project.scrollView.textures
+0087:         .slice(0, 2)
+0088:         .map(texture => texture.placeholder || texture.srcSet?.split(' ')[0])
+0089:         .filter(Boolean)
+0090:     : [];
+0091:   const phoneGradient = phoneGradients[index % phoneGradients.length];
+0092: 
+0093:   return (
+0094:     <>
+0095:       <div
+0096:         className={`${styles.cardImage} ${phoneScreens.length ? styles.phoneCardImage : ''}`}
+0097:         style={phoneScreens.length ? {
+0098:           '--phone-base': phoneGradient.base,
+0099:           '--phone-middle': phoneGradient.middle,
+0100:           '--phone-highlight': phoneGradient.highlight,
+0101:           '--phone-end': phoneGradient.end,
+0102:           '--phone-glow': phoneGradient.glow,
+0103:           '--phone-plane': phoneGradient.plane,
+0104:         } : undefined}
+0105:       >
+0106:         {phoneScreens.length ? (
+0107:           <>
+0108:             <img
+0109:               className={styles.phoneBackdrop}
+0110:               src={project.image}
+0111:               alt=""
+0112:               aria-hidden="true"
+0113:               loading={preview ? 'lazy' : undefined}
+0114:             />
+0115:             <div className={styles.phoneScreens}>
+0116:               {phoneScreens.map((screen, screenIndex) => (
+0117:                 <img
+0118:                   className={styles.phoneScreenshot}
+0119:                   src={screen}
+0120:                   alt={preview ? '' : `${project.title} app screen ${screenIndex + 1}`}
+0121:                   aria-hidden={preview ? 'true' : undefined}
+0122:                   loading={preview ? 'lazy' : undefined}
+0123:                   key={screen}
+0124:                 />
+0125:               ))}
+0126:             </div>
+0127:           </>
+0128:         ) : (
+0129:           <img src={project.image} alt={preview ? '' : project.title} loading={preview ? 'lazy' : undefined} />
+0130:         )}
+0131:         <span className={styles.projectIndex}>PROJECT / {String(index + 1).padStart(2, '0')}</span>
+0132:       </div>
+0133:       <div className={styles.cardContent}>
+0134:         <p className={styles.projectCategory}>
+0135:           {project.featured ? 'Featured project' : 'Selected project'}
+0136:         </p>
+0137:         <h3 className={styles.cardTitle}>{project.title}</h3>
+0138:         <p className={`${styles.cardDescription} ${preview ? styles.previewDescription : ''}`}>
+0139:           {project.description}
+0140:         </p>
+0141:         <ul className={styles.cardTech} aria-label="Technologies used">
+0142:           {project.technologies.map(technology => (
+0143:             <li key={technology} className={styles.techTag}>
+0144:               <svg className={styles.techIcon} viewBox="0 0 24 24" aria-hidden="true">
+0145:                 <use href={`#tech-${technologyIcons[technology]?.slug || fallbackTechnologyIcons[technology] || 'code'}`} />
+0146:               </svg>
+0147:               <span>{technology}</span>
+0148:             </li>
+0149:           ))}
+0150:         </ul>
+0151:         {!preview && (
+0152:           <a href={project.link} className={styles.cardButton} data-cut-corner="bottom-right">
+0153:             View project <span aria-hidden="true">&#8599;</span>
+0154:           </a>
+0155:         )}
+0156:       </div>
+0157:     </>
+0158:   );
+0159: };
+0160: 
+0161: export const ProjectGrid = ({ projects }) => {
+0162:   const [{ activeIndex, direction }, setSelection] = useState({ activeIndex: 0, direction: 1 });
+0163:   const reduceMotion = useReducedMotion();
+0164:   const activeProject = projects[activeIndex];
+0165:   const previousProject = projects[(activeIndex - 1 + projects.length) % projects.length];
+0166:   const nextProject = projects[(activeIndex + 1) % projects.length];
+0167:   const progress = ((activeIndex + 1) / projects.length) * 100;
+0168: 
+0169:   const changeProject = offset => {
+0170:     setSelection(selection => ({
+0171:       activeIndex: (selection.activeIndex + offset + projects.length) % projects.length,
+0172:       direction: Math.sign(offset),
+0173:     }));
+0174:   };
+0175: 
+0176:   return (
+0177:     <section className={styles.projects} id="projects" aria-labelledby="projects-title">
+0178:       <svg className={styles.techSprite} aria-hidden="true" focusable="false">
+0179:         <defs>
+0180:           {brandIcons.map(icon => (
+0181:             <symbol id={`tech-${icon.slug}`} key={icon.slug} viewBox="0 0 24 24">
+0182:               <path d={icon.path} fill={`#${icon.hex}`} />
+0183:             </symbol>
+0184:           ))}
+0185:           {fallbackIcons.map(icon => (
+0186:             <symbol id={`tech-${icon.slug}`} key={icon.slug} viewBox="0 0 24 24">
+0187:               <path d={icon.path} fill="currentColor" />
+0188:             </symbol>
+0189:           ))}
+0190:         </defs>
+0191:       </svg>
+0192:       <div className={styles.sectionHeading}>
+0193:         <h2 id="projects-title">Selected projects</h2>
+0194:         <p className={styles.sectionDescription}>
+0195:           A selection of software projects, experiments, and things I have built.
+0196:         </p>
+0197:       </div>
+0198:       <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label="Selected projects">
+0199:         <div className={styles.stage}>
+0200:           <div
+0201:             className={styles.preview}
+0202:             data-cut-corner="top-right"
+0203:             data-home-magic-card
+0204:             data-side="previous"
+0205:           >
+0206:             <motion.div
+0207:               key={previousProject.link}
+0208:               className={styles.previewContent}
+0209:               data-cut-inner
+0210:               aria-hidden="true"
+0211:               initial={{ opacity: reduceMotion ? 1 : 0.35 }}
+0212:               animate={{ opacity: 1 }}
+0213:               transition={{ duration: reduceMotion ? 0 : 0.3 }}
+0214:             >
+0215:               <ProjectCardContent
+0216:                 project={previousProject}
+0217:                 index={(activeIndex - 1 + projects.length) % projects.length}
+0218:                 preview
+0219:               />
+0220:             </motion.div>
+0221:             <button
+0222:               className={styles.previewAction}
+0223:               type="button"
+0224:               onClick={() => changeProject(-1)}
+0225:               aria-label={`Show previous project: ${previousProject.title}`}
+0226:             />
+0227:             <HomeCardGlow />
+0228:           </div>
+0229:           <div
+0230:             className={styles.preview}
+0231:             data-cut-corner="top-right"
+0232:             data-home-magic-card
+0233:             data-side="next"
+0234:           >
+0235:             <motion.div
+0236:               key={nextProject.link}
+0237:               className={styles.previewContent}
+0238:               data-cut-inner
+0239:               aria-hidden="true"
+0240:               initial={{ opacity: reduceMotion ? 1 : 0.35 }}
+0241:               animate={{ opacity: 1 }}
+0242:               transition={{ duration: reduceMotion ? 0 : 0.3 }}
+0243:             >
+0244:               <ProjectCardContent
+0245:                 project={nextProject}
+0246:                 index={(activeIndex + 1) % projects.length}
+0247:                 preview
+0248:               />
+0249:             </motion.div>
+0250:             <button
+0251:               className={styles.previewAction}
+0252:               type="button"
+0253:               onClick={() => changeProject(1)}
+0254:               aria-label={`Show next project: ${nextProject.title}`}
+0255:             />
+0256:             <HomeCardGlow />
+0257:           </div>
+0258:           <AnimatePresence initial={false} custom={direction}>
+0259:             <motion.article
+0260:               key={activeIndex}
+0261:               className={styles.projectCard}
+0262:               data-cut-corner="top-right"
+0263:               data-home-magic-card
+0264:               custom={direction}
+0265:               variants={cardVariants}
+0266:               initial={reduceMotion ? false : 'enter'}
+0267:               animate="visible"
+0268:               exit={reduceMotion ? undefined : 'exit'}
+0269:               transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+0270:               aria-label={`Project ${activeIndex + 1} of ${projects.length}: ${activeProject.title}`}
+0271:               aria-live="polite"
+0272:             >
+0273:               <div className={styles.projectCardContent} data-cut-inner>
+0274:                 <ProjectCardContent project={activeProject} index={activeIndex} />
+0275:               </div>
+0276:               <HomeCardGlow />
+0277:             </motion.article>
+0278:           </AnimatePresence>
+0279:         </div>
+0280:         <div className={styles.carouselControls}>
+0281:           <button
+0282:             className={styles.carouselButton}
+0283:             type="button"
+0284:             onClick={() => changeProject(-1)}
+0285:             aria-label="Previous project"
+0286:           >
+0287:             <span aria-hidden="true">&#8592;</span>
+0288:           </button>
+0289:           <div className={styles.carouselProgress} aria-live="polite">
+0290:             <span>{String(activeIndex + 1).padStart(2, '0')}</span>
+0291:             <div className={styles.progressTrack} aria-hidden="true">
+0292:               <span style={{ width: `${progress}%` }} />
+0293:             </div>
+0294:             <span>{String(projects.length).padStart(2, '0')}</span>
+0295:           </div>
+0296:           <button
+0297:             className={styles.carouselButton}
+0298:             type="button"
+0299:             onClick={() => changeProject(1)}
+0300:             aria-label="Next project"
+0301:           >
+0302:             <span aria-hidden="true">&#8594;</span>
+0303:           </button>
+0304:         </div>
+0305:       </div>
+0306:     </section>
+0307:   );
+0308: };
+
+------------------------------------------------------------
+FILE 06: app\routes\home\project-stacking.jsx
+------------------------------------------------------------
+0001: import { useEffect, useState, Suspense, lazy, useRef } from 'react';
+0002: import { Loader } from '~/components/loader';
+0003: import { HomeCardGlow } from '~/components/home-card-glow';
+0004: import { deviceModels } from '~/components/model/device-models';
+0005: import { useHydrated } from '~/hooks/useHydrated';
+0006: import { media } from '~/utils/style';
+0007: import styles from './project-stacking.module.css';
+0008: 
+0009: // Lazy load the Model component
+0010: const LazyModel = lazy(() =>
+0011:   import('~/components/model').then(module => ({ default: module.Model }))
+0012: );
+0013: 
+0014: const StackingCard = ({ project, index, totalProjects }) => {
+0015:   const [modelLoaded, setModelLoaded] = useState(false);
+0016:   const isHydrated = useHydrated();
+0017: 
+0018:   const phoneSizes = `(max-width: ${media.tablet}px) 30vw, 20vw`;
+0019:   const laptopSizes = `(max-width: ${media.tablet}px) 80vw, 40vw`;
+0020: 
+0021:   // Fallback: hide loader after timeout
+0022:   useEffect(() => {
+0023:     const timer = setTimeout(() => {
+0024:       if (!modelLoaded) {
+0025:         setModelLoaded(true);
+0026:       }
+0027:     }, 5000);
+0028:     return () => clearTimeout(timer);
+0029:   }, [modelLoaded]);
+0030:   const indexText = index < 10 ? `0${index}` : index;
+0031: 
+0032:   const model = project.scrollView;
+0033:   const modelConfig = model?.modelType === 'laptop'
+0034:     ? {
+0035:         cameraPosition: { x: 0, y: 0, z: 8 },
+0036:         showDelay: 300,
+0037:         models: [
+0038:           {
+0039:             ...deviceModels.laptop,
+0040:             texture: {
+0041:               ...model.textures[0],
+0042:               sizes: laptopSizes,
+0043:             },
+0044:           },
+0045:         ],
+0046:       }
+0047:     : model?.modelType === 'phone'
+0048:       ? {
+0049:           cameraPosition: { x: 0, y: 0, z: 11.5 },
+0050:           showDelay: 200,
+0051:           models: [
+0052:             {
+0053:               ...deviceModels.phone,
+0054:               position: { x: -0.6, y: 1.1, z: 0 },
+0055:               texture: {
+0056:                 ...model.textures[0],
+0057:                 sizes: phoneSizes,
+0058:               },
+0059:             },
+0060:             {
+0061:               ...deviceModels.phone,
+0062:               position: { x: 0.6, y: -0.5, z: 0.3 },
+0063:               texture: {
+0064:                 ...model.textures[1],
+0065:                 sizes: phoneSizes,
+0066:               },
+0067:             },
+0068:           ],
+0069:         }
+0070:       : null;
+0071: 
+0072:   // Katakana removed - was showing instead of 3D model
+0073: 
+0074:   return (
+0075:     <div className={styles.stackingCardInner} data-home-magic-card>
+0076:       <HomeCardGlow />
+0077:       <div className={styles.cardContent}>
+0078:         <div className={styles.cardText}>
+0079:           <span className={styles.cardIndex}>{indexText} / {totalProjects}</span>
+0080:           <h2 className={styles.cardTitle}>{project.title}</h2>
+0081:           <p className={styles.cardDescription}>{project.description}</p>
+0082:           <div className={styles.cardTech}>
+0083:             {project.technologies.slice(0, 4).map((tech, i) => (
+0084:               <span key={i} className={styles.techBadge}>{tech}</span>
+0085:             ))}
+0086:           </div>
+0087:           <a href={project.link} className={styles.cardButton}>
+0088:             View Project
+0089:             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+0090:               <path
+0091:                 d="M3 8H13M13 8L9 4M13 8L9 12"
+0092:                 stroke="currentColor"
+0093:                 strokeWidth="2"
+0094:                 strokeLinecap="round"
+0095:                 strokeLinejoin="round"
+0096:               />
+0097:             </svg>
+0098:           </a>
+0099:         </div>
+0100:         <div className={styles.cardVisual}>
+0101:         {modelConfig && (
+0102:           <div className={styles.deviceFrame} data-device={model.modelType}>
+0103:             {!modelLoaded && (
+0104:               <Loader center className={styles.loader} data-visible={true} />
+0105:             )}
+0106:             <img
+0107:               src={model.textures[0].placeholder}
+0108:               alt={model.alt}
+0109:               className={styles.deviceScreen}
+0110:             />
+0111:             {isHydrated && (
+0112:               <Suspense fallback={null}>
+0113:                 <LazyModel
+0114:                   alt={model.alt}
+0115:                   cameraPosition={modelConfig.cameraPosition}
+0116:                   showDelay={modelConfig.showDelay}
+0117:                   onLoad={() => setModelLoaded(true)}
+0118:                   show={true}
+0119:                   models={modelConfig.models}
+0120:                 />
+0121:               </Suspense>
+0122:             )}
+0123:           </div>
+0124:         )}
+0125:         {!model?.modelType && (
+0126:           <img
+0127:             src={project.image}
+0128:             alt={project.title}
+0129:             className={styles.fallbackImage}
+0130:             loading="lazy"
+0131:           />
+0132:         )}
+0133:         </div>
+0134:       </div>
+0135:     </div>
+0136:   );
+0137: };
+0138: 
+0139: export const ProjectStacking = ({ projects }) => {
+0140:   // Scale progression: each card in the visible stack gets a scale
+0141:   // Index 0 = back (smallest), Index 6 = front (largest, near 1.0)
+0142:   const scaleProgression = [0.83, 0.87, 0.90, 0.93, 0.96, 0.985, 1.0];
+0143:   const [frontIndex, setFrontIndex] = useState(0);
+0144:   const frontIndexRef = useRef(0);
+0145:   const cardRefs = useRef([]);
+0146: 
+0147:   // Keep ref in sync with state
+0148:   useEffect(() => {
+0149:     frontIndexRef.current = frontIndex;
+0150:   }, [frontIndex]);
+0151: 
+0152:   useEffect(() => {
+0153:     const handleScroll = () => {
+0154:       // Check if all cards are stuck at top (sticky phase complete)
+0155:       let allStuckAtTop = true;
+0156:       let firstVisibleIndex = -1;
+0157:       
+0158:       cardRefs.current.forEach((ref, index) => {
+0159:         if (!ref) return;
+0160:         const rect = ref.getBoundingClientRect();
+0161:         
+0162:         // If any card is below top edge, we're still in stacking phase
+0163:         if (rect.top > 0) {
+0164:           allStuckAtTop = false;
+0165:           if (firstVisibleIndex === -1) {
+0166:             firstVisibleIndex = index;
+0167:           }
+0168:         }
+0169:       });
+0170:       
+0171:       if (allStuckAtTop) {
+0172:         // All cards stuck at top - use scroll position to determine front
+0173:         // Find the last card that should be visible based on scroll
+0174:         const scrollY = window.scrollY;
+0175:         const viewportHeight = window.innerHeight;
+0176:         const lastCardIndex = cardRefs.current.length - 1;
+0177:         
+0178:         // When all stuck, front is the last card
+0179:         setFrontIndex(lastCardIndex);
+0180:       } else if (firstVisibleIndex !== -1) {
+0181:         // In stacking phase - find front card among visible ones
+0182:         let maxIndex = firstVisibleIndex;
+0183:         let maxY = -Infinity;
+0184:         
+0185:         cardRefs.current.forEach((ref, index) => {
+0186:           if (!ref || index < firstVisibleIndex) return;
+0187:           const rect = ref.getBoundingClientRect();
+0188:           const y = rect.top + rect.height / 2;
+0189:           
+0190:           if (y < window.innerHeight && y > maxY) {
+0191:             maxY = y;
+0192:             maxIndex = index;
+0193:           }
+0194:         });
+0195:         
+0196:         setFrontIndex(maxIndex);
+0197:       }
+0198:     };
+0199: 
+0200:     window.addEventListener('scroll', handleScroll, { passive: true });
+0201:     handleScroll();
+0202:     
+0203:     return () => window.removeEventListener('scroll', handleScroll);
+0204:   }, []);
+0205: 
+0206:   // Handle navigation button clicks - calculate directly from DOM
+0207:   useEffect(() => {
+0208:     const handleNavClick = (event) => {
+0209:       const direction = event.detail;
+0210:       
+0211:       // Find which card is currently at front
+0212:       // With sticky cards, the one with highest index that has top near 0 is the front
+0213:       let currentCardIndex = 0;
+0214:       let bestScore = -Infinity;
+0215:       
+0216:       cardRefs.current.forEach((ref, index) => {
+0217:         if (!ref) return;
+0218:         const rect = ref.getBoundingClientRect();
+0219:         
+0220:         // Score: higher index = more front, but must be visible
+0221:         // If top is 0 (stuck), add bonus to prefer higher index
+0222:         const isStuck = rect.top <= 1; // Allow small tolerance
+0223:         const visibility = rect.bottom > 0 && rect.top < window.innerHeight ? 1 : 0;
+0224:         const stuckBonus = isStuck ? index * 100 : 0;
+0225:         const score = index + stuckBonus;
+0226:         
+0227:         if (visibility && score > bestScore) {
+0228:           bestScore = score;
+0229:           currentCardIndex = index;
+0230:         }
+0231:       });
+0232:       
+0233:       // Calculate scroll amount
+0234:       // Each card is ~100vh, so scroll one viewport height in the direction
+0235:       const scrollAmount = direction === 'up' ? -window.innerHeight * 0.8 : window.innerHeight * 0.8;
+0236:       
+0237:       // Check if at first card and going up
+0238:       if (direction === 'up' && currentCardIndex === 0) {
+0239:         window.dispatchEvent(new CustomEvent('navigate-to-intro'));
+0240:         return;
+0241:       }
+0242:       
+0243:       window.scrollBy({
+0244:         top: scrollAmount,
+0245:         behavior: 'smooth',
+0246:       });
+0247:     };
+0248: 
+0249:     window.addEventListener('navigate-section', handleNavClick);
+0250:     return () => window.removeEventListener('navigate-section', handleNavClick);
+0251:   }, [projects.length]);
+0252: 
+0253:   // Determine visible range: front card and 6 cards behind it
+0254:   const visibleStart = Math.max(0, frontIndex - 6);
+0255: 
+0256:   return (
+0257:     <div className={styles.stackingContainer} id="projects">
+0258:       {projects.map((project, index) => {
+0259:         // Calculate offset relative to visible start to maintain consistent
+0260:         // spacing from top when cards are hidden from the back
+0261:         const adjustedIndex = index - visibleStart;
+0262:         const topOffset = Math.max(0, adjustedIndex * 25);
+0263:         
+0264:         // Card is hidden if it's before the visible window
+0265:         const isHidden = index < visibleStart;
+0266:         
+0267:         // If visible, determine its position in the stack (0 = back, 6 = front)
+0268:         // Hidden cards keep a fixed small scale to prevent expansion glitch
+0269:         const positionInStack = index - visibleStart;
+0270:         const scale = isHidden ? 0.8 : (scaleProgression[positionInStack] || 1);
+0271:         
+0272:         return (
+0273:           <div
+0274:             key={project.id}
+0275:             ref={(el) => { cardRefs.current[index] = el; }}
+0276:             className={styles.stackingCard}
+0277:             data-hidden={isHidden}
+0278:             style={{ 
+0279:               zIndex: isHidden ? -1 : index + 1,
+0280:               opacity: isHidden ? 0 : 1,
+0281:               visibility: isHidden ? 'hidden' : 'visible',
+0282:               transition: 'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
+0283:               pointerEvents: isHidden ? 'none' : 'auto',
+0284:               willChange: isHidden ? 'opacity, visibility' : 'auto',
+0285:             }}
+0286:           >
+0287:             <div 
+0288:               className={styles.stackingCardInner}
+0289:               style={{
+0290:                 transform: `scale(${scale})`,
+0291:                 transition: isHidden ? 'none' : 'transform 0.2s ease-out',
+0292:                 top: `calc(-5% + ${topOffset}px)`,
+0293:                 zIndex: index + 1,
+0294:               }}
+0295:             >
+0296:               <StackingCard
+0297:                 project={project}
+0298:                 index={index + 1}
+0299:                 totalProjects={projects.length}
+0300:               />
+0301:             </div>
+0302:           </div>
+0303:         );
+0304:       })}
+0305:     </div>
+0306:   );
+0307: };
+0308: 
+
+------------------------------------------------------------
+FILE 07: app\routes\home\projects-data.js
+------------------------------------------------------------
+0001: // Tipid assets
+0002: import tipidCalendar from "~/assets/tipid/calendar_mobile.jpg";
+0003: import tipidNextGrocery from "~/assets/tipid/next_grocery_mobile.jpg";
+0004: import tipidPantry from "~/assets/tipid/pantry_ingredients_mobile.jpg";
+0005: // Blueprint Flutter assets
+0006: import blueprintFlutterScreenShot from '~/assets/blueprintjs_flutter/home-desktop.png';
+0007: import blueprintFlutterScreenShotCards from '~/assets/blueprintjs_flutter/cards.png';
+0008: 
+0009: // Orbit and Chill assets
+0010: import orbitAndChillScreenShot from '~/assets/orbitandchill/photo_1_2025-08-18_18-13-46.jpg';
+0011: import orbitAndChillScreenShot2 from '~/assets/orbitandchill/photo_3_2025-08-18_18-13-46.jpg';
+0012: 
+0013: // Orbit and Chill Mobile assets
+0014: import orbitAndChillMobileScreenShot from '~/assets/orbitandchill_mobile/natal-chart.jpg';
+0015: import orbitAndChillMobileScreenShot2 from '~/assets/orbitandchill_mobile/synastry-compatibility.jpg';
+0016: 
+0017: // Sweldo assets
+0018: import sweldoNextron from '~/assets/sweldo-nextron.png';
+0019: import sweldoScreenShot from '~/assets/Sweldo-Home-Cut.png';
+0020: 
+0021: // DeutschCraft assets
+0022: import deutschcraftDashboard from '~/assets/deutschcraft/dashboard.png';
+0023: import deutschcraftFlashcards from '~/assets/deutschcraft/flashcard-categories.png';
+0024: 
+0025: // DeutschCraft Chat assets
+0026: import deutschcraftChatMission from '~/assets/deutschcraft_chat/1793691868577.png';
+0027: import deutschcraftChatSettings from '~/assets/deutschcraft_chat/1793691874009.png';
+0028: import deutschcraftChatProgress from '~/assets/deutschcraft_chat/1793691878242.png';
+0029: import deutschcraftChatGuidance from '~/assets/deutschcraft_chat/1793691881246.png';
+0030: import deutschcraftChatConversation from '~/assets/deutschcraft_chat/1793691884369.png';
+0031: import deutschcraftChatThreads from '~/assets/deutschcraft_chat/1793691888004.png';
+0032: 
+0033: // Lotel React Native assets
+0034: import lotelReactNativeSalesDashboard from '~/assets/lotel_react_native/sales-dashboard.jpg';
+0035: import lotelReactNativeRoomBooking from '~/assets/lotel_react_native/room-booking.jpg';
+0036: 
+0037: // Lotel Kotlin assets
+0038: import lotelKotlinHomeDashboard from '~/assets/lotel_kotlin/home-dashboard.jpg';
+0039: import lotelKotlinMetrics from '~/assets/lotel_kotlin/metrics-dashboard.jpg';
+0040: 
+0041: // Other project assets
+0042: import airlineCrewSchedulingScreenShot from '~/assets/Airline-Crew-Scheduling.png';
+0043: import testmanshipScreenShot from '~/assets/Testmanship-Light.jpg';
+0044: import testmanshipScreenShotLarge from '~/assets/Testmanship-Dark.jpg';
+0045: import testmanshipScreenShotPlaceholder from '~/assets/Testmanship-Dark.jpg';
+0046: import lotelScreenShot from '~/assets/Lotel-Remittance.jpg';
+0047: import lotelScreenShot2 from '~/assets/Lotel-Home.jpg';
+0048: import lotelScreenShotLarge from '~/assets/Lotel-Remittance.jpg';
+0049: import lotelScreenShot2Large from '~/assets/Lotel-Home.jpg';
+0050: import lotelScreenShotPlaceholder from '~/assets/Lotel-Remittance.jpg';
+0051: import lotelScreenShot2Placeholder from '~/assets/Lotel-Home.jpg';
+0052: import cTraderScreenShot from '~/assets/cTrader.png';
+0053: import cTraderScreenShotLarge from '~/assets/cTrader.png';
+0054: import cTraderScreenShotPlaceholder from '~/assets/cTrader.png';
+0055: import contactManagementDashboard from '~/assets/contact_management_app/contact-management-dashboard.png';
+0056: 
+0057: // Rent-a-Friend assets
+0058: import rentAFriendHero from '~/assets/rent_a_friend/hero.png';
+0059: import rentAFriendGallery from '~/assets/rent_a_friend/gallery.png';
+0060: import rentAFriendCheckout from '~/assets/rent_a_friend/check-out.png';
+0061: import rentAFriendBookings from '~/assets/rent_a_friend/my-bookings.png';
+0062: 
+0063: // Sangfroid assets
+0064: import sangfroidAnswerEditor from '~/assets/sangfroid/answer-editor.png';
+0065: import sangfroidFeed from '~/assets/sangfroid/feed.png';
+0066: import sangfroidProfile from '~/assets/sangfroid/profile.png';
+0067: import sangfroidProgress from '~/assets/sangfroid/progress.png';
+0068: import sangfroidSavedQuestions from '~/assets/sangfroid/saved-questions.png';
+0069: 
+0070: export const projectsData = [
+0071:   {
+0072:     id: "tipid",
+0073:     title: "Tipid",
+0074:     description:
+0075:       "Offline-first Android app that helps a household spend less on food: pantry and " +
+0076:       "expiry tracking, calendar meal plans, a next grocery list with store estimates, " +
+0077:       "and receipt price comparison. Built with Kotlin, Jetpack Compose and Room.",
+0078:     technologies: ["Kotlin", "Jetpack Compose", "Room", "Hilt"],
+0079:     image: tipidNextGrocery,
+0080:     link: "/projects/tipid",
+0081:     featured: true,
+0082:     scrollView: {
+0083:       modelType: "phone",
+0084:       alt: "Tipid household food budgeting app on Android",
+0085:       textures: [
+0086:         { srcSet: `${tipidNextGrocery} 462w`, placeholder: tipidNextGrocery },
+0087:         { srcSet: `${tipidCalendar} 462w`, placeholder: tipidCalendar },
+0088:         { srcSet: `${tipidPantry} 462w`, placeholder: tipidPantry },
+0089:       ],
+0090:     },
+0091:   },
+0092:     {
+0093:     id: 'sangfroid',
+0094:     title: 'Sangfroid',
+0095:     description:
+0096:       'Offline-first Android interview preparation powered by CV-grounded question generation, guided answer practice, AI feedback, saved revision history, and evidence-based progress tracking. Built with Kotlin and Jetpack Compose with a secured Spring Boot and Qwen backend.',
+0097:     technologies: [
+0098:       'Kotlin',
+0099:       'Jetpack Compose',
+0100:       'Room',
+0101:       'Spring Boot',
+0102:       'Qwen',
+0103:       'AWS',
+0104:     ],
+0105:     image: sangfroidFeed,
+0106:     link: '/projects/sangfroid',
+0107:     featured: true,
+0108:     scrollView: {
+0109:       modelType: 'phone',
+0110:       alt:
+0111:         'Sangfroid personalized interview preparation app on Android',
+0112:       textures: [
+0113:         {
+0114:           srcSet:
+0115:             `${sangfroidFeed} 473w, ${sangfroidFeed} 946w`,
+0116:           placeholder:
+0117:             sangfroidFeed,
+0118:         },
+0119:         {
+0120:           srcSet:
+0121:             `${sangfroidAnswerEditor} 473w, ${sangfroidAnswerEditor} 946w`,
+0122:           placeholder:
+0123:             sangfroidAnswerEditor,
+0124:         },
+0125:         {
+0126:           srcSet:
+0127:             `${sangfroidProgress} 473w, ${sangfroidProgress} 946w`,
+0128:           placeholder:
+0129:             sangfroidProgress,
+0130:         },
+0131:         {
+0132:           srcSet:
+0133:             `${sangfroidProfile} 473w, ${sangfroidProfile} 946w`,
+0134:           placeholder:
+0135:             sangfroidProfile,
+0136:         },
+0137:         {
+0138:           srcSet:
+0139:             `${sangfroidSavedQuestions} 473w, ${sangfroidSavedQuestions} 946w`,
+0140:           placeholder:
+0141:             sangfroidSavedQuestions,
+0142:         },
+0143:       ],
+0144:     },
+0145:   },
+0146:    {
+0147:     id: 'deutschcraftchat',
+0148:     title: 'DeutschCraft Chat',
+0149:     description:
+0150:       'Offline-first Android language learning through natural conversations with an AI companion. Persistent chats, contextual corrections, CEFR progress, and realistic missions make practice part of the conversation.',
+0151:     technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'Qwen'],
+0152:     image: deutschcraftChatThreads,
+0153:     link: '/projects/deutschcraftchat',
+0154:     featured: true,
+0155:     scrollView: {
+0156:       modelType: 'phone',
+0157:       alt: 'DeutschCraft Chat conversations and German-learning missions on Android',
+0158:       textures: [
+0159:         {
+0160:           srcSet: `${deutschcraftChatThreads} 473w, ${deutschcraftChatThreads} 946w`,
+0161:           placeholder: deutschcraftChatThreads,
+0162:         },
+0163:         {
+0164:           srcSet: `${deutschcraftChatConversation} 473w, ${deutschcraftChatConversation} 946w`,
+0165:           placeholder: deutschcraftChatConversation,
+0166:         },
+0167:         {
+0168:           srcSet: `${deutschcraftChatMission} 473w, ${deutschcraftChatMission} 946w`,
+0169:           placeholder: deutschcraftChatMission,
+0170:         },
+0171:         {
+0172:           srcSet: `${deutschcraftChatProgress} 473w, ${deutschcraftChatProgress} 946w`,
+0173:           placeholder: deutschcraftChatProgress,
+0174:         },
+0175:         {
+0176:           srcSet: `${deutschcraftChatGuidance} 473w, ${deutschcraftChatGuidance} 946w`,
+0177:           placeholder: deutschcraftChatGuidance,
+0178:         },
+0179:         {
+0180:           srcSet: `${deutschcraftChatSettings} 473w, ${deutschcraftChatSettings} 946w`,
+0181:           placeholder: deutschcraftChatSettings,
+0182:         },
+0183:       ],
+0184:     },
+0185:   },
+0186:   
+0187:   {
+0188:     id: 'orbitandchillmobile',
+0189:     title: 'Orbit and Chill Mobile',
+0190:     description:
+0191:       'Professional-grade Android astrology app built with Jetpack Compose and Kotlin. Features natal charts with transit navigation, synastry compatibility, Matrix of Destiny, Human Design bodygraph, annual profections, planetary hours, electional astrology, and moon phase tracking.',
+0192:     technologies: ['Jetpack Compose', 'Kotlin', 'Android'],
+0193:     image: orbitAndChillMobileScreenShot,
+0194:     link: '/projects/orbitandchillmobile',
+0195:     featured: true,
+0196:     scrollView: {
+0197:       modelType: 'phone',
+0198:       alt: 'Orbit and Chill Mobile astrology app',
+0199:       textures: [
+0200:         {
+0201:           srcSet: `${orbitAndChillMobileScreenShot} 375w, ${orbitAndChillMobileScreenShot} 750w`,
+0202:           placeholder: orbitAndChillMobileScreenShot,
+0203:         },
+0204:         {
+0205:           srcSet: `${orbitAndChillMobileScreenShot2} 375w, ${orbitAndChillMobileScreenShot2} 750w`,
+0206:           placeholder: orbitAndChillMobileScreenShot2,
+0207:         },
+0208:       ],
+0209:     },
+0210:   },
+0211:   {
+0212:     id: 'blueprintjs-flutter',
+0213:     title: 'Blueprint Flutter Components',
+0214:     description:
+0215:       'A comprehensive Flutter implementation of the Blueprint.js design system with 26+ components. Features pixel-perfect design fidelity, complete color palette, and faithful Blueprint.js interactions.',
+0216:     technologies: ['Flutter', 'Dart', 'Custom Components'],
+0217:     image: blueprintFlutterScreenShot,
+0218:     link: '/projects/blueprintjs_flutter',
+0219:     featured: false,
+0220:     // Scroll view specific properties
+0221:     scrollView: {
+0222:       modelType: 'laptop',
+0223:       alt: 'Blueprint Flutter Components library',
+0224:       textures: [
+0225:         {
+0226:           srcSet: `${blueprintFlutterScreenShot} 1280w, ${blueprintFlutterScreenShot} 2560w`,
+0227:           placeholder: blueprintFlutterScreenShot,
+0228:           sizes: '(max-width: 768px) 80vw, 50vw',
+0229:         },
+0230:         {
+0231:           srcSet: `${blueprintFlutterScreenShotCards} 1280w, ${blueprintFlutterScreenShotCards} 2560w`,
+0232:           placeholder: blueprintFlutterScreenShotCards,
+0233:           sizes: '(max-width: 768px) 80vw, 50vw',
+0234:         },
+0235:       ],
+0236:     },
+0237:   },
+0238:   {
+0239:   id: 'rent-a-friend',
+0240:   title: 'Rent-a-Friend',
+0241:   description:
+0242:     'Full-stack companion booking platform built with Angular and Spring Boot, featuring JWT authentication, role-based authorization, DynamoDB persistence, private S3 assets, asynchronous SQS events, and a containerized AWS deployment on ECS Fargate.',
+0243:   technologies: ['Angular', 'Spring Boot', 'Docker', 'AWS'],
+0244:   image: rentAFriendHero,
+0245:   link: '/projects/rent-a-friend',
+0246:   featured: true,
+0247:   scrollView: {
+0248:     modelType: 'laptop',
+0249:     alt: 'Rent-a-Friend full-stack companion booking platform',
+0250:     textures: [
+0251:       {
+0252:         srcSet: `${rentAFriendHero} 1280w, ${rentAFriendHero} 2560w`,
+0253:         placeholder: rentAFriendHero,
+0254:       },
+0255:       {
+0256:         srcSet: `${rentAFriendGallery} 1280w, ${rentAFriendGallery} 2560w`,
+0257:         placeholder: rentAFriendGallery,
+0258:       },
+0259:       {
+0260:         srcSet: `${rentAFriendCheckout} 1280w, ${rentAFriendCheckout} 2560w`,
+0261:         placeholder: rentAFriendCheckout,
+0262:       },
+0263:       {
+0264:         srcSet: `${rentAFriendBookings} 1280w, ${rentAFriendBookings} 2560w`,
+0265:         placeholder: rentAFriendBookings,
+0266:       },
+0267:     ],
+0268:   },
+0269: },
+0270:   {
+0271:     id: 'contact-management-app',
+0272:     title: 'Contact Management App',
+0273:     description:
+0274:       'Angular contact manager with card and table views, contact details, and full create, edit, and delete workflows backed by JSON Server.',
+0275:     technologies: ['Angular', 'TypeScript', 'Angular Material', 'JSON Server'],
+0276:     image: contactManagementDashboard,
+0277:     link: '/projects/contact-management-app',
+0278:     featured: true,
+0279:     scrollView: {
+0280:       modelType: 'laptop',
+0281:       alt: 'Contact Management App dashboard with contact cards',
+0282:       textures: [
+0283:         {
+0284:           srcSet: `${contactManagementDashboard} 1600w`,
+0285:           placeholder: contactManagementDashboard,
+0286:         },
+0287:       ],
+0288:     },
+0289:   },
+0290:   {
+0291:     id: 'deutschcraft',
+0292:     title: 'DeutschCraft',
+0293:     description:
+0294:       'Comprehensive German language learning platform with spaced-repetition flashcards across 25+ categories, writing exercises with CEFR-leveled prompts, grammar drills, Answer Hub for Schritte textbook exercises, live voice classrooms, social feed with peer corrections, and gamified Der Die Das practice.',
+0295:     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase'],
+0296:     image: deutschcraftDashboard,
+0297:     link: '/projects/deutschcraft',
+0298:     featured: true,
+0299:     scrollView: {
+0300:       modelType: 'laptop',
+0301:       alt: 'DeutschCraft German Learning Platform',
+0302:       textures: [
+0303:         {
+0304:           srcSet: `${deutschcraftDashboard} 1280w, ${deutschcraftDashboard} 2560w`,
+0305:           placeholder: deutschcraftDashboard,
+0306:         },
+0307:         {
+0308:           srcSet: `${deutschcraftFlashcards} 1280w, ${deutschcraftFlashcards} 2560w`,
+0309:           placeholder: deutschcraftFlashcards,
+0310:         },
+0311:       ],
+0312:     },
+0313:   },
+0314:  
+0315:   {
+0316:     id: 'orbitandchill',
+0317:     title: 'Orbit and Chill',
+0318:     description:
+0319:       'A modern astrology platform combining precise natal chart generation with community engagement. Built with Next.js 15, TypeScript, and Tailwind CSS.',
+0320:     technologies: ['Next.js', 'TypeScript', 'TurboDB'],
+0321:     image: orbitAndChillScreenShot,
+0322:     link: '/projects/orbitandchill',
+0323:     featured: false,
+0324:     scrollView: {
+0325:       modelType: 'laptop',
+0326:       alt: 'Orbit and Chill astrology platform',
+0327:       textures: [
+0328:         {
+0329:           srcSet: `${orbitAndChillScreenShot} 1280w, ${orbitAndChillScreenShot} 2560w`,
+0330:           placeholder: orbitAndChillScreenShot,
+0331:         },
+0332:         {
+0333:           srcSet: `${orbitAndChillScreenShot2} 1280w, ${orbitAndChillScreenShot2} 2560w`,
+0334:           placeholder: orbitAndChillScreenShot2,
+0335:         },
+0336:       ],
+0337:     },
+0338:   },
+0339:   {
+0340:     id: 'sweldo',
+0341:     title: 'Sweldo (Nextron Version)',
+0342:     description:
+0343:       'The latest version of Sweldo built using Nextron, offering enhanced features and performance.',
+0344:     technologies: ['Nextron', 'Electron', 'React'],
+0345:     image: sweldoNextron,
+0346:     link: '/projects/sweldo',
+0347:     scrollView: {
+0348:       modelType: 'laptop',
+0349:       alt: 'Nextron Sweldo salary system',
+0350:       textures: [
+0351:         {
+0352:           srcSet: `${sweldoNextron} 1280w, ${sweldoNextron} 2560w`,
+0353:           placeholder: sweldoNextron,
+0354:         },
+0355:       ],
+0356:     },
+0357:   },
+0358:   {
+0359:     id: 'sweldo-old',
+0360:     title: 'Sweldo (Old Version)',
+0361:     description:
+0362:       "Sweldo stands for Salary in Filipino. It's a web system that allows an excel upload of employees' attendance data to be processed and then displayed in a user-friendly format. The app was built using Flutterflow and Firebase and Supabase.",
+0363:     technologies: ['Flutterflow', 'Firebase', 'Supabase'],
+0364:     image: sweldoScreenShot,
+0365:     link: '/projects/sweldo-old',
+0366:     scrollView: {
+0367:       modelType: 'laptop',
+0368:       alt: 'Old Sweldo salary system',
+0369:       textures: [
+0370:         {
+0371:           srcSet: `${sweldoScreenShot} 1280w, ${sweldoScreenShot} 2560w`,
+0372:           placeholder: sweldoScreenShot,
+0373:         },
+0374:       ],
+0375:     },
+0376:   },
+0377:   {
+0378:     id: 'airline',
+0379:     title: 'Airline Crew Scheduling',
+0380:     description:
+0381:       'Airline Crew Scheduling is a Salesforce LWC component designed to help airline companies manage their crew scheduling processes. It allows users to create and manage flight schedules, assign crew members to flights.',
+0382:     technologies: ['Salesforce', 'LWC', 'JavaScript'],
+0383:     image: airlineCrewSchedulingScreenShot,
+0384:     link: '/projects/airlineCrewScheduling',
+0385:     scrollView: {
+0386:       modelType: 'laptop',
+0387:       alt: 'Airline Crew Scheduling',
+0388:       textures: [
+0389:         {
+0390:           srcSet: `${airlineCrewSchedulingScreenShot} 1280w, ${airlineCrewSchedulingScreenShot} 2560w`,
+0391:           placeholder: airlineCrewSchedulingScreenShot,
+0392:         },
+0393:       ],
+0394:     },
+0395:   },
+0396:   {
+0397:     id: 'testmanship',
+0398:     title: 'Testmanship',
+0399:     description:
+0400:       'Testmanship is a sophisticated web application designed to help language learners track their writing progress and assess their preparedness across different CEFR (Common European Framework of Reference for Languages) levels.',
+0401:     technologies: ['Next.js', 'AI', 'Supabase'],
+0402:     image: testmanshipScreenShot,
+0403:     link: '/projects/testmanship',
+0404:     scrollView: {
+0405:       modelType: 'laptop',
+0406:       alt: 'Testmanship Language Learning Hub',
+0407:       textures: [
+0408:         {
+0409:           srcSet: `${testmanshipScreenShot} 1280w, ${testmanshipScreenShotLarge} 2560w`,
+0410:           placeholder: testmanshipScreenShotPlaceholder,
+0411:         },
+0412:       ],
+0413:     },
+0414:   },
+0415:   {
+0416:     id: 'lotelkotlin',
+0417:     title: 'Lotel Kotlin',
+0418:     description:
+0419:       'Native Android rebuild of the Lotel hotel management system using Kotlin and Jetpack Compose. Eliminates JavaScript bridge overhead for instant startup, smooth animations, and efficient memory management. Features financial metrics, room booking, transaction tracking, remittance management, and payroll with Material Design 3.',
+0420:     technologies: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Android'],
+0421:     image: lotelKotlinHomeDashboard,
+0422:     link: '/projects/lotelkotlin',
+0423:     featured: true,
+0424:     scrollView: {
+0425:       modelType: 'phone',
+0426:       alt: 'Lotel Kotlin native Android hotel management system',
+0427:       textures: [
+0428:         {
+0429:           srcSet: `${lotelKotlinHomeDashboard} 375w, ${lotelKotlinHomeDashboard} 750w`,
+0430:           placeholder: lotelKotlinHomeDashboard,
+0431:         },
+0432:         {
+0433:           srcSet: `${lotelKotlinMetrics} 375w, ${lotelKotlinMetrics} 750w`,
+0434:           placeholder: lotelKotlinMetrics,
+0435:         },
+0436:       ],
+0437:     },
+0438:   },
+0439:   {
+0440:     id: 'lotelreactnative',
+0441:     title: 'Lotel React Native',
+0442:     description:
+0443:       'Hotel management system built with React Native and Expo. Featured sales dashboard with occupancy metrics, handymen payment tracking, grocery profitability analytics, remittance management, beddings inventory, maintenance issue tracking, and room booking management. Now superseded by the native Kotlin version for better performance.',
+0444:     technologies: ['React Native', 'Expo', 'Firebase'],
+0445:     image: lotelReactNativeSalesDashboard,
+0446:     link: '/projects/lotelreactnative',
+0447:     featured: false,
+0448:     scrollView: {
+0449:       modelType: 'phone',
+0450:       alt: 'Lotel React Native hotel management system',
+[TRUNCATED: 506 lines total]
+
+------------------------------------------------------------
+FILE 08: app\hooks\use-home-page.js
+------------------------------------------------------------
+0001: import { useEffect, useState } from 'react';
+0002: import { useSectionRefs } from '~/utils/ref-management';
+0003: import { useHomeObservers } from '~/utils/home-observers';
+0004: import {
+0005:   createSectionNavigationHandler,
+0006:   addSectionNavigationListener,
+0007: } from '~/utils/navigation';
+0008: 
+0009: export const useHomePage = projectCount => {
+0010:   const [visibleSections, setVisibleSections] = useState([]);
+0011:   const [currentProject, setCurrentProject] = useState(0);
+0012:   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
+0013:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0014: 
+0015:   const { intro, details, projectRefs, sections } = useSectionRefs(projectCount);
+0016: 
+0017:   const { setupSectionObserver, setupProjectObserver, setupScrollIndicatorObserver } =
+0018:     useHomeObservers({
+0019:       sections,
+0020:       visibleSections,
+0021:       setVisibleSections,
+0022:       setCurrentProject,
+0023:       setCurrentSectionIndex,
+0024:       setScrollIndicatorHidden,
+0025:       intro,
+0026:     });
+0027: 
+0028:   // Section intersection observer
+0029:   useEffect(() => {
+0030:     if (!sections.every(section => section.current)) return;
+0031: 
+0032:     const observer = setupSectionObserver();
+0033:     return () => observer.disconnect();
+0034:   }, [sections, visibleSections]);
+0035: 
+0036:   // Project and scroll indicator observers
+0037:   useEffect(() => {
+0038:     const projectObserver = setupProjectObserver();
+0039:     const indicatorObserver = setupScrollIndicatorObserver();
+0040: 
+0041:     return () => {
+0042:       projectObserver.disconnect();
+0043:       indicatorObserver.disconnect();
+0044:     };
+0045:   }, [visibleSections]);
+0046: 
+0047:   // Section navigation
+0048:   useEffect(() => {
+0049:     const handler = createSectionNavigationHandler(
+0050:       sections,
+0051:       currentSectionIndex,
+0052:       setCurrentSectionIndex
+0053:     );
+0054:     return addSectionNavigationListener(handler);
+0055:   }, [currentSectionIndex, sections]);
+0056: 
+0057:   // Handle navigate-to-intro from stacking cards
+0058:   useEffect(() => {
+0059:     const handleNavigateToIntro = () => {
+0060:       if (intro.current) {
+0061:         intro.current.scrollIntoView({
+0062:           behavior: 'smooth',
+0063:           block: 'center',
+0064:         });
+0065:         setCurrentSectionIndex(0);
+0066:       }
+0067:     };
+0068: 
+0069:     window.addEventListener('navigate-to-intro', handleNavigateToIntro);
+0070:     return () => window.removeEventListener('navigate-to-intro', handleNavigateToIntro);
+0071:   }, [intro]);
+0072: 
+0073:   return {
+0074:     // State
+0075:     visibleSections,
+0076:     currentProject,
+0077:     scrollIndicatorHidden,
+0078:     currentSectionIndex,
+0079: 
+0080:     // Refs
+0081:     intro,
+0082:     details,
+0083:     projectRefs,
+0084:     sections,
+0085:   };
+0086: };
+0087: 
+
+------------------------------------------------------------
+FILE 09: app\utils\home-observers.js
+------------------------------------------------------------
+0001: import {
+0002:   createSectionObserver,
+0003:   createProjectObserver,
+0004:   createScrollIndicatorObserver,
+0005:   observeSections,
+0006: } from './intersection-observers';
+0007: 
+0008: export const useHomeObservers = ({
+0009:   sections,
+0010:   visibleSections,
+0011:   setVisibleSections,
+0012:   setCurrentProject,
+0013:   setCurrentSectionIndex,
+0014:   setScrollIndicatorHidden,
+0015:   intro,
+0016: }) => {
+0017:   const setupSectionObserver = () => {
+0018:     const handleSectionChange = (section, entry) => {
+0019:       const sectionIndex = sections.findIndex(s => s.current === section);
+0020: 
+0021:       console.log('Section in view:', {
+0022:         sectionIndex,
+0023:         id: section.id,
+0024:         isIntersecting: entry.isIntersecting,
+0025:         intersectionRatio: entry.intersectionRatio,
+0026:       });
+0027: 
+0028:       if (visibleSections.includes(section)) return;
+0029: 
+0030:       setVisibleSections(prevSections => [...prevSections, section]);
+0031: 
+0032:       if (sectionIndex !== -1) {
+0033:         setCurrentSectionIndex(sectionIndex);
+0034:       }
+0035:     };
+0036: 
+0037:     const observer = createSectionObserver(handleSectionChange);
+0038:     observeSections(observer, sections);
+0039: 
+0040:     // Immediately check if any sections are already visible
+0041:     sections.forEach(section => {
+0042:       if (section.current) {
+0043:         const rect = section.current.getBoundingClientRect();
+0044:         const windowHeight = window.innerHeight;
+0045:         // Check if section is within viewport (with same margin logic as observer)
+0046:         const margin = windowHeight * 0.2;
+0047:         if (rect.top < windowHeight - margin && rect.bottom > margin) {
+0048:           handleSectionChange(section.current, {
+0049:             isIntersecting: true,
+0050:             intersectionRatio: 1,
+0051:           });
+0052:         }
+0053:       }
+0054:     });
+0055: 
+0056:     return observer;
+0057:   };
+0058: 
+0059:   const setupProjectObserver = () => {
+0060:     const observer = createProjectObserver(sections, sectionIndex => {
+0061:       // Handle intro and details sections specially
+0062:       if (sectionIndex === 0 || sectionIndex === sections.length - 1) {
+0063:         setCurrentProject(0);
+0064:       } else {
+0065:         setCurrentProject(sectionIndex);
+0066:       }
+0067:     });
+0068: 
+0069:     observeSections(observer, sections);
+0070:     return observer;
+0071:   };
+0072: 
+0073:   const setupScrollIndicatorObserver = () => {
+0074:     const observer = createScrollIndicatorObserver(setScrollIndicatorHidden);
+0075:     if (intro.current) {
+0076:       observer.observe(intro.current);
+0077:     }
+0078:     return observer;
+0079:   };
+0080: 
+0081:   return {
+0082:     setupSectionObserver,
+0083:     setupProjectObserver,
+0084:     setupScrollIndicatorObserver,
+0085:   };
+0086: };
+0087: 
+
+------------------------------------------------------------
+FILE 10: app\hooks\useParallax.js
+------------------------------------------------------------
+0001: import { useReducedMotion } from 'framer-motion';
+0002: import { useEffect } from 'react';
+0003: 
+0004: export function useParallax(multiplier, onChange) {
+0005:   const reduceMotion = useReducedMotion();
+0006: 
+0007:   useEffect(() => {
+0008:     let ticking = false;
+0009:     let animationFrame = null;
+0010: 
+0011:     const animate = () => {
+0012:       const { innerHeight } = window;
+0013:       const offsetValue = Math.max(0, window.scrollY) * multiplier;
+0014:       const clampedOffsetValue = Math.max(
+0015:         -innerHeight,
+0016:         Math.min(innerHeight, offsetValue)
+0017:       );
+0018:       onChange(clampedOffsetValue);
+0019:       ticking = false;
+0020:     };
+0021: 
+0022:     const handleScroll = () => {
+0023:       if (!ticking) {
+0024:         ticking = true;
+0025:         animationFrame = requestAnimationFrame(animate);
+0026:       }
+0027:     };
+0028: 
+0029:     if (!reduceMotion) {
+0030:       window.addEventListener('scroll', handleScroll);
+0031:       handleScroll();
+0032:     }
+0033: 
+0034:     return () => {
+0035:       window.removeEventListener('scroll', handleScroll);
+0036:       cancelAnimationFrame(animationFrame);
+0037:     };
+0038:   }, [multiplier, onChange, reduceMotion]);
+0039: }
+0040: 
+
+------------------------------------------------------------
+FILE 11: app\hooks\useInViewport.js
+------------------------------------------------------------
+0001: import { useEffect, useState } from 'react';
+0002: 
+0003: export function useInViewport(
+0004:   elementRef,
+0005:   unobserveOnIntersect,
+0006:   options = {},
+0007:   shouldObserve = true
+0008: ) {
+0009:   const [intersect, setIntersect] = useState(false);
+0010:   const [isUnobserved, setIsUnobserved] = useState(false);
+0011: 
+0012:   useEffect(() => {
+0013:     if (!elementRef?.current) return;
+0014: 
+0015:     const observer = new IntersectionObserver(([entry]) => {
+0016:       const { isIntersecting, target } = entry;
+0017: 
+0018:       setIntersect(isIntersecting);
+0019: 
+0020:       if (isIntersecting && unobserveOnIntersect) {
+0021:         observer.unobserve(target);
+0022:         setIsUnobserved(true);
+0023:       }
+0024:     }, options);
+0025: 
+0026:     if (!isUnobserved && shouldObserve) {
+0027:       observer.observe(elementRef.current);
+0028:     }
+0029: 
+0030:     return () => observer.disconnect();
+0031:   }, [elementRef, unobserveOnIntersect, options, isUnobserved, shouldObserve]);
+0032: 
+0033:   return intersect;
+0034: }
+0035: 
+
+------------------------------------------------------------
+FILE 12: app\components\carousel\carousel.jsx
+------------------------------------------------------------
+0001: import { animate, useReducedMotion } from 'framer-motion';
+0002: import { useInViewport } from '~/hooks';
+0003: import { useCallback, useEffect, useRef, useState } from 'react';
+0004: import {
+0005:   Color,
+0006:   LinearFilter,
+0007:   Mesh,
+0008:   OrthographicCamera,
+0009:   PlaneGeometry,
+0010:   LinearSRGBColorSpace,
+0011:   Scene,
+0012:   ShaderMaterial,
+0013:   WebGLRenderer,
+0014: } from 'three';
+0015: import { resolveSrcFromSrcSet } from '~/utils/image';
+0016: import { cssProps } from '~/utils/style';
+0017: import { cleanRenderer, cleanScene, textureLoader } from '~/utils/three';
+0018: import styles from './carousel.module.css';
+0019: import fragment from './carousel-fragment.glsl?raw';
+0020: import vertex from './carousel-vertex.glsl?raw';
+0021: 
+0022: function determineIndex(imageIndex, index, images, direction) {
+0023:   if (index !== null) return index;
+0024:   const length = images.length;
+0025:   const prevIndex = (imageIndex - 1 + length) % length;
+0026:   const nextIndex = (imageIndex + 1) % length;
+0027:   const finalIndex = direction > 0 ? nextIndex : prevIndex;
+0028:   return finalIndex;
+0029: }
+0030: 
+0031: export const Carousel = ({ width, height, images, placeholder, ...rest }) => {
+0032:   const [dragging, setDragging] = useState(false);
+0033:   const [imageIndex, setImageIndex] = useState(0);
+0034:   const [loaded, setLoaded] = useState(false);
+0035:   const [showPlaceholder, setShowPlaceholder] = useState(true);
+0036:   const [textures, setTextures] = useState();
+0037:   const [canvasRect, setCanvasRect] = useState();
+0038:   const canvas = useRef();
+0039:   const imagePlane = useRef();
+0040:   const geometry = useRef();
+0041:   const material = useRef();
+0042:   const scene = useRef();
+0043:   const camera = useRef();
+0044:   const renderer = useRef();
+0045:   const animating = useRef(false);
+0046:   const swipeDirection = useRef();
+0047:   const lastSwipePosition = useRef();
+0048:   const scheduledAnimationFrame = useRef();
+0049:   const reduceMotion = useReducedMotion();
+0050:   const inViewport = useInViewport(canvas, true);
+0051:   const placeholderRef = useRef();
+0052:   const initSwipeX = useRef();
+0053: 
+0054:   const currentImageAlt = `Slide ${imageIndex + 1} of ${images.length}. ${
+0055:     images[imageIndex].alt
+0056:   }`;
+0057: 
+0058:   useEffect(() => {
+0059:     if (dragging) {
+0060:       document.body.style.cursor = 'grabbing';
+0061:     }
+0062: 
+0063:     return () => {
+0064:       document.body.style.cursor = '';
+0065:     };
+0066:   }, [dragging]);
+0067: 
+0068:   useEffect(() => {
+0069:     const cameraOptions = [width / -2, width / 2, height / 2, height / -2, 1, 1000];
+0070:     renderer.current = new WebGLRenderer({
+0071:       canvas: canvas.current,
+0072:       antialias: false,
+0073:       alpha: true,
+0074:       powerPreference: 'high-performance',
+0075:       failIfMajorPerformanceCaveat: true,
+0076:     });
+0077:     camera.current = new OrthographicCamera(...cameraOptions);
+0078:     scene.current = new Scene();
+0079:     renderer.current.setPixelRatio(2);
+0080:     renderer.current.setClearColor(0x111111, 1.0);
+0081:     renderer.current.setSize(width, height);
+0082:     renderer.current.domElement.style.width = '100%';
+0083:     renderer.current.domElement.style.height = 'auto';
+0084:     scene.current.background = new Color(0x111111);
+0085:     camera.current.position.z = 1;
+0086: 
+0087:     return () => {
+0088:       animating.current = false;
+0089:       cleanScene(scene.current);
+0090:       cleanRenderer(renderer.current);
+0091:     };
+0092:   }, [height, width]);
+0093: 
+0094:   useEffect(() => {
+0095:     let mounted = true;
+0096: 
+0097:     const loadImages = async () => {
+0098:       const anisotropy = renderer.current.capabilities.getMaxAnisotropy();
+0099: 
+0100:       const texturePromises = images.map(async image => {
+0101:         const imageSrc = image.srcSet ? await resolveSrcFromSrcSet(image) : image.src;
+0102:         const imageTexture = await textureLoader.loadAsync(imageSrc);
+0103:         await renderer.current.initTexture(imageTexture);
+0104:         imageTexture.colorSpace = LinearSRGBColorSpace;
+0105:         imageTexture.minFilter = LinearFilter;
+0106:         imageTexture.magFilter = LinearFilter;
+0107:         imageTexture.anisotropy = anisotropy;
+0108:         imageTexture.generateMipmaps = false;
+0109:         return imageTexture;
+0110:       });
+0111: 
+0112:       const textures = await Promise.all(texturePromises);
+0113: 
+0114:       // Cancel if the component has unmounted during async code
+0115:       if (!mounted) return;
+0116: 
+0117:       material.current = new ShaderMaterial({
+0118:         uniforms: {
+0119:           dispFactor: { type: 'f', value: 0 },
+0120:           direction: { type: 'f', value: 1 },
+0121:           currentImage: { type: 't', value: textures[0] },
+0122:           nextImage: { type: 't', value: textures[1] },
+0123:           reduceMotion: { type: 'b', value: reduceMotion },
+0124:         },
+0125:         vertexShader: vertex,
+0126:         fragmentShader: fragment,
+0127:         transparent: false,
+0128:         opacity: 1,
+0129:       });
+0130: 
+0131:       geometry.current = new PlaneGeometry(width, height, 1);
+0132:       imagePlane.current = new Mesh(geometry.current, material.current);
+0133:       imagePlane.current.position.set(0, 0, 0);
+0134:       scene.current.add(imagePlane.current);
+0135: 
+0136:       setLoaded(true);
+0137:       setTextures(textures);
+0138: 
+0139:       requestAnimationFrame(() => {
+0140:         renderer.current.render(scene.current, camera.current);
+0141:       });
+0142:     };
+0143: 
+0144:     if (inViewport && !loaded) {
+0145:       loadImages();
+0146:     }
+0147: 
+0148:     return () => {
+0149:       mounted = false;
+0150:     };
+0151:   }, [height, images, inViewport, loaded, reduceMotion, width]);
+0152: 
+0153:   const goToIndex = useCallback(
+0154:     ({ index, direction = 1 }) => {
+0155:       if (!textures) return;
+0156:       setImageIndex(index);
+0157:       const { uniforms } = material.current;
+0158:       uniforms.nextImage.value = textures[index];
+0159:       uniforms.direction.value = direction;
+0160: 
+0161:       const onComplete = () => {
+0162:         uniforms.currentImage.value = textures[index];
+0163:         uniforms.dispFactor.value = 0;
+0164:         animating.current = false;
+0165:       };
+0166: 
+0167:       if (uniforms.dispFactor.value !== 1) {
+0168:         animating.current = true;
+0169: 
+0170:         animate(uniforms.dispFactor.value, 1, {
+0171:           type: 'spring',
+0172:           stiffness: 100,
+0173:           damping: 20,
+0174:           restSpeed: 0.001,
+0175:           restDelta: 0.001,
+0176:           onUpdate: value => {
+0177:             uniforms.dispFactor.value = value;
+0178:           },
+0179:           onComplete,
+0180:         });
+0181:       }
+0182:     },
+0183:     [textures]
+0184:   );
+0185: 
+0186:   const navigate = useCallback(
+0187:     ({ direction, index = null, ...rest }) => {
+0188:       if (!loaded) return;
+0189: 
+0190:       if (animating.current) {
+0191:         cancelAnimationFrame(scheduledAnimationFrame.current);
+0192:         scheduledAnimationFrame.current = requestAnimationFrame(() =>
+0193:           navigate({ direction, index, ...rest })
+0194:         );
+0195:         return;
+0196:       }
+0197: 
+0198:       const finalIndex = determineIndex(imageIndex, index, textures, direction);
+0199:       goToIndex({ index: finalIndex, direction: direction, ...rest });
+0200:     },
+0201:     [goToIndex, imageIndex, loaded, textures]
+0202:   );
+0203: 
+0204:   const onNavClick = useCallback(
+0205:     index => {
+0206:       if (index === imageIndex) return;
+0207:       const direction = index > imageIndex ? 1 : -1;
+0208:       navigate({ direction, index });
+0209:     },
+0210:     [imageIndex, navigate]
+0211:   );
+0212: 
+0213:   useEffect(() => {
+0214:     const handleResize = () => {
+0215:       const rect = canvas.current.getBoundingClientRect();
+0216:       setCanvasRect(rect);
+0217:     };
+0218: 
+0219:     window.addEventListener('resize', handleResize);
+0220:     handleResize();
+0221: 
+0222:     return () => {
+0223:       window.removeEventListener('resize', handleResize);
+0224:     };
+0225:   }, []);
+0226: 
+0227:   useEffect(() => {
+0228:     let animation;
+0229: 
+0230:     const animate = () => {
+0231:       animation = requestAnimationFrame(animate);
+0232:       if (animating.current) {
+0233:         renderer.current.render(scene.current, camera.current);
+0234:       }
+0235:     };
+0236: 
+0237:     animation = requestAnimationFrame(animate);
+0238: 
+0239:     return () => {
+0240:       cancelAnimationFrame(animation);
+0241:     };
+0242:   }, []);
+0243: 
+0244:   useEffect(() => {
+0245:     if (placeholder) {
+0246:       const purgePlaceholder = () => {
+0247:         setShowPlaceholder(false);
+0248:       };
+0249: 
+0250:       const placeholderElement = placeholderRef.current;
+0251:       placeholderElement.addEventListener('transitionend', purgePlaceholder);
+0252: 
+0253:       return () => {
+0254:         if (placeholderElement) {
+0255:           placeholderElement.removeEventListener('transitionend', purgePlaceholder);
+0256:         }
+0257:       };
+0258:     }
+0259:   }, [placeholder]);
+0260: 
+0261:   const onSwipeMove = useCallback(
+0262:     x => {
+0263:       if (animating.current || !material.current || !textures) return;
+0264:       lastSwipePosition.current = x;
+0265:       const absoluteX = Math.abs(x);
+0266:       const containerWidth = canvasRect.width;
+0267:       swipeDirection.current = x > 0 ? -1 : 1;
+0268:       const swipePercentage = 1 - ((absoluteX - containerWidth) / containerWidth) * -1;
+0269:       const nextIndex = determineIndex(imageIndex, null, images, swipeDirection.current);
+0270:       const uniforms = material.current.uniforms;
+0271:       const displacementClamp = Math.min(Math.max(swipePercentage, 0), 1);
+0272: 
+0273:       uniforms.currentImage.value = textures[imageIndex];
+0274:       uniforms.nextImage.value = textures[nextIndex];
+0275:       uniforms.direction.value = swipeDirection.current;
+0276: 
+0277:       uniforms.dispFactor.value = displacementClamp;
+0278: 
+0279:       requestAnimationFrame(() => {
+0280:         renderer.current.render(scene.current, camera.current);
+0281:       });
+0282:     },
+0283:     [canvasRect, imageIndex, images, textures]
+0284:   );
+0285: 
+0286:   const onSwipeEnd = useCallback(() => {
+0287:     if (!material.current) return;
+0288:     const uniforms = material.current.uniforms;
+0289:     const duration = (1 - uniforms.dispFactor.value) * 1000;
+0290:     const position = Math.abs(lastSwipePosition.current);
+0291:     const minSwipeDistance = canvasRect.width * 0.2;
+0292:     lastSwipePosition.current = 0;
+0293: 
+0294:     if (animating.current) return;
+0295:     if (position === 0 || !position) return;
+0296: 
+0297:     if (position > minSwipeDistance) {
+0298:       navigate({
+0299:         duration,
+0300:         direction: swipeDirection.current,
+0301:       });
+0302:     } else {
+0303:       uniforms.currentImage.value = uniforms.nextImage.value;
+0304:       uniforms.nextImage.value = uniforms.currentImage.value;
+0305:       uniforms.dispFactor.value = 1 - uniforms.dispFactor.value;
+0306: 
+0307:       navigate({
+0308:         direction: swipeDirection.current * -1,
+0309:         index: imageIndex,
+0310:       });
+0311:     }
+0312:   }, [canvasRect, imageIndex, navigate]);
+0313: 
+0314:   const handlePointerMove = useCallback(
+0315:     event => {
+0316:       onSwipeMove(event.clientX - initSwipeX.current);
+0317:     },
+0318:     [onSwipeMove]
+0319:   );
+0320: 
+0321:   const handlePointerUp = useCallback(() => {
+0322:     setDragging(false);
+0323:     onSwipeEnd();
+0324: 
+0325:     document.removeEventListener('pointerup', handlePointerUp);
+0326:     document.removeEventListener('pointermove', handlePointerMove);
+0327:   }, [handlePointerMove, onSwipeEnd]);
+0328: 
+0329:   const handlePointerDown = useCallback(
+0330:     event => {
+0331:       initSwipeX.current = event.clientX;
+0332:       setDragging(true);
+0333: 
+0334:       document.addEventListener('pointermove', handlePointerMove);
+0335:       document.addEventListener('pointerup', handlePointerUp);
+0336:     },
+0337:     [handlePointerMove, handlePointerUp]
+0338:   );
+0339: 
+0340:   const handleKeyDown = event => {
+0341:     switch (event.key) {
+0342:       case 'ArrowRight':
+0343:         navigate({ direction: 1 });
+0344:         break;
+0345:       case 'ArrowLeft':
+0346:         navigate({ direction: -1 });
+0347:         break;
+0348:     }
+0349:   };
+0350: 
+0351:   return (
+0352:     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+0353:     <div className={styles.carousel} onKeyDown={handleKeyDown} {...rest}>
+0354:       <div className={styles.content}>
+0355:         <div
+0356:           className={styles.imageWrapper}
+0357:           data-dragging={dragging}
+0358:           onPointerDown={handlePointerDown}
+0359:           style={cssProps({ aspectRatio: `${width} / ${height}` })}
+0360:         >
+0361:           <div
+0362:             aria-atomic
+0363:             className={styles.canvasWrapper}
+0364:             aria-live="polite"
+0365:             aria-label={currentImageAlt}
+0366:             role="img"
+0367:           >
+0368:             <canvas aria-hidden className={styles.canvas} ref={canvas} />
+0369:           </div>
+0370:           {showPlaceholder && placeholder && (
+0371:             <img
+0372:               aria-hidden
+0373:               className={styles.placeholder}
+0374:               data-loaded={loaded && !!textures}
+0375:               src={placeholder}
+0376:               ref={placeholderRef}
+0377:               alt=""
+0378:               role="presentation"
+0379:             />
+0380:           )}
+0381:         </div>
+0382:         <button
+0383:           className={styles.button}
+0384:           data-prev={true}
+0385:           aria-label="Previous slide"
+0386:           onClick={() => navigate({ direction: -1 })}
+0387:         >
+0388:           <ArrowLeft />
+0389:         </button>
+0390:         <button
+0391:           className={styles.button}
+0392:           data-next={true}
+0393:           aria-label="Next slide"
+0394:           onClick={() => navigate({ direction: 1 })}
+0395:         >
+0396:           <ArrowRight />
+0397:         </button>
+0398:       </div>
+0399:       <div className={styles.nav}>
+0400:         {images.map((image, index) => (
+0401:           <button
+0402:             className={styles.navButton}
+0403:             key={image.alt}
+0404:             onClick={() => onNavClick(index)}
+0405:             aria-label={`Jump to slide ${index + 1}`}
+0406:             aria-pressed={index === imageIndex}
+0407:           />
+0408:         ))}
+0409:       </div>
+0410:     </div>
+0411:   );
+0412: };
+0413: 
+0414: function ArrowLeft() {
+0415:   return (
+0416:     <svg fill="currentColor" width="18" height="42" viewBox="0 0 18 42">
+0417:       <path d="M18.03 1.375L16.47.125-.031 20.75l16.5 20.625 1.562-1.25L2.53 20.75z" />
+0418:     </svg>
+0419:   );
+0420: }
+0421: 
+0422: function ArrowRight() {
+0423:   return (
+0424:     <svg fill="currentColor" width="18" height="42" viewBox="0 0 18 42">
+0425:       <path d="M-.03 1.375L1.53.125l16.5 20.625-16.5 20.625-1.562-1.25 15.5-19.375z" />
+0426:     </svg>
+0427:   );
+0428: }
+0429: 
+
+------------------------------------------------------------
+FILE 13: app\utils\three.js
+------------------------------------------------------------
+0001: import { Cache, TextureLoader } from 'three';
+0002: import { DRACOLoader, GLTFLoader } from 'three-stdlib';
+0003: 
+0004: // Enable caching for all loaders
+0005: Cache.enabled = true;
+0006: 
+0007: const dracoLoader = new DRACOLoader();
+0008: const gltfLoader = new GLTFLoader();
+0009: dracoLoader.setDecoderPath('/draco/');
+0010: gltfLoader.setDRACOLoader(dracoLoader);
+0011: 
+0012: /**
+0013:  * GLTF model loader configured with draco decoder
+0014:  */
+0015: export const modelLoader = gltfLoader;
+0016: export const textureLoader = new TextureLoader();
+0017: 
+0018: /**
+0019:  * Clean up a scene's materials and geometry
+0020:  */
+0021: export const cleanScene = scene => {
+0022:   scene?.traverse(object => {
+0023:     if (!object.isMesh) return;
+0024: 
+0025:     object.geometry.dispose();
+0026: 
+0027:     if (object.material.isMaterial) {
+0028:       cleanMaterial(object.material);
+0029:     } else {
+0030:       for (const material of object.material) {
+0031:         cleanMaterial(material);
+0032:       }
+0033:     }
+0034:   });
+0035: };
+0036: 
+0037: /**
+0038:  * Clean up and dispose of a material
+0039:  */
+0040: export const cleanMaterial = material => {
+0041:   material.dispose();
+0042: 
+0043:   for (const key of Object.keys(material)) {
+0044:     const value = material[key];
+0045:     if (value && typeof value === 'object' && 'minFilter' in value) {
+0046:       value.dispose();
+0047: 
+0048:       // Close GLTF bitmap textures
+0049:       value.source?.data?.close?.();
+0050:     }
+0051:   }
+0052: };
+0053: 
+0054: /**
+0055:  * Clean up and dispose of a renderer
+0056:  */
+0057: export const cleanRenderer = renderer => {
+0058:   renderer.dispose();
+0059:   renderer = null;
+0060: };
+0061: 
+0062: /**
+0063:  * Clean up lights by removing them from their parent
+0064:  */
+0065: export const removeLights = lights => {
+0066:   for (const light of lights) {
+0067:     light.parent.remove(light);
+0068:   }
+0069: };
+0070: 
+0071: /**
+0072:  * Get child by name
+0073:  */
+0074: export const getChild = (name, object) => {
+0075:   let node;
+0076: 
+0077:   object.traverse(child => {
+0078:     if (child.name === name) {
+0079:       node = child;
+0080:     }
+0081:   });
+0082: 
+0083:   return node;
+0084: };
+0085: 
+
+------------------------------------------------------------
+FILE 14: app\components\model\device-models.js
+------------------------------------------------------------
+0001: import iphone11 from '~/assets/iphone-11.glb';
+0002: import macbookPro from '~/assets/macbook-pro.glb';
+0003: 
+0004: export const ModelAnimationType = {
+0005:   SpringUp: 'spring-up',
+0006:   LaptopOpen: 'laptop-open',
+0007: };
+0008: 
+0009: export const deviceModels = {
+0010:   phone: {
+0011:     url: iphone11,
+0012:     width: 374,
+0013:     height: 512,
+0014:     position: { x: 0, y: 0, z: 0 },
+0015:     animation: ModelAnimationType.SpringUp,
+0016:   },
+0017:   laptop: {
+0018:     url: macbookPro,
+0019:     width: 1280,
+0020:     height: 800,
+0021:     position: { x: 0, y: 0, z: 0 },
+0022:     animation: ModelAnimationType.LaptopOpen,
+0023:   },
+0024: };
+0025: 
+
+------------------------------------------------------------
+FILE 15: app\components\model\index.js
+------------------------------------------------------------
+0001: export { Model } from './model';
+0002: 
+
+------------------------------------------------------------
+FILE 16: app\components\model\model.jsx
+------------------------------------------------------------
+0001: import { animate, useReducedMotion, useSpring } from 'framer-motion';
+0002: import { useInViewport } from '~/hooks';
+0003: import {
+0004:   createRef,
+0005:   startTransition,
+0006:   useCallback,
+0007:   useEffect,
+0008:   useRef,
+0009:   useState,
+0010: } from 'react';
+0011: import {
+0012:   AmbientLight,
+0013:   Color,
+0014:   DirectionalLight,
+0015:   Group,
+0016:   MathUtils,
+0017:   Mesh,
+0018:   MeshBasicMaterial,
+0019:   MeshDepthMaterial,
+0020:   OrthographicCamera,
+0021:   PerspectiveCamera,
+0022:   PlaneGeometry,
+0023:   SRGBColorSpace,
+0024:   Scene,
+0025:   ShaderMaterial,
+0026:   Vector3,
+0027:   WebGLRenderTarget,
+0028:   WebGLRenderer,
+0029: } from 'three';
+0030: import { HorizontalBlurShader, VerticalBlurShader } from 'three-stdlib';
+0031: import { resolveSrcFromSrcSet } from '~/utils/image';
+0032: import { classes, cssProps, numToMs } from '~/utils/style';
+0033: import {
+0034:   cleanRenderer,
+0035:   cleanScene,
+0036:   modelLoader,
+0037:   removeLights,
+0038:   textureLoader,
+0039: } from '~/utils/three';
+0040: import { ModelAnimationType } from './device-models';
+0041: import { throttle } from '~/utils/throttle';
+0042: import styles from './model.module.css';
+0043: 
+0044: const MeshType = {
+0045:   Frame: 'Frame',
+0046:   Logo: 'Logo',
+0047:   Screen: 'Screen',
+0048: };
+0049: 
+0050: const rotationSpringConfig = {
+0051:   stiffness: 40,
+0052:   damping: 20,
+0053:   mass: 1.4,
+0054:   restSpeed: 0.001,
+0055: };
+0056: 
+0057: export const Model = ({
+0058:   models,
+0059:   show = true,
+0060:   showDelay = 0,
+0061:   cameraPosition = { x: 0, y: 0, z: 8 },
+0062:   style,
+0063:   className,
+0064:   onLoad,
+0065:   alt,
+0066:   ...rest
+0067: }) => {
+0068:   const [loaded, setLoaded] = useState(false);
+0069:   const container = useRef();
+0070:   const canvas = useRef();
+0071:   const camera = useRef();
+0072:   const modelGroup = useRef();
+0073:   const scene = useRef();
+0074:   const renderer = useRef();
+0075:   const shadowGroup = useRef();
+0076:   const renderTarget = useRef();
+0077:   const renderTargetBlur = useRef();
+0078:   const shadowCamera = useRef();
+0079:   const depthMaterial = useRef();
+0080:   const horizontalBlurMaterial = useRef();
+0081:   const verticalBlurMaterial = useRef();
+0082:   const plane = useRef();
+0083:   const lights = useRef();
+0084:   const blurPlane = useRef();
+0085:   const fillPlane = useRef();
+0086:   const isInViewport = useInViewport(container, false, { threshold: 0.2 });
+0087:   const reduceMotion = useReducedMotion();
+0088:   const rotationX = useSpring(0, rotationSpringConfig);
+0089:   const rotationY = useSpring(0, rotationSpringConfig);
+0090:   const webglSupported = useRef(false);
+0091: 
+0092:   useEffect(() => {
+0093:     const { clientWidth, clientHeight } = container.current;
+0094: 
+0095:     try {
+0096:       renderer.current = new WebGLRenderer({
+0097:         canvas: canvas.current,
+0098:         alpha: true,
+0099:         antialias: false,
+0100:         powerPreference: 'high-performance',
+0101:         failIfMajorPerformanceCaveat: false,
+0102:       });
+0103:     } catch (error) {
+0104:       console.warn('WebGL not supported or context lost:', error);
+0105:       return;
+0106:     }
+0107: 
+0108:     // Check if WebGL context was created successfully
+0109:     if (!renderer.current.getContext()) {
+0110:       console.warn('WebGL context could not be created');
+0111:       renderer.current = null;
+0112:       return;
+0113:     }
+0114: 
+0115:     webglSupported.current = true;
+0116:     renderer.current.setPixelRatio(2);
+0117:     renderer.current.setSize(clientWidth, clientHeight);
+0118:     renderer.current.outputColorSpace = SRGBColorSpace;
+0119: 
+0120:     camera.current = new PerspectiveCamera(36, clientWidth / clientHeight, 0.1, 100);
+0121:     camera.current.position.set(cameraPosition.x, cameraPosition.y, cameraPosition.z);
+0122:     scene.current = new Scene();
+0123: 
+0124:     modelGroup.current = new Group();
+0125:     scene.current.add(modelGroup.current);
+0126: 
+0127:     // Lighting
+0128:     const ambientLight = new AmbientLight(0xffffff, 1.2);
+0129:     const keyLight = new DirectionalLight(0xffffff, 1.1);
+0130:     const fillLight = new DirectionalLight(0xffffff, 0.8);
+0131: 
+0132:     fillLight.position.set(-6, 2, 2);
+0133:     keyLight.position.set(0.5, 0, 0.866);
+0134:     lights.current = [ambientLight, keyLight, fillLight];
+0135:     lights.current.forEach(light => scene.current.add(light));
+0136: 
+0137:     // The shadow container, if you need to move the plane just move this
+0138:     shadowGroup.current = new Group();
+0139:     scene.current.add(shadowGroup.current);
+0140:     shadowGroup.current.position.set(0, 0, -0.8);
+0141:     shadowGroup.current.rotateX(Math.PI / 2);
+0142: 
+0143:     const renderTargetSize = 512;
+0144:     const planeWidth = 8;
+0145:     const planeHeight = 8;
+0146:     const cameraHeight = 1.5;
+0147:     const shadowOpacity = 0.8;
+0148:     const shadowDarkness = 3;
+0149: 
+0150:     // The render target that will show the shadows in the plane texture
+0151:     renderTarget.current = new WebGLRenderTarget(renderTargetSize, renderTargetSize);
+0152:     renderTarget.current.texture.generateMipmaps = false;
+0153: 
+0154:     // The render target that we will use to blur the first render target
+0155:     renderTargetBlur.current = new WebGLRenderTarget(renderTargetSize, renderTargetSize);
+0156:     renderTargetBlur.current.texture.generateMipmaps = false;
+0157: 
+0158:     // Make a plane and make it face up
+0159:     const planeGeometry = new PlaneGeometry(planeWidth, planeHeight).rotateX(Math.PI / 2);
+0160: 
+0161:     const planeMaterial = new MeshBasicMaterial({
+0162:       map: renderTarget.current.texture,
+0163:       opacity: shadowOpacity,
+0164:       transparent: true,
+0165:     });
+0166: 
+0167:     plane.current = new Mesh(planeGeometry, planeMaterial);
+0168:     // The y from the texture is flipped!
+0169:     plane.current.scale.y = -1;
+0170:     shadowGroup.current.add(plane.current);
+0171: 
+0172:     // The plane onto which to blur the texture
+0173:     blurPlane.current = new Mesh(planeGeometry);
+0174:     blurPlane.current.visible = false;
+0175:     shadowGroup.current.add(blurPlane.current);
+0176: 
+0177:     // The plane with the color of the ground
+0178:     const fillMaterial = new MeshBasicMaterial({
+0179:       color: 0xffffff,
+0180:       opacity: 0,
+0181:       transparent: true,
+0182:     });
+0183: 
+0184:     fillPlane.current = new Mesh(planeGeometry, fillMaterial);
+0185:     fillPlane.current.rotateX(Math.PI);
+0186:     fillPlane.current.position.y -= 0.00001;
+0187:     shadowGroup.current.add(fillPlane.current);
+0188: 
+0189:     // The camera to render the depth material from
+0190:     shadowCamera.current = new OrthographicCamera(
+0191:       -planeWidth / 2,
+0192:       planeWidth / 2,
+0193:       planeHeight / 2,
+0194:       -planeHeight / 2,
+0195:       0,
+0196:       cameraHeight
+0197:     );
+0198:     // Get the camera to look up
+0199:     shadowCamera.current.rotation.x = Math.PI / 2;
+0200:     shadowGroup.current.add(shadowCamera.current);
+0201: 
+0202:     // Like MeshDepthMaterial, but goes from black to transparent
+0203:     depthMaterial.current = new MeshDepthMaterial();
+0204:     depthMaterial.current.userData.darkness = { value: shadowDarkness };
+0205:     depthMaterial.current.onBeforeCompile = shader => {
+0206:       shader.uniforms.darkness = depthMaterial.current.userData.darkness;
+0207:       shader.fragmentShader = `
+0208:         uniform float darkness;
+0209:         ${shader.fragmentShader.replace(
+0210:           'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
+0211:           'gl_FragColor = vec4( vec3( 0.0 ), ( 1.0 - fragCoordZ ) * darkness );'
+0212:         )}
+0213:       `;
+0214:     };
+0215:     depthMaterial.current.depthTest = false;
+0216:     depthMaterial.current.depthWrite = false;
+0217: 
+0218:     horizontalBlurMaterial.current = new ShaderMaterial(HorizontalBlurShader);
+0219:     horizontalBlurMaterial.current.depthTest = false;
+0220: 
+0221:     verticalBlurMaterial.current = new ShaderMaterial(VerticalBlurShader);
+0222:     verticalBlurMaterial.current.depthTest = false;
+0223: 
+0224:     const unsubscribeX = rotationX.on('change', renderFrame);
+0225:     const unsubscribeY = rotationY.on('change', renderFrame);
+0226: 
+0227:     return () => {
+0228:       if (!webglSupported.current) return;
+0229:       renderTarget.current?.dispose();
+0230:       renderTargetBlur.current?.dispose();
+0231:       removeLights(lights.current);
+0232:       cleanScene(scene.current);
+0233:       if (renderer.current) {
+0234:         cleanRenderer(renderer.current);
+0235:       }
+0236:       unsubscribeX();
+0237:       unsubscribeY();
+0238:     };
+0239:     // eslint-disable-next-line react-hooks/exhaustive-deps
+0240:   }, []);
+0241: 
+0242:   const blurShadow = useCallback(amount => {
+0243:     if (!renderer.current) return;
+0244: 
+0245:     blurPlane.current.visible = true;
+0246: 
+0247:     // Blur horizontally and draw in the renderTargetBlur
+0248:     blurPlane.current.material = horizontalBlurMaterial.current;
+0249:     blurPlane.current.material.uniforms.tDiffuse.value = renderTarget.current.texture;
+0250:     horizontalBlurMaterial.current.uniforms.h.value = amount * (1 / 256);
+0251: 
+0252:     renderer.current.setRenderTarget(renderTargetBlur.current);
+0253:     renderer.current.render(blurPlane.current, shadowCamera.current);
+0254: 
+0255:     // Blur vertically and draw in the main renderTarget
+0256:     blurPlane.current.material = verticalBlurMaterial.current;
+0257:     blurPlane.current.material.uniforms.tDiffuse.value = renderTargetBlur.current.texture;
+0258:     verticalBlurMaterial.current.uniforms.v.value = amount * (1 / 256);
+0259: 
+0260:     renderer.current.setRenderTarget(renderTarget.current);
+0261:     renderer.current.render(blurPlane.current, shadowCamera.current);
+0262: 
+0263:     blurPlane.current.visible = false;
+0264:   }, []);
+0265: 
+0266:   // Handle render passes for a single frame
+0267:   const renderFrame = useCallback(() => {
+0268:     if (!renderer.current) return;
+0269: 
+0270:     const blurAmount = 5;
+0271: 
+0272:     // Remove the background
+0273:     const initialBackground = scene.current.background;
+0274:     scene.current.background = null;
+0275: 
+0276:     // Force the depthMaterial to everything
+0277:     // cameraHelper.visible = false;
+0278:     scene.current.overrideMaterial = depthMaterial.current;
+0279: 
+0280:     // Render to the render target to get the depths
+0281:     renderer.current.setRenderTarget(renderTarget.current);
+0282:     renderer.current.render(scene.current, shadowCamera.current);
+0283: 
+0284:     // And reset the override material
+0285:     scene.current.overrideMaterial = null;
+0286: 
+0287:     blurShadow(blurAmount);
+0288: 
+0289:     // A second pass to reduce the artifacts
+0290:     // (0.4 is the minimum blur amout so that the artifacts are gone)
+0291:     blurShadow(blurAmount * 0.4);
+0292: 
+0293:     // Reset and render the normal scene
+0294:     renderer.current.setRenderTarget(null);
+0295:     scene.current.background = initialBackground;
+0296: 
+0297:     modelGroup.current.rotation.x = rotationX.get();
+0298:     modelGroup.current.rotation.y = rotationY.get();
+0299: 
+0300:     renderer.current.render(scene.current, camera.current);
+0301:   }, [blurShadow, rotationX, rotationY]);
+0302: 
+0303:   // Handle mouse move animation
+0304:   useEffect(() => {
+0305:     const onMouseMove = throttle(event => {
+0306:       const { innerWidth, innerHeight } = window;
+0307: 
+0308:       const position = {
+0309:         x: (event.clientX - innerWidth / 2) / innerWidth,
+0310:         y: (event.clientY - innerHeight / 2) / innerHeight,
+0311:       };
+0312: 
+0313:       rotationY.set(position.x / 2);
+0314:       rotationX.set(position.y / 2);
+0315:     }, 100);
+0316: 
+0317:     if (isInViewport && !reduceMotion) {
+0318:       window.addEventListener('mousemove', onMouseMove);
+0319:     }
+0320: 
+0321:     return () => {
+0322:       window.removeEventListener('mousemove', onMouseMove);
+0323:     };
+0324:   }, [isInViewport, reduceMotion, rotationX, rotationY]);
+0325: 
+0326:   // Handle window resize
+0327:   useEffect(() => {
+0328:     const handleResize = () => {
+0329:       if (!container.current || !renderer.current) return;
+0330: 
+0331:       const { clientWidth, clientHeight } = container.current;
+0332: 
+0333:       renderer.current.setSize(clientWidth, clientHeight);
+0334:       camera.current.aspect = clientWidth / clientHeight;
+0335:       camera.current.updateProjectionMatrix();
+0336: 
+0337:       renderFrame();
+0338:     };
+0339: 
+0340:     window.addEventListener('resize', handleResize);
+0341:     handleResize();
+0342: 
+0343:     return () => {
+0344:       window.removeEventListener('resize', handleResize);
+0345:     };
+0346:   }, [renderFrame]);
+0347: 
+0348:   return (
+0349:     <div
+0350:       className={classes(styles.model, className)}
+0351:       data-loaded={loaded}
+0352:       style={cssProps({ delay: numToMs(showDelay) }, style)}
+0353:       ref={container}
+0354:       role="img"
+0355:       aria-label={alt}
+0356:       {...rest}
+0357:     >
+0358:       <canvas className={styles.canvas} ref={canvas} />
+0359:       {models.map((model, index) => (
+0360:         <Device
+0361:           key={JSON.stringify(model.position)}
+0362:           renderer={renderer}
+0363:           modelGroup={modelGroup}
+0364:           show={show}
+0365:           showDelay={showDelay}
+0366:           renderFrame={renderFrame}
+0367:           index={index}
+0368:           setLoaded={setLoaded}
+0369:           onLoad={onLoad}
+0370:           model={model}
+0371:         />
+0372:       ))}
+0373:     </div>
+0374:   );
+0375: };
+0376: 
+0377: const Device = ({
+0378:   renderer,
+0379:   model,
+0380:   modelGroup,
+0381:   renderFrame,
+0382:   index,
+0383:   showDelay,
+0384:   setLoaded,
+0385:   onLoad,
+0386:   show,
+0387: }) => {
+0388:   const [loadDevice, setLoadDevice] = useState();
+0389:   const reduceMotion = useReducedMotion();
+0390:   const placeholderScreen = createRef();
+0391: 
+0392:   useEffect(() => {
+0393:     const applyScreenTexture = async (texture, node) => {
+0394:       if (!renderer.current) return;
+0395: 
+0396:       texture.colorSpace = SRGBColorSpace;
+0397:       texture.flipY = false;
+0398:       texture.anisotropy = renderer.current.capabilities.getMaxAnisotropy();
+0399:       texture.generateMipmaps = false;
+0400: 
+0401:       // Decode the texture to prevent jank on first render
+0402:       await renderer.current.initTexture(texture);
+0403: 
+0404:       node.material.color = new Color(0xffffff);
+0405:       node.material.transparent = true;
+0406:       node.material.map = texture;
+0407:     };
+0408: 
+0409:     // Generate promises to await when ready
+0410:     const load = async () => {
+0411:       const { texture, position, url } = model;
+0412:       let loadFullResTexture;
+0413:       let playAnimation;
+0414: 
+0415:       const [placeholder, gltf] = await Promise.all([
+0416:         await textureLoader.loadAsync(texture.placeholder),
+0417:         await modelLoader.loadAsync(url),
+0418:       ]);
+0419: 
+0420:       modelGroup.current.add(gltf.scene);
+0421: 
+0422:       gltf.scene.traverse(async node => {
+0423:         if (node.material) {
+0424:           node.material.color = new Color(0x1f2025);
+0425:         }
+0426: 
+0427:         if (node.name === MeshType.Screen) {
+0428:           // Create a copy of the screen mesh so we can fade it out
+0429:           // over the full resolution screen texture
+0430:           placeholderScreen.current = node.clone();
+0431:           placeholderScreen.current.material = node.material.clone();
+0432:           node.parent.add(placeholderScreen.current);
+0433:           placeholderScreen.current.material.opacity = 1;
+0434:           placeholderScreen.current.position.z += 0.001;
+0435: 
+0436:           applyScreenTexture(placeholder, placeholderScreen.current);
+0437: 
+0438:           loadFullResTexture = async () => {
+0439:             const image = await resolveSrcFromSrcSet(texture);
+0440:             const fullSize = await textureLoader.loadAsync(image);
+0441:             await applyScreenTexture(fullSize, node);
+0442: 
+0443:             animate(1, 0, {
+0444:               onUpdate: value => {
+0445:                 placeholderScreen.current.material.opacity = value;
+0446:                 renderFrame();
+0447:               },
+0448:             });
+0449:           };
+0450:         }
+[TRUNCATED: 554 lines total]
+
+------------------------------------------------------------
+FILE 17: app\components\model\model.module.css
+------------------------------------------------------------
+0001: @layer components {
+0002:   .model {
+0003:     position: relative;
+0004:     opacity: 0;
+0005: 
+0006:     &[data-loaded='true']:global {
+0007:       animation: fade-in 1s ease forwards var(--delay);
+0008:     }
+0009:   }
+0010: 
+0011:   .canvas {
+0012:     position: absolute;
+0013:     inset: 0;
+0014:   }
+0015: }
+0016: 
+
+------------------------------------------------------------
+FILE 18: app\components\model\model.stories.jsx
+------------------------------------------------------------
+0001: import phoneTexture2Large from '~/assets/gamestack-list-large.jpg';
+0002: import phoneTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
+0003: import phoneTexture2 from '~/assets/gamestack-list.jpg';
+0004: import phoneTextureLarge from '~/assets/gamestack-login-large.jpg';
+0005: import phoneTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
+0006: import phoneTexture from '~/assets/gamestack-login.jpg';
+0007: import laptopTexture from '~/assets/spr-lesson-builder-dark-large.jpg';
+0008: import laptopTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
+0009: import laptopTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
+0010: import { Model } from '~/components/model';
+0011: import { StoryContainer } from '../../../.storybook/story-container';
+0012: import { deviceModels } from './device-models';
+0013: 
+0014: export default {
+0015:   title: 'Model',
+0016: };
+0017: 
+0018: const modelStyle = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 };
+0019: 
+0020: export const Phone = () => (
+0021:   <StoryContainer padding={0}>
+0022:     <Model
+0023:       style={modelStyle}
+0024:       cameraPosition={{ x: 0, y: 0, z: 11.5 }}
+0025:       alt="Phone models"
+0026:       models={[
+0027:         {
+0028:           ...deviceModels.phone,
+0029:           position: { x: -0.6, y: 0.8, z: 0.1 },
+0030:           texture: {
+0031:             srcSet: `${phoneTexture} 375w, ${phoneTextureLarge} 750w`,
+0032:             placeholder: phoneTexturePlaceholder,
+0033:           },
+0034:         },
+0035:         {
+0036:           ...deviceModels.phone,
+0037:           position: { x: 0.6, y: -0.8, z: 0.4 },
+0038:           texture: {
+0039:             srcSet: `${phoneTexture2} 375w, ${phoneTexture2Large} 750w`,
+0040:             placeholder: phoneTexture2Placeholder,
+0041:           },
+0042:         },
+0043:       ]}
+0044:     />
+0045:   </StoryContainer>
+0046: );
+0047: 
+0048: export const Laptop = () => (
+0049:   <StoryContainer padding={0}>
+0050:     <Model
+0051:       style={modelStyle}
+0052:       cameraPosition={{ x: 0, y: 0, z: 8 }}
+0053:       alt="Laptop model"
+0054:       models={[
+0055:         {
+0056:           ...deviceModels.laptop,
+0057:           position: { x: 0, y: 0, z: 0 },
+0058:           texture: {
+0059:             srcSet: `${laptopTexture} 800w, ${laptopTextureLarge} 1920w`,
+0060:             placeholder: laptopTexturePlaceholder,
+0061:           },
+0062:         },
+0063:       ]}
+0064:     />
+0065:   </StoryContainer>
+0066: );
+0067: 
+
+=== 4. BUILD ERROR CONTEXT (no build was run) ===
+Last saved build log: .tmp\tipid-mobile-build.log (exit 0, no error)
+[2mbuild/server/[22m[35massets/server-build-BAbPWAtD.css                                  [39m[1m[2m  197.53 kB[22m[1m[22m
+[2mbuild/server/[22m[36mindex.js                                                          [39m[1m[2m    0.58 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.shift-focus-D7WW3j_L.js                           [39m[1m[2m    2.77 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.land-in-germany-CnYqEdtP.js                       [39m[1m[2m    3.06 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.finding-my-way-back-to-tech-Bw7MgoSV.js           [39m[1m[2m    3.57 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.from-salesforce-to-personal-projects-CV5ISLXi.js  [39m[1m[2m    3.68 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.teaching-german-tech-DhZaYpVZ.js                  [39m[1m[2m    3.97 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.pivoting-to-salesforce-NzHIWTv6.js                [39m[1m[2m    3.99 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/index-CBxX_XWe.js                                          [39m[1m[2m   16.55 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/server-build-C0bfoOB7.js                                   [39m[1m[33m  579.15 kB[39m[22m
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-BAbPWAtD.css[22m
+
+[32mΓ£ô built in 1.87s[39m
+
+=== 5. GIT STATUS --SHORT ===
+[CLEAN]

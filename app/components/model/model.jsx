@@ -323,6 +323,51 @@ export const Model = ({
     };
   }, [isInViewport, reduceMotion, rotationX, rotationY]);
 
+  // Subtle floating motion for device models (ref driven, no React re-renders)
+  const floatClock = useRef(0);
+  const floatStrength = useRef(0);
+
+  const renderFloatFrame = useCallback(
+    (seconds, strength) => {
+      if (!renderer.current || !modelGroup.current) return;
+
+      const group = modelGroup.current;
+      group.position.y = Math.sin(seconds * 1.1) * 0.07 * strength;
+      group.position.x = Math.sin(seconds * 0.55 + 1.2) * 0.025 * strength;
+      group.rotation.x = rotationX.get();
+      group.rotation.y = rotationY.get();
+      group.rotation.z = Math.sin(seconds * 0.8 + 0.6) * 0.012 * strength;
+
+      group.children.forEach((child, childIndex) => {
+        const tilt = Math.sin(seconds * 0.9 + childIndex * 2.2) * 0.02;
+        child.rotation.z = tilt * strength;
+      });
+
+      renderer.current.render(scene.current, camera.current);
+    },
+    [rotationX, rotationY]
+  );
+
+  useEffect(() => {
+    if (!loaded || !show || !isInViewport || reduceMotion) return undefined;
+
+    let frame;
+    let last = performance.now();
+
+    const tick = now => {
+      const delta = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      floatClock.current += delta;
+      floatStrength.current = Math.min(1, floatStrength.current + delta / 2);
+      const s = floatStrength.current;
+      renderFloatFrame(floatClock.current, s * s * (3 - 2 * s));
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [loaded, show, isInViewport, reduceMotion, renderFloatFrame]);
+
   // Handle window resize
   useEffect(() => {
     const handleResize = () => {
