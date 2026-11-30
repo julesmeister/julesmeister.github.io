@@ -1,3 +1,7 @@
+// Tipid assets
+import tipidCalendar from "~/assets/tipid/calendar.jpg";
+import tipidNextGrocery from "~/assets/tipid/next_grocery.jpg";
+import tipidPantry from "~/assets/tipid/pantry_ingredients.jpg";
 // Blueprint Flutter assets
 import blueprintFlutterScreenShot from '~/assets/blueprintjs_flutter/home-desktop.png';
 import blueprintFlutterScreenShotCards from '~/assets/blueprintjs_flutter/cards.png';
@@ -64,6 +68,27 @@ import sangfroidProgress from '~/assets/sangfroid/progress.png';
 import sangfroidSavedQuestions from '~/assets/sangfroid/saved-questions.png';
 
 export const projectsData = [
+  {
+    id: "tipid",
+    title: "Tipid",
+    description:
+      "Offline-first Android app that helps a household spend less on food: pantry and " +
+      "expiry tracking, calendar meal plans, a next grocery list with store estimates, " +
+      "and receipt price comparison. Built with Kotlin, Jetpack Compose and Room.",
+    technologies: ["Kotlin", "Jetpack Compose", "Room", "Hilt"],
+    image: tipidNextGrocery,
+    link: "/projects/tipid",
+    featured: true,
+    scrollView: {
+      modelType: "phone",
+      alt: "Tipid household food budgeting app on Android",
+      textures: [
+        { srcSet: `${tipidNextGrocery} 473w`, placeholder: tipidNextGrocery },
+        { srcSet: `${tipidCalendar} 473w`, placeholder: tipidCalendar },
+        { srcSet: `${tipidPantry} 473w`, placeholder: tipidPantry },
+      ],
+    },
+  },
     {
     id: 'sangfroid',
     title: 'Sangfroid',

@@ -58,6 +58,7 @@ const routes = [
   '/projects/lotelkotlin',
   '/projects/testmanship',
   '/projects/sweldo-old',
+  '/projects/tipid',
   '/projects/sangfroid',
   '/projects/cTrader',
   '/projects/sweldo',

@@ -1,0 +1,4677 @@
+TIPID/PORTFOLIO NEW PROJECT PAGE DIAGNOSTIC
+Generated: 2026-11-30 14:53:32
+Root: C:\Users\jules.leslie.s.lee\Documents\julesmeister.github.io
+
+============================================================
+1. TARGET EXISTENCE CHECK
+============================================================
+[01] EXISTS  app\routes\home\projects-data.js
+[02] EXISTS  app\routes\home\project-grid.jsx
+[03] EXISTS  app\routes\home\project-summary.jsx
+[04] EXISTS  app\layouts\project\project.jsx
+[05] EXISTS  app\layouts\project\project.module.css
+[06] EXISTS  app\components\project-template\project-template.jsx
+[07] MISSING app\components\project-template\project-template.module.css
+[08] EXISTS  app\components\project-template\project-sections.jsx
+[09] EXISTS  app\hooks\use-project-page.js
+[10] EXISTS  app\routes\projects.sangfroid\route.js
+[11] EXISTS  app\routes\projects.sangfroid\sangfroid.page.jsx
+[12] EXISTS  app\routes\projects.sangfroid\sangfroid.project.js
+[13] EXISTS  app\routes\projects.rent-a-friend\route.js
+[14] EXISTS  app\routes\projects.rent-a-friend\rent-a-friend.page.jsx
+[15] EXISTS  app\routes\projects.rent-a-friend\rent-a-friend.project.js
+[16] EXISTS  app\routes\projects.deutschcraft\route.js
+[17] EXISTS  app\routes\projects.deutschcraft\deutschcraft.page.jsx
+[18] EXISTS  app\routes\projects.deutschcraft\deutschcraft.project.js
+[19] EXISTS  app\routes\projects.blueprintjs_flutter\route.js
+[20] EXISTS  app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.page.jsx
+[21] EXISTS  app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.project.js
+[22] EXISTS  scripts\prerender-github.mjs
+[23] EXISTS  .github\workflows\deploy.yml
+[24] EXISTS  vite.config.js
+[25] EXISTS  package.json
+
+============================================================
+2. RELATED PROJECT ROUTE INVENTORY
+============================================================
+app\routes\articles.from-salesforce-to-personal-projects.mdx
+app\routes\projects.airlineCrewScheduling\airline.jsx
+app\routes\projects.airlineCrewScheduling\airline.module.css
+app\routes\projects.airlineCrewScheduling\availabilityTrigger.txt
+app\routes\projects.airlineCrewScheduling\createAssignments.txt
+app\routes\projects.airlineCrewScheduling\route.js
+app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.module.css
+app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.page.jsx
+app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.project.js
+app\routes\projects.blueprintjs_flutter\blueprintjs-flutter-original.jsx
+app\routes\projects.blueprintjs_flutter\route.js
+app\routes\projects.contact-management-app\contact-management-app.jsx
+app\routes\projects.contact-management-app\route.js
+app\routes\projects.cTrader\cTrader.jsx
+app\routes\projects.cTrader\cTrader.module.css
+app\routes\projects.cTrader\route.js
+app\routes\projects.deutschcraft\deutschcraft.page.jsx
+app\routes\projects.deutschcraft\deutschcraft.project.js
+app\routes\projects.deutschcraft\route.js
+app\routes\projects.deutschcraftchat\deutschcraft-chat.page.jsx
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js
+app\routes\projects.deutschcraftchat\route.js
+app\routes\projects.lotel\lotel.jsx
+app\routes\projects.lotel\lotel.project.js
+app\routes\projects.lotel\route.js
+app\routes\projects.lotelkotlin\lotelkotlin.jsx
+app\routes\projects.lotelkotlin\lotelkotlin.project.js
+app\routes\projects.lotelkotlin\route.js
+app\routes\projects.lotelreactnative\lotelreactnative.jsx
+app\routes\projects.lotelreactnative\lotelreactnative.project.js
+app\routes\projects.lotelreactnative\route.js
+app\routes\projects.orbitandchill\orbitandchill.jsx
+app\routes\projects.orbitandchill\orbitandchill.module.css
+app\routes\projects.orbitandchill\route.js
+app\routes\projects.orbitandchillmobile\orbitandchill-mobile.page.jsx
+app\routes\projects.orbitandchillmobile\orbitandchill-mobile.project.js
+app\routes\projects.orbitandchillmobile\route.js
+app\routes\projects.rent-a-friend\rent-a-friend.page.jsx
+app\routes\projects.rent-a-friend\rent-a-friend.project.js
+app\routes\projects.rent-a-friend\route.js
+app\routes\projects.sangfroid\route.js
+app\routes\projects.sangfroid\sangfroid.page.jsx
+app\routes\projects.sangfroid\sangfroid.project.js
+app\routes\projects.sweldo\route.js
+app\routes\projects.sweldo\sweldo.jsx
+app\routes\projects.sweldo\sweldo.module.css
+app\routes\projects.sweldo-old\route.js
+app\routes\projects.sweldo-old\sweldo.jsx
+app\routes\projects.sweldo-old\sweldo.module.css
+app\routes\projects.testmanship\route.js
+app\routes\projects.testmanship\testmanship.jsx
+app\routes\projects.testmanship\testmanship.module.css
+app\routes\projects.testmanshipwebv2\route.js
+app\routes\projects.testmanshipwebv2\testmanshipwebv2.page.jsx
+app\routes\projects.testmanshipwebv2\testmanshipwebv2.project.js
+
+============================================================
+3. FILE CONTENTS
+============================================================
+
+------------------------------------------------------------
+FILE 01: app\routes\home\projects-data.js
+------------------------------------------------------------
+0001: // Blueprint Flutter assets
+0002: import blueprintFlutterScreenShot from '~/assets/blueprintjs_flutter/home-desktop.png';
+0003: import blueprintFlutterScreenShotCards from '~/assets/blueprintjs_flutter/cards.png';
+0004: 
+0005: // Orbit and Chill assets
+0006: import orbitAndChillScreenShot from '~/assets/orbitandchill/photo_1_2025-08-18_18-13-46.jpg';
+0007: import orbitAndChillScreenShot2 from '~/assets/orbitandchill/photo_3_2025-08-18_18-13-46.jpg';
+0008: 
+0009: // Orbit and Chill Mobile assets
+0010: import orbitAndChillMobileScreenShot from '~/assets/orbitandchill_mobile/natal-chart.jpg';
+0011: import orbitAndChillMobileScreenShot2 from '~/assets/orbitandchill_mobile/synastry-compatibility.jpg';
+0012: 
+0013: // Sweldo assets
+0014: import sweldoNextron from '~/assets/sweldo-nextron.png';
+0015: import sweldoScreenShot from '~/assets/Sweldo-Home-Cut.png';
+0016: 
+0017: // DeutschCraft assets
+0018: import deutschcraftDashboard from '~/assets/deutschcraft/dashboard.png';
+0019: import deutschcraftFlashcards from '~/assets/deutschcraft/flashcard-categories.png';
+0020: 
+0021: // DeutschCraft Chat assets
+0022: import deutschcraftChatMission from '~/assets/deutschcraft_chat/1793691868577.png';
+0023: import deutschcraftChatSettings from '~/assets/deutschcraft_chat/1793691874009.png';
+0024: import deutschcraftChatProgress from '~/assets/deutschcraft_chat/1793691878242.png';
+0025: import deutschcraftChatGuidance from '~/assets/deutschcraft_chat/1793691881246.png';
+0026: import deutschcraftChatConversation from '~/assets/deutschcraft_chat/1793691884369.png';
+0027: import deutschcraftChatThreads from '~/assets/deutschcraft_chat/1793691888004.png';
+0028: 
+0029: // Lotel React Native assets
+0030: import lotelReactNativeSalesDashboard from '~/assets/lotel_react_native/sales-dashboard.jpg';
+0031: import lotelReactNativeRoomBooking from '~/assets/lotel_react_native/room-booking.jpg';
+0032: 
+0033: // Lotel Kotlin assets
+0034: import lotelKotlinHomeDashboard from '~/assets/lotel_kotlin/home-dashboard.jpg';
+0035: import lotelKotlinMetrics from '~/assets/lotel_kotlin/metrics-dashboard.jpg';
+0036: 
+0037: // Other project assets
+0038: import airlineCrewSchedulingScreenShot from '~/assets/Airline-Crew-Scheduling.png';
+0039: import testmanshipScreenShot from '~/assets/Testmanship-Light.jpg';
+0040: import testmanshipScreenShotLarge from '~/assets/Testmanship-Dark.jpg';
+0041: import testmanshipScreenShotPlaceholder from '~/assets/Testmanship-Dark.jpg';
+0042: import lotelScreenShot from '~/assets/Lotel-Remittance.jpg';
+0043: import lotelScreenShot2 from '~/assets/Lotel-Home.jpg';
+0044: import lotelScreenShotLarge from '~/assets/Lotel-Remittance.jpg';
+0045: import lotelScreenShot2Large from '~/assets/Lotel-Home.jpg';
+0046: import lotelScreenShotPlaceholder from '~/assets/Lotel-Remittance.jpg';
+0047: import lotelScreenShot2Placeholder from '~/assets/Lotel-Home.jpg';
+0048: import cTraderScreenShot from '~/assets/cTrader.png';
+0049: import cTraderScreenShotLarge from '~/assets/cTrader.png';
+0050: import cTraderScreenShotPlaceholder from '~/assets/cTrader.png';
+0051: import contactManagementDashboard from '~/assets/contact_management_app/contact-management-dashboard.png';
+0052: 
+0053: // Rent-a-Friend assets
+0054: import rentAFriendHero from '~/assets/rent_a_friend/hero.png';
+0055: import rentAFriendGallery from '~/assets/rent_a_friend/gallery.png';
+0056: import rentAFriendCheckout from '~/assets/rent_a_friend/check-out.png';
+0057: import rentAFriendBookings from '~/assets/rent_a_friend/my-bookings.png';
+0058: 
+0059: // Sangfroid assets
+0060: import sangfroidAnswerEditor from '~/assets/sangfroid/answer-editor.png';
+0061: import sangfroidFeed from '~/assets/sangfroid/feed.png';
+0062: import sangfroidProfile from '~/assets/sangfroid/profile.png';
+0063: import sangfroidProgress from '~/assets/sangfroid/progress.png';
+0064: import sangfroidSavedQuestions from '~/assets/sangfroid/saved-questions.png';
+0065: 
+0066: export const projectsData = [
+0067:     {
+0068:     id: 'sangfroid',
+0069:     title: 'Sangfroid',
+0070:     description:
+0071:       'Offline-first Android interview preparation powered by CV-grounded question generation, guided answer practice, AI feedback, saved revision history, and evidence-based progress tracking. Built with Kotlin and Jetpack Compose with a secured Spring Boot and Qwen backend.',
+0072:     technologies: [
+0073:       'Kotlin',
+0074:       'Jetpack Compose',
+0075:       'Room',
+0076:       'Spring Boot',
+0077:       'Qwen',
+0078:       'AWS',
+0079:     ],
+0080:     image: sangfroidFeed,
+0081:     link: '/projects/sangfroid',
+0082:     featured: true,
+0083:     scrollView: {
+0084:       modelType: 'phone',
+0085:       alt:
+0086:         'Sangfroid personalized interview preparation app on Android',
+0087:       textures: [
+0088:         {
+0089:           srcSet:
+0090:             `${sangfroidFeed} 473w, ${sangfroidFeed} 946w`,
+0091:           placeholder:
+0092:             sangfroidFeed,
+0093:         },
+0094:         {
+0095:           srcSet:
+0096:             `${sangfroidAnswerEditor} 473w, ${sangfroidAnswerEditor} 946w`,
+0097:           placeholder:
+0098:             sangfroidAnswerEditor,
+0099:         },
+0100:         {
+0101:           srcSet:
+0102:             `${sangfroidProgress} 473w, ${sangfroidProgress} 946w`,
+0103:           placeholder:
+0104:             sangfroidProgress,
+0105:         },
+0106:         {
+0107:           srcSet:
+0108:             `${sangfroidProfile} 473w, ${sangfroidProfile} 946w`,
+0109:           placeholder:
+0110:             sangfroidProfile,
+0111:         },
+0112:         {
+0113:           srcSet:
+0114:             `${sangfroidSavedQuestions} 473w, ${sangfroidSavedQuestions} 946w`,
+0115:           placeholder:
+0116:             sangfroidSavedQuestions,
+0117:         },
+0118:       ],
+0119:     },
+0120:   },
+0121:    {
+0122:     id: 'deutschcraftchat',
+0123:     title: 'DeutschCraft Chat',
+0124:     description:
+0125:       'Offline-first Android language learning through natural conversations with an AI companion. Persistent chats, contextual corrections, CEFR progress, and realistic missions make practice part of the conversation.',
+0126:     technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'Qwen'],
+0127:     image: deutschcraftChatThreads,
+0128:     link: '/projects/deutschcraftchat',
+0129:     featured: true,
+0130:     scrollView: {
+0131:       modelType: 'phone',
+0132:       alt: 'DeutschCraft Chat conversations and German-learning missions on Android',
+0133:       textures: [
+0134:         {
+0135:           srcSet: `${deutschcraftChatThreads} 473w, ${deutschcraftChatThreads} 946w`,
+0136:           placeholder: deutschcraftChatThreads,
+0137:         },
+0138:         {
+0139:           srcSet: `${deutschcraftChatConversation} 473w, ${deutschcraftChatConversation} 946w`,
+0140:           placeholder: deutschcraftChatConversation,
+0141:         },
+0142:         {
+0143:           srcSet: `${deutschcraftChatMission} 473w, ${deutschcraftChatMission} 946w`,
+0144:           placeholder: deutschcraftChatMission,
+0145:         },
+0146:         {
+0147:           srcSet: `${deutschcraftChatProgress} 473w, ${deutschcraftChatProgress} 946w`,
+0148:           placeholder: deutschcraftChatProgress,
+0149:         },
+0150:         {
+0151:           srcSet: `${deutschcraftChatGuidance} 473w, ${deutschcraftChatGuidance} 946w`,
+0152:           placeholder: deutschcraftChatGuidance,
+0153:         },
+0154:         {
+0155:           srcSet: `${deutschcraftChatSettings} 473w, ${deutschcraftChatSettings} 946w`,
+0156:           placeholder: deutschcraftChatSettings,
+0157:         },
+0158:       ],
+0159:     },
+0160:   },
+0161:   
+0162:   {
+0163:     id: 'orbitandchillmobile',
+0164:     title: 'Orbit and Chill Mobile',
+0165:     description:
+0166:       'Professional-grade Android astrology app built with Jetpack Compose and Kotlin. Features natal charts with transit navigation, synastry compatibility, Matrix of Destiny, Human Design bodygraph, annual profections, planetary hours, electional astrology, and moon phase tracking.',
+0167:     technologies: ['Jetpack Compose', 'Kotlin', 'Android'],
+0168:     image: orbitAndChillMobileScreenShot,
+0169:     link: '/projects/orbitandchillmobile',
+0170:     featured: true,
+0171:     scrollView: {
+0172:       modelType: 'phone',
+0173:       alt: 'Orbit and Chill Mobile astrology app',
+0174:       textures: [
+0175:         {
+0176:           srcSet: `${orbitAndChillMobileScreenShot} 375w, ${orbitAndChillMobileScreenShot} 750w`,
+0177:           placeholder: orbitAndChillMobileScreenShot,
+0178:         },
+0179:         {
+0180:           srcSet: `${orbitAndChillMobileScreenShot2} 375w, ${orbitAndChillMobileScreenShot2} 750w`,
+0181:           placeholder: orbitAndChillMobileScreenShot2,
+0182:         },
+0183:       ],
+0184:     },
+0185:   },
+0186:   {
+0187:     id: 'blueprintjs-flutter',
+0188:     title: 'Blueprint Flutter Components',
+0189:     description:
+0190:       'A comprehensive Flutter implementation of the Blueprint.js design system with 26+ components. Features pixel-perfect design fidelity, complete color palette, and faithful Blueprint.js interactions.',
+0191:     technologies: ['Flutter', 'Dart', 'Custom Components'],
+0192:     image: blueprintFlutterScreenShot,
+0193:     link: '/projects/blueprintjs_flutter',
+0194:     featured: false,
+0195:     // Scroll view specific properties
+0196:     scrollView: {
+0197:       modelType: 'laptop',
+0198:       alt: 'Blueprint Flutter Components library',
+0199:       textures: [
+0200:         {
+0201:           srcSet: `${blueprintFlutterScreenShot} 1280w, ${blueprintFlutterScreenShot} 2560w`,
+0202:           placeholder: blueprintFlutterScreenShot,
+0203:           sizes: '(max-width: 768px) 80vw, 50vw',
+0204:         },
+0205:         {
+0206:           srcSet: `${blueprintFlutterScreenShotCards} 1280w, ${blueprintFlutterScreenShotCards} 2560w`,
+0207:           placeholder: blueprintFlutterScreenShotCards,
+0208:           sizes: '(max-width: 768px) 80vw, 50vw',
+0209:         },
+0210:       ],
+0211:     },
+0212:   },
+0213:   {
+0214:   id: 'rent-a-friend',
+0215:   title: 'Rent-a-Friend',
+0216:   description:
+0217:     'Full-stack companion booking platform built with Angular and Spring Boot, featuring JWT authentication, role-based authorization, DynamoDB persistence, private S3 assets, asynchronous SQS events, and a containerized AWS deployment on ECS Fargate.',
+0218:   technologies: ['Angular', 'Spring Boot', 'Docker', 'AWS'],
+0219:   image: rentAFriendHero,
+0220:   link: '/projects/rent-a-friend',
+0221:   featured: true,
+0222:   scrollView: {
+0223:     modelType: 'laptop',
+0224:     alt: 'Rent-a-Friend full-stack companion booking platform',
+0225:     textures: [
+0226:       {
+0227:         srcSet: `${rentAFriendHero} 1280w, ${rentAFriendHero} 2560w`,
+0228:         placeholder: rentAFriendHero,
+0229:       },
+0230:       {
+0231:         srcSet: `${rentAFriendGallery} 1280w, ${rentAFriendGallery} 2560w`,
+0232:         placeholder: rentAFriendGallery,
+0233:       },
+0234:       {
+0235:         srcSet: `${rentAFriendCheckout} 1280w, ${rentAFriendCheckout} 2560w`,
+0236:         placeholder: rentAFriendCheckout,
+0237:       },
+0238:       {
+0239:         srcSet: `${rentAFriendBookings} 1280w, ${rentAFriendBookings} 2560w`,
+0240:         placeholder: rentAFriendBookings,
+0241:       },
+0242:     ],
+0243:   },
+0244: },
+0245:   {
+0246:     id: 'contact-management-app',
+0247:     title: 'Contact Management App',
+0248:     description:
+0249:       'Angular contact manager with card and table views, contact details, and full create, edit, and delete workflows backed by JSON Server.',
+0250:     technologies: ['Angular', 'TypeScript', 'Angular Material', 'JSON Server'],
+0251:     image: contactManagementDashboard,
+0252:     link: '/projects/contact-management-app',
+0253:     featured: true,
+0254:     scrollView: {
+0255:       modelType: 'laptop',
+0256:       alt: 'Contact Management App dashboard with contact cards',
+0257:       textures: [
+0258:         {
+0259:           srcSet: `${contactManagementDashboard} 1600w`,
+0260:           placeholder: contactManagementDashboard,
+0261:         },
+0262:       ],
+0263:     },
+0264:   },
+0265:   {
+0266:     id: 'deutschcraft',
+0267:     title: 'DeutschCraft',
+0268:     description:
+0269:       'Comprehensive German language learning platform with spaced-repetition flashcards across 25+ categories, writing exercises with CEFR-leveled prompts, grammar drills, Answer Hub for Schritte textbook exercises, live voice classrooms, social feed with peer corrections, and gamified Der Die Das practice.',
+0270:     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase'],
+0271:     image: deutschcraftDashboard,
+0272:     link: '/projects/deutschcraft',
+0273:     featured: true,
+0274:     scrollView: {
+0275:       modelType: 'laptop',
+0276:       alt: 'DeutschCraft German Learning Platform',
+0277:       textures: [
+0278:         {
+0279:           srcSet: `${deutschcraftDashboard} 1280w, ${deutschcraftDashboard} 2560w`,
+0280:           placeholder: deutschcraftDashboard,
+0281:         },
+0282:         {
+0283:           srcSet: `${deutschcraftFlashcards} 1280w, ${deutschcraftFlashcards} 2560w`,
+0284:           placeholder: deutschcraftFlashcards,
+0285:         },
+0286:       ],
+0287:     },
+0288:   },
+0289:  
+0290:   {
+0291:     id: 'orbitandchill',
+0292:     title: 'Orbit and Chill',
+0293:     description:
+0294:       'A modern astrology platform combining precise natal chart generation with community engagement. Built with Next.js 15, TypeScript, and Tailwind CSS.',
+0295:     technologies: ['Next.js', 'TypeScript', 'TurboDB'],
+0296:     image: orbitAndChillScreenShot,
+0297:     link: '/projects/orbitandchill',
+0298:     featured: false,
+0299:     scrollView: {
+0300:       modelType: 'laptop',
+0301:       alt: 'Orbit and Chill astrology platform',
+0302:       textures: [
+0303:         {
+0304:           srcSet: `${orbitAndChillScreenShot} 1280w, ${orbitAndChillScreenShot} 2560w`,
+0305:           placeholder: orbitAndChillScreenShot,
+0306:         },
+0307:         {
+0308:           srcSet: `${orbitAndChillScreenShot2} 1280w, ${orbitAndChillScreenShot2} 2560w`,
+0309:           placeholder: orbitAndChillScreenShot2,
+0310:         },
+0311:       ],
+0312:     },
+0313:   },
+0314:   {
+0315:     id: 'sweldo',
+0316:     title: 'Sweldo (Nextron Version)',
+0317:     description:
+0318:       'The latest version of Sweldo built using Nextron, offering enhanced features and performance.',
+0319:     technologies: ['Nextron', 'Electron', 'React'],
+0320:     image: sweldoNextron,
+0321:     link: '/projects/sweldo',
+0322:     scrollView: {
+0323:       modelType: 'laptop',
+0324:       alt: 'Nextron Sweldo salary system',
+0325:       textures: [
+0326:         {
+0327:           srcSet: `${sweldoNextron} 1280w, ${sweldoNextron} 2560w`,
+0328:           placeholder: sweldoNextron,
+0329:         },
+0330:       ],
+0331:     },
+0332:   },
+0333:   {
+0334:     id: 'sweldo-old',
+0335:     title: 'Sweldo (Old Version)',
+0336:     description:
+0337:       "Sweldo stands for Salary in Filipino. It's a web system that allows an excel upload of employees' attendance data to be processed and then displayed in a user-friendly format. The app was built using Flutterflow and Firebase and Supabase.",
+0338:     technologies: ['Flutterflow', 'Firebase', 'Supabase'],
+0339:     image: sweldoScreenShot,
+0340:     link: '/projects/sweldo-old',
+0341:     scrollView: {
+0342:       modelType: 'laptop',
+0343:       alt: 'Old Sweldo salary system',
+0344:       textures: [
+0345:         {
+0346:           srcSet: `${sweldoScreenShot} 1280w, ${sweldoScreenShot} 2560w`,
+0347:           placeholder: sweldoScreenShot,
+0348:         },
+0349:       ],
+0350:     },
+0351:   },
+0352:   {
+0353:     id: 'airline',
+0354:     title: 'Airline Crew Scheduling',
+0355:     description:
+0356:       'Airline Crew Scheduling is a Salesforce LWC component designed to help airline companies manage their crew scheduling processes. It allows users to create and manage flight schedules, assign crew members to flights.',
+0357:     technologies: ['Salesforce', 'LWC', 'JavaScript'],
+0358:     image: airlineCrewSchedulingScreenShot,
+0359:     link: '/projects/airlineCrewScheduling',
+0360:     scrollView: {
+0361:       modelType: 'laptop',
+0362:       alt: 'Airline Crew Scheduling',
+0363:       textures: [
+0364:         {
+0365:           srcSet: `${airlineCrewSchedulingScreenShot} 1280w, ${airlineCrewSchedulingScreenShot} 2560w`,
+0366:           placeholder: airlineCrewSchedulingScreenShot,
+0367:         },
+0368:       ],
+0369:     },
+0370:   },
+0371:   {
+0372:     id: 'testmanship',
+0373:     title: 'Testmanship',
+0374:     description:
+0375:       'Testmanship is a sophisticated web application designed to help language learners track their writing progress and assess their preparedness across different CEFR (Common European Framework of Reference for Languages) levels.',
+0376:     technologies: ['Next.js', 'AI', 'Supabase'],
+0377:     image: testmanshipScreenShot,
+0378:     link: '/projects/testmanship',
+0379:     scrollView: {
+0380:       modelType: 'laptop',
+0381:       alt: 'Testmanship Language Learning Hub',
+0382:       textures: [
+0383:         {
+0384:           srcSet: `${testmanshipScreenShot} 1280w, ${testmanshipScreenShotLarge} 2560w`,
+0385:           placeholder: testmanshipScreenShotPlaceholder,
+0386:         },
+0387:       ],
+0388:     },
+0389:   },
+0390:   {
+0391:     id: 'lotelkotlin',
+0392:     title: 'Lotel Kotlin',
+0393:     description:
+0394:       'Native Android rebuild of the Lotel hotel management system using Kotlin and Jetpack Compose. Eliminates JavaScript bridge overhead for instant startup, smooth animations, and efficient memory management. Features financial metrics, room booking, transaction tracking, remittance management, and payroll with Material Design 3.',
+0395:     technologies: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Android'],
+0396:     image: lotelKotlinHomeDashboard,
+0397:     link: '/projects/lotelkotlin',
+0398:     featured: true,
+0399:     scrollView: {
+0400:       modelType: 'phone',
+0401:       alt: 'Lotel Kotlin native Android hotel management system',
+0402:       textures: [
+0403:         {
+0404:           srcSet: `${lotelKotlinHomeDashboard} 375w, ${lotelKotlinHomeDashboard} 750w`,
+0405:           placeholder: lotelKotlinHomeDashboard,
+0406:         },
+0407:         {
+0408:           srcSet: `${lotelKotlinMetrics} 375w, ${lotelKotlinMetrics} 750w`,
+0409:           placeholder: lotelKotlinMetrics,
+0410:         },
+0411:       ],
+0412:     },
+0413:   },
+0414:   {
+0415:     id: 'lotelreactnative',
+0416:     title: 'Lotel React Native',
+0417:     description:
+0418:       'Hotel management system built with React Native and Expo. Featured sales dashboard with occupancy metrics, handymen payment tracking, grocery profitability analytics, remittance management, beddings inventory, maintenance issue tracking, and room booking management. Now superseded by the native Kotlin version for better performance.',
+0419:     technologies: ['React Native', 'Expo', 'Firebase'],
+0420:     image: lotelReactNativeSalesDashboard,
+0421:     link: '/projects/lotelreactnative',
+0422:     featured: false,
+0423:     scrollView: {
+0424:       modelType: 'phone',
+0425:       alt: 'Lotel React Native hotel management system',
+0426:       textures: [
+0427:         {
+0428:           srcSet: `${lotelReactNativeSalesDashboard} 375w, ${lotelReactNativeSalesDashboard} 750w`,
+0429:           placeholder: lotelReactNativeSalesDashboard,
+0430:         },
+0431:         {
+0432:           srcSet: `${lotelReactNativeRoomBooking} 375w, ${lotelReactNativeRoomBooking} 750w`,
+0433:           placeholder: lotelReactNativeRoomBooking,
+0434:         },
+0435:       ],
+0436:     },
+0437:   },
+0438:   {
+0439:     id: 'lotel',
+0440:     title: 'Lotel (Flutterflow Version)',
+0441:     description:
+0442:       'Original hotel management system built with Flutterflow and Firebase. This version has been successfully running in production for over a year. Now superseded by the React Native version with enhanced features and modern UI.',
+0443:     technologies: ['Flutterflow', 'Firebase'],
+0444:     image: lotelScreenShot,
+0445:     link: '/projects/lotel',
+0446:     scrollView: {
+0447:       modelType: 'phone',
+0448:       alt: 'Lotel Flutterflow version',
+0449:       textures: [
+0450:         {
+0451:           srcSet: `${lotelScreenShot} 375w, ${lotelScreenShotLarge} 750w`,
+0452:           placeholder: lotelScreenShotPlaceholder,
+0453:         },
+0454:         {
+0455:           srcSet: `${lotelScreenShot2} 375w, ${lotelScreenShot2Large} 750w`,
+0456:           placeholder: lotelScreenShot2Placeholder,
+0457:         },
+0458:       ],
+0459:     },
+0460:   },
+0461:   {
+0462:     id: 'ctrader',
+0463:     title: 'Enhanced Equity Stop with Cooldown for cTrader',
+0464:     description:
+0465:       "A sophisticated modification of Acronew's Equity Stop with advanced features and improved UI.",
+0466:     technologies: ['C#', 'cTrader', 'Trading'],
+0467:     image: cTraderScreenShot,
+0468:     link: '/projects/cTrader',
+0469:     scrollView: {
+0470:       modelType: 'laptop',
+0471:       alt: "A sophisticated modification of Acronew's Equity Stop with advanced features and improved UI.",
+0472:       textures: [
+0473:         {
+0474:           srcSet: `${cTraderScreenShot} 800w, ${cTraderScreenShotLarge} 1920w`,
+0475:           placeholder: cTraderScreenShotPlaceholder,
+0476:         },
+0477:       ],
+0478:     },
+0479:   },
+0480: ];
+0481: 
+
+------------------------------------------------------------
+FILE 02: app\routes\home\project-grid.jsx
+------------------------------------------------------------
+0001: import { useState } from 'react';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+0004: import {
+0005:   siAndroid,
+0006:   siAngular,
+0007:   siDart,
+0008:   siElectron,
+0009:   siExpo,
+0010:   siFirebase,
+0011:   siFlutter,
+0012:   siJavascript,
+0013:   siJetpackcompose,
+0014:   siKotlin,
+0015:   siNextdotjs,
+0016:   siReact,
+0017:   siDotnet,
+0018:   siLightning,
+0019:   siSupabase,
+0020:   siTailwindcss,
+0021:   siTypescript,
+0022: } from 'simple-icons';
+0023: import styles from './project-grid.module.css';
+0024: 
+0025: const cardVariants = {
+0026:   enter: direction => ({ opacity: 0, x: direction * 48 }),
+0027:   visible: { opacity: 1, x: 0 },
+0028:   exit: direction => ({ opacity: 0, x: direction * -48 }),
+0029: };
+0030: 
+0031: const phoneGradients = [
+0032:   { base: '#123745', middle: '#087f8c', highlight: '#20aaa4', end: '#17618a', glow: '#51f2da', plane: '#39b8eb' },
+0033:   { base: '#4a2830', middle: '#a9434a', highlight: '#ef7954', end: '#c44b59', glow: '#ffd078', plane: '#fa966d' },
+0034:   { base: '#102f5b', middle: '#1266aa', highlight: '#19b3ca', end: '#16477d', glow: '#58ddeb', plane: '#5c9cff' },
+0035:   { base: '#1c3b32', middle: '#5b881e', highlight: '#a6bd2f', end: '#177c80', glow: '#d2ef58', plane: '#6bd4c1' },
+0036:   { base: '#573622', middle: '#b85d26', highlight: '#e4a53c', end: '#247c83', glow: '#ffa87a', plane: '#75d7c7' },
+0037:   { base: '#283445', middle: '#337e87', highlight: '#d65a4d', end: '#3c5863', glow: '#fc8769', plane: '#83dbcd' },
+0038: ];
+0039: 
+0040: const technologyIcons = {
+0041:   Angular: siAngular,
+0042:   'Angular Material': siAngular,
+0043:   'Next.js': siNextdotjs,
+0044:   TypeScript: siTypescript,
+0045:   'Tailwind CSS': siTailwindcss,
+0046:   Firebase: siFirebase,
+0047:   'Jetpack Compose': siJetpackcompose,
+0048:   Kotlin: siKotlin,
+0049:   Android: siAndroid,
+0050:   Flutter: siFlutter,
+0051:   Dart: siDart,
+0052:   Nextron: siElectron,
+0053:   Electron: siElectron,
+0054:   React: siReact,
+0055:   Flutterflow: siFlutter,
+0056:   Supabase: siSupabase,
+0057:   Salesforce: siLightning,
+0058:   LWC: siLightning,
+0059:   JavaScript: siJavascript,
+0060:   'React Native': siReact,
+0061:   Expo: siExpo,
+0062:   'C#': siDotnet,
+0063: };
+0064: 
+0065: const brandIcons = [...new Map(Object.values(technologyIcons).map(icon => [icon.slug, icon])).values()];
+0066: 
+0067: const fallbackTechnologyIcons = {
+0068:   'JSON Server': 'database',
+0069:   'Custom Components': 'components',
+0070:   TurboDB: 'database',
+0071:   AI: 'sparkles',
+0072:   cTrader: 'chart',
+0073:   Trading: 'chart',
+0074: };
+0075: 
+0076: const fallbackIcons = [
+0077:   { slug: 'code', path: 'M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16' },
+0078:   { slug: 'components', path: 'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z' },
+0079:   { slug: 'database', path: 'M12 3c-4.4 0-8 1.34-8 3v12c0 1.66 3.6 3 8 3s8-1.34 8-3V6c0-1.66-3.6-3-8-3zm0 2c3.87 0 6 .94 6 1s-2.13 1-6 1-6-.94-6-1 2.13-1 6-1zm-6 4c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1V9zm0 5c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1v-2z' },
+0080:   { slug: 'sparkles', path: 'M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z' },
+0081:   { slug: 'chart', path: 'M3 3v18h18v-2H5V3H3zm4 13 4-4 3 2 6-7-1.5-1.3-4.8 5.6-3.2-2.1L5.6 14.6 7 16z' },
+0082: ];
+0083: 
+0084: const ProjectCardContent = ({ project, index, preview = false }) => {
+0085:   const phoneScreens = project.scrollView?.modelType === 'phone'
+0086:     ? project.scrollView.textures
+0087:         .slice(0, 2)
+0088:         .map(texture => texture.placeholder || texture.srcSet?.split(' ')[0])
+0089:         .filter(Boolean)
+0090:     : [];
+0091:   const phoneGradient = phoneGradients[index % phoneGradients.length];
+0092: 
+0093:   return (
+0094:     <>
+0095:       <div
+0096:         className={`${styles.cardImage} ${phoneScreens.length ? styles.phoneCardImage : ''}`}
+0097:         style={phoneScreens.length ? {
+0098:           '--phone-base': phoneGradient.base,
+0099:           '--phone-middle': phoneGradient.middle,
+0100:           '--phone-highlight': phoneGradient.highlight,
+0101:           '--phone-end': phoneGradient.end,
+0102:           '--phone-glow': phoneGradient.glow,
+0103:           '--phone-plane': phoneGradient.plane,
+0104:         } : undefined}
+0105:       >
+0106:         {phoneScreens.length ? (
+0107:           <>
+0108:             <img
+0109:               className={styles.phoneBackdrop}
+0110:               src={project.image}
+0111:               alt=""
+0112:               aria-hidden="true"
+0113:               loading={preview ? 'lazy' : undefined}
+0114:             />
+0115:             <div className={styles.phoneScreens}>
+0116:               {phoneScreens.map((screen, screenIndex) => (
+0117:                 <img
+0118:                   className={styles.phoneScreenshot}
+0119:                   src={screen}
+0120:                   alt={preview ? '' : `${project.title} app screen ${screenIndex + 1}`}
+0121:                   aria-hidden={preview ? 'true' : undefined}
+0122:                   loading={preview ? 'lazy' : undefined}
+0123:                   key={screen}
+0124:                 />
+0125:               ))}
+0126:             </div>
+0127:           </>
+0128:         ) : (
+0129:           <img src={project.image} alt={preview ? '' : project.title} loading={preview ? 'lazy' : undefined} />
+0130:         )}
+0131:         <span className={styles.projectIndex}>PROJECT / {String(index + 1).padStart(2, '0')}</span>
+0132:       </div>
+0133:       <div className={styles.cardContent}>
+0134:         <p className={styles.projectCategory}>
+0135:           {project.featured ? 'Featured project' : 'Selected project'}
+0136:         </p>
+0137:         <h3 className={styles.cardTitle}>{project.title}</h3>
+0138:         <p className={`${styles.cardDescription} ${preview ? styles.previewDescription : ''}`}>
+0139:           {project.description}
+0140:         </p>
+0141:         <ul className={styles.cardTech} aria-label="Technologies used">
+0142:           {project.technologies.map(technology => (
+0143:             <li key={technology} className={styles.techTag}>
+0144:               <svg className={styles.techIcon} viewBox="0 0 24 24" aria-hidden="true">
+0145:                 <use href={`#tech-${technologyIcons[technology]?.slug || fallbackTechnologyIcons[technology] || 'code'}`} />
+0146:               </svg>
+0147:               <span>{technology}</span>
+0148:             </li>
+0149:           ))}
+0150:         </ul>
+0151:         {!preview && (
+0152:           <a href={project.link} className={styles.cardButton} data-cut-corner="bottom-right">
+0153:             View project <span aria-hidden="true">&#8599;</span>
+0154:           </a>
+0155:         )}
+0156:       </div>
+0157:     </>
+0158:   );
+0159: };
+0160: 
+0161: export const ProjectGrid = ({ projects }) => {
+0162:   const [{ activeIndex, direction }, setSelection] = useState({ activeIndex: 0, direction: 1 });
+0163:   const reduceMotion = useReducedMotion();
+0164:   const activeProject = projects[activeIndex];
+0165:   const previousProject = projects[(activeIndex - 1 + projects.length) % projects.length];
+0166:   const nextProject = projects[(activeIndex + 1) % projects.length];
+0167:   const progress = ((activeIndex + 1) / projects.length) * 100;
+0168: 
+0169:   const changeProject = offset => {
+0170:     setSelection(selection => ({
+0171:       activeIndex: (selection.activeIndex + offset + projects.length) % projects.length,
+0172:       direction: Math.sign(offset),
+0173:     }));
+0174:   };
+0175: 
+0176:   return (
+0177:     <section className={styles.projects} id="projects" aria-labelledby="projects-title">
+0178:       <svg className={styles.techSprite} aria-hidden="true" focusable="false">
+0179:         <defs>
+0180:           {brandIcons.map(icon => (
+0181:             <symbol id={`tech-${icon.slug}`} key={icon.slug} viewBox="0 0 24 24">
+0182:               <path d={icon.path} fill={`#${icon.hex}`} />
+0183:             </symbol>
+0184:           ))}
+0185:           {fallbackIcons.map(icon => (
+0186:             <symbol id={`tech-${icon.slug}`} key={icon.slug} viewBox="0 0 24 24">
+0187:               <path d={icon.path} fill="currentColor" />
+0188:             </symbol>
+0189:           ))}
+0190:         </defs>
+0191:       </svg>
+0192:       <div className={styles.sectionHeading}>
+0193:         <h2 id="projects-title">Selected projects</h2>
+0194:         <p className={styles.sectionDescription}>
+0195:           A selection of software projects, experiments, and things I have built.
+0196:         </p>
+0197:       </div>
+0198:       <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label="Selected projects">
+0199:         <div className={styles.stage}>
+0200:           <div
+0201:             className={styles.preview}
+0202:             data-cut-corner="top-right"
+0203:             data-home-magic-card
+0204:             data-side="previous"
+0205:           >
+0206:             <motion.div
+0207:               key={previousProject.link}
+0208:               className={styles.previewContent}
+0209:               data-cut-inner
+0210:               aria-hidden="true"
+0211:               initial={{ opacity: reduceMotion ? 1 : 0.35 }}
+0212:               animate={{ opacity: 1 }}
+0213:               transition={{ duration: reduceMotion ? 0 : 0.3 }}
+0214:             >
+0215:               <ProjectCardContent
+0216:                 project={previousProject}
+0217:                 index={(activeIndex - 1 + projects.length) % projects.length}
+0218:                 preview
+0219:               />
+0220:             </motion.div>
+0221:             <button
+0222:               className={styles.previewAction}
+0223:               type="button"
+0224:               onClick={() => changeProject(-1)}
+0225:               aria-label={`Show previous project: ${previousProject.title}`}
+0226:             />
+0227:             <HomeCardGlow />
+0228:           </div>
+0229:           <div
+0230:             className={styles.preview}
+0231:             data-cut-corner="top-right"
+0232:             data-home-magic-card
+0233:             data-side="next"
+0234:           >
+0235:             <motion.div
+0236:               key={nextProject.link}
+0237:               className={styles.previewContent}
+0238:               data-cut-inner
+0239:               aria-hidden="true"
+0240:               initial={{ opacity: reduceMotion ? 1 : 0.35 }}
+0241:               animate={{ opacity: 1 }}
+0242:               transition={{ duration: reduceMotion ? 0 : 0.3 }}
+0243:             >
+0244:               <ProjectCardContent
+0245:                 project={nextProject}
+0246:                 index={(activeIndex + 1) % projects.length}
+0247:                 preview
+0248:               />
+0249:             </motion.div>
+0250:             <button
+0251:               className={styles.previewAction}
+0252:               type="button"
+0253:               onClick={() => changeProject(1)}
+0254:               aria-label={`Show next project: ${nextProject.title}`}
+0255:             />
+0256:             <HomeCardGlow />
+0257:           </div>
+0258:           <AnimatePresence initial={false} custom={direction}>
+0259:             <motion.article
+0260:               key={activeIndex}
+0261:               className={styles.projectCard}
+0262:               data-cut-corner="top-right"
+0263:               data-home-magic-card
+0264:               custom={direction}
+0265:               variants={cardVariants}
+0266:               initial={reduceMotion ? false : 'enter'}
+0267:               animate="visible"
+0268:               exit={reduceMotion ? undefined : 'exit'}
+0269:               transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+0270:               aria-label={`Project ${activeIndex + 1} of ${projects.length}: ${activeProject.title}`}
+0271:               aria-live="polite"
+0272:             >
+0273:               <div className={styles.projectCardContent} data-cut-inner>
+0274:                 <ProjectCardContent project={activeProject} index={activeIndex} />
+0275:               </div>
+0276:               <HomeCardGlow />
+0277:             </motion.article>
+0278:           </AnimatePresence>
+0279:         </div>
+0280:         <div className={styles.carouselControls}>
+0281:           <button
+0282:             className={styles.carouselButton}
+0283:             type="button"
+0284:             onClick={() => changeProject(-1)}
+0285:             aria-label="Previous project"
+0286:           >
+0287:             <span aria-hidden="true">&#8592;</span>
+0288:           </button>
+0289:           <div className={styles.carouselProgress} aria-live="polite">
+0290:             <span>{String(activeIndex + 1).padStart(2, '0')}</span>
+0291:             <div className={styles.progressTrack} aria-hidden="true">
+0292:               <span style={{ width: `${progress}%` }} />
+0293:             </div>
+0294:             <span>{String(projects.length).padStart(2, '0')}</span>
+0295:           </div>
+0296:           <button
+0297:             className={styles.carouselButton}
+0298:             type="button"
+0299:             onClick={() => changeProject(1)}
+0300:             aria-label="Next project"
+0301:           >
+0302:             <span aria-hidden="true">&#8594;</span>
+0303:           </button>
+0304:         </div>
+0305:       </div>
+0306:     </section>
+0307:   );
+0308: };
+
+------------------------------------------------------------
+FILE 03: app\routes\home\project-summary.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { Divider } from '~/components/divider';
+0004: import { Heading } from '~/components/heading';
+0005: import { deviceModels } from '~/components/model/device-models';
+0006: import { Section } from '~/components/section';
+0007: import { Text } from '~/components/text';
+0008: import { useTheme } from '~/components/theme-provider';
+0009: import { Transition } from '~/components/transition';
+0010: import { Loader } from '~/components/loader';
+0011: import { useWindowSize } from '~/hooks';
+0012: import { Suspense, lazy, useState } from 'react';
+0013: import { cssProps, media } from '~/utils/style';
+0014: import { useHydrated } from '~/hooks/useHydrated';
+0015: import katakana from './katakana.svg';
+0016: import styles from './project-summary.module.css';
+0017: 
+0018: const Model = lazy(() =>
+0019:   import('~/components/model').then(module => ({ default: module.Model }))
+0020: );
+0021: 
+0022: export function ProjectSummary({
+0023:   id,
+0024:   visible: sectionVisible,
+0025:   sectionRef,
+0026:   index,
+0027:   title,
+0028:   description,
+0029:   model,
+0030:   buttonText,
+0031:   buttonLink,
+0032:   alternate,
+0033:   ...rest
+0034: }) {
+0035:   const [focused, setFocused] = useState(false);
+0036:   const [modelLoaded, setModelLoaded] = useState(false);
+0037:   const { theme } = useTheme();
+0038:   const { width } = useWindowSize();
+0039:   const isHydrated = useHydrated();
+0040:   const titleId = `${id}-title`;
+0041:   const isMobile = width <= media.tablet;
+0042:   const svgOpacity = theme === 'light' ? 0.7 : 1;
+0043:   const indexText = index < 10 ? `0${index}` : index;
+0044:   const phoneSizes = `(max-width: ${media.tablet}px) 30vw, 20vw`;
+0045:   const laptopSizes = `(max-width: ${media.tablet}px) 80vw, 40vw`;
+0046: 
+0047:   function handleModelLoad() {
+0048:     setModelLoaded(true);
+0049:   }
+0050: 
+0051:   function renderKatakana(device, visible) {
+0052:     return (
+0053:       <svg
+0054:         type="project"
+0055:         data-visible={visible && modelLoaded}
+0056:         data-light={theme === 'light'}
+0057:         style={cssProps({ opacity: svgOpacity })}
+0058:         className={styles.svg}
+0059:         data-device={device}
+0060:         viewBox="0 0 751 136"
+0061:       >
+0062:         <use href={`${katakana}#katakana-project`} />
+0063:       </svg>
+0064:     );
+0065:   }
+0066: 
+0067:   function renderDetails(visible) {
+0068:     return (
+0069:       <div className={styles.details}>
+0070:         <div aria-hidden className={styles.index}>
+0071:           <Divider
+0072:             notchWidth="64px"
+0073:             notchHeight="8px"
+0074:             collapsed={!visible}
+0075:             collapseDelay={1000}
+0076:           />
+0077:           <span className={styles.indexNumber} data-visible={visible}>
+0078:             {indexText}
+0079:           </span>
+0080:         </div>
+0081:         <Heading
+0082:           level={3}
+0083:           as="h2"
+0084:           className={styles.title}
+0085:           data-visible={visible}
+0086:           id={titleId}
+0087:         >
+0088:           {title}
+0089:         </Heading>
+0090:         <Text className={styles.description} data-visible={visible} as="p">
+0091:           {description}
+0092:         </Text>
+0093:         <div className={styles.button} data-visible={visible}>
+0094:           <Button iconHoverShift href={buttonLink} iconEnd="arrow-right">
+0095:             {buttonText}
+0096:           </Button>
+0097:         </div>
+0098:       </div>
+0099:     );
+0100:   }
+0101: 
+0102:   function renderPreview(visible) {
+0103:     return (
+0104:       <div className={styles.preview} data-home-magic-card>
+0105:         <HomeCardGlow />
+0106:         {model.type === 'laptop' && (
+0107:           <>
+0108:             {renderKatakana('laptop', visible)}
+0109:             <div className={styles.model} data-device="laptop">
+0110:               {!modelLoaded && (
+0111:                 <Loader center className={styles.loader} data-visible={visible} />
+0112:               )}
+0113:               {isHydrated && visible && (
+0114:                 <Suspense>
+0115:                   <Model
+0116:                     alt={model.alt}
+0117:                     cameraPosition={{ x: 0, y: 0, z: 8 }}
+0118:                     showDelay={700}
+0119:                     onLoad={handleModelLoad}
+0120:                     show={visible}
+0121:                     models={[
+0122:                       {
+0123:                         ...deviceModels.laptop,
+0124:                         texture: {
+0125:                           ...model.textures[0],
+0126:                           sizes: laptopSizes,
+0127:                         },
+0128:                       },
+0129:                     ]}
+0130:                   />
+0131:                 </Suspense>
+0132:               )}
+0133:             </div>
+0134:           </>
+0135:         )}
+0136:         {model.type === 'phone' && (
+0137:           <>
+0138:             {renderKatakana('phone', visible)}
+0139:             <div className={styles.model} data-device="phone">
+0140:               {!modelLoaded && (
+0141:                 <Loader center className={styles.loader} data-visible={visible} />
+0142:               )}
+0143:               {isHydrated && visible && (
+0144:                 <Suspense>
+0145:                   <Model
+0146:                     alt={model.alt}
+0147:                     cameraPosition={{ x: 0, y: 0, z: 11.5 }}
+0148:                     showDelay={300}
+0149:                     onLoad={handleModelLoad}
+0150:                     show={visible}
+0151:                     models={[
+0152:                       {
+0153:                         ...deviceModels.phone,
+0154:                         position: { x: -0.6, y: 1.1, z: 0 },
+0155:                         texture: {
+0156:                           ...model.textures[0],
+0157:                           sizes: phoneSizes,
+0158:                         },
+0159:                       },
+0160:                       {
+0161:                         ...deviceModels.phone,
+0162:                         position: { x: 0.6, y: -0.5, z: 0.3 },
+0163:                         texture: {
+0164:                           ...model.textures[1],
+0165:                           sizes: phoneSizes,
+0166:                         },
+0167:                       },
+0168:                     ]}
+0169:                   />
+0170:                 </Suspense>
+0171:               )}
+0172:             </div>
+0173:           </>
+0174:         )}
+0175:       </div>
+0176:     );
+0177:   }
+0178: 
+0179:   return (
+0180:     <Section
+0181:       className={styles.summary}
+0182:       data-alternate={alternate}
+0183:       data-first={index === 1}
+0184:       onFocus={() => setFocused(true)}
+0185:       onBlur={() => setFocused(false)}
+0186:       as="section"
+0187:       aria-labelledby={titleId}
+0188:       ref={sectionRef}
+0189:       id={id}
+0190:       tabIndex={-1}
+0191:       {...rest}
+0192:     >
+0193:       <div className={styles.content}>
+0194:         <Transition in={sectionVisible || focused}>
+0195:           {({ visible }) => (
+0196:             <>
+0197:               {!alternate && !isMobile && (
+0198:                 <>
+0199:                   {renderDetails(visible)}
+0200:                   {renderPreview(visible)}
+0201:                 </>
+0202:               )}
+0203:               {(alternate || isMobile) && (
+0204:                 <>
+0205:                   {renderPreview(visible)}
+0206:                   {renderDetails(visible)}
+0207:                 </>
+0208:               )}
+0209:             </>
+0210:           )}
+0211:         </Transition>
+0212:       </div>
+0213:     </Section>
+0214:   );
+0215: }
+0216: 
+
+------------------------------------------------------------
+FILE 04: app\layouts\project\project.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Heading } from '~/components/heading';
+0003: import { Image } from '~/components/image';
+0004: import { Icon } from '~/components/icon';
+0005: import { Section } from '~/components/section';
+0006: import { Text } from '~/components/text';
+0007: import { tokens } from '~/components/theme-provider/theme';
+0008: import { Transition } from '~/components/transition';
+0009: import { useParallax } from '~/hooks';
+0010: import { forwardRef, useRef, useState } from 'react';
+0011: import { classes, cssProps, msToNum, numToMs } from '~/utils/style';
+0012: import styles from './project.module.css';
+0013: import { Modal } from '~/components/Modal/Modal';
+0014: import { Link as RouterLink } from '@remix-run/react';
+0015: import {
+0016:   siAndroid,
+0017:   siAngular,
+0018:   siDart,
+0019:   siDotnet,
+0020:   siElectron,
+0021:   siExpo,
+0022:   siFirebase,
+0023:   siFlutter,
+0024:   siFramer,
+0025:   siJetpackcompose,
+0026:   siKotlin,
+0027:   siLightning,
+0028:   siNextdotjs,
+0029:   siOpenrouter,
+0030:   siOpensourceinitiative,
+0031:   siReact,
+0032:   siReactivex,
+0033:   siShadcnui,
+0034:   siSupabase,
+0035:   siTailwindcss,
+0036:   siTurso,
+0037:   siTypescript,
+0038:   siVercel,
+0039: } from 'simple-icons';
+0040: 
+0041: const initDelay = 300;
+0042: 
+0043: const roleIcons = {
+0044:   Angular: siAngular,
+0045:   'Angular Material': siAngular,
+0046:   RxJS: siReactivex,
+0047:   'Lightning Web Components': siLightning,
+0048:   'Apex Classes': siLightning,
+0049:   'Apex Triggers': siLightning,
+0050:   Salesforce: siLightning,
+0051:   Flutter: siFlutter,
+0052:   Dart: siDart,
+0053:   'Open Source': siOpensourceinitiative,
+0054:   'C#': siDotnet,
+0055:   'Next.js': siNextdotjs,
+0056:   TypeScript: siTypescript,
+0057:   'Tailwind CSS': siTailwindcss,
+0058:   Tailwind: siTailwindcss,
+0059:   Firebase: siFirebase,
+0060:   'Framer Motion': siFramer,
+0061:   Android: siAndroid,
+0062:   Flutterflow: siFlutter,
+0063:   Kotlin: siKotlin,
+0064:   'Jetpack Compose': siJetpackcompose,
+0065:   'React Native': siReact,
+0066:   Expo: siExpo,
+0067:   Supabase: siSupabase,
+0068:   Nextron: siElectron,
+0069:   React: siReact,
+0070:   Electron: siElectron,
+0071:   'shadcn/ui': siShadcnui,
+0072:   'Openrouter AI': siOpenrouter,
+0073:   Vercel: siVercel,
+0074:   Turso: siTurso,
+0075: };
+0076: 
+0077: const fallbackRoleIconPaths = {
+0078:   Java:
+0079:     'M5 3h14v3H5zM5 8h14v3H5zM5 13h14v3H5zM7 18h10v3H7z',
+0080: 
+0081:   'Spring Boot':
+0082:     'M19.8 5.2C16.4 1.8 10.9 1.4 7 4.4 3.4 7.2 2.3 12.3 4.5 16.2c2.4 4.3 7.7 6.4 12.2 4.5 3.8-1.6 6.1-5.4 5.8-9.5-.1-1.4-.5-2.8-1.2-4 .2-1.5-.2-3-1.5-4.3zM8.2 17.8c-2.5-2-3-5.6-1.1-8.1 1.7-2.3 4.9-3 7.4-1.7-2.8.2-5.3 2-6.3 4.7-.7 1.7-.7 3.5 0 5.1zm3.3 1.4c-1.2-2.2-.8-5 1.1-6.8 1.6-1.5 3.8-2 5.8-1.3-1.3.5-2.5 1.3-3.4 2.4-1.4 1.7-2.1 3.7-2 5.8-.5 0-1-.1-1.5-.1z',
+0083: 
+0084:   Room:
+0085:     'M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3v14c0 1.7-3.6 3-8 3s-8-1.3-8-3V5zm2 0c0 .6 2.1 1.5 6 1.5S18 5.6 18 5s-2.1-1.5-6-1.5S6 4.4 6 5zm0 3v3c1.5.7 3.6 1 6 1s4.5-.3 6-1V8c-1.5.7-3.6 1-6 1S7.5 8.7 6 8zm0 6v3c1.5.7 3.6 1 6 1s4.5-.3 6-1v-3c-1.5.7-3.6 1-6 1s-4.5-.3-6-1z',
+0086: 
+0087:   Hilt:
+0088:     'M12 2 15 8h6l-4.5 4 2 7-6.5-4-6.5 4 2-7L3 8h6l3-6z',
+0089: 
+0090:   AWS:
+0091:     'M3 16.5c1.8 1.3 4.2 2.2 6.8 2.6 3.9.6 8.1-.1 11.2-2.2v2.2c-3.1 1.9-7.1 2.7-11.1 2.1-2.7-.4-5.1-1.3-6.9-2.5v-2.2zM5.2 13.9 8.6 5h2.8l3.4 8.9h-2.6l-.7-2H8.4l-.7 2H5.2zm3.9-4h1.8L10 7.1l-.9 2.8zm6.2 4V5h2.4v6.8H21v2.1h-5.7z',
+0092: 
+0093:   Qwen:
+0094:     'M12 2a10 10 0 1 0 6.32 17.75L22 22l-1.35-4.05A10 10 0 0 0 12 2zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3.1a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z',
+0095: 
+0096:   'JSON Server':
+0097:     'M3 4h18v4H3zM3 10h18v4H3zM3 16h18v4H3z',
+0098: 
+0099:   'Custom Components':
+0100:     'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z',
+0101: 
+0102:   cTrader:
+0103:     'M3 3v18h18v-2H5V3H3zm4 13 4-4 3 2 6-7-1.5-1.3-4.8 5.6-3.2-2.1L5.6 14.6 7 16z',
+0104: 
+0105:   Plugin:
+0106:     'M9 3h6v4h4v4h-4v6h4v4h-4v-4H9v4H5v-4h4V3z',
+0107: 
+0108:   'No-Code':
+0109:     'M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z',
+0110: 
+0111:   Astrology:
+0112:     'M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z',
+0113: 
+0114:   CSV:
+0115:     'M5 2h10l4 4v16H5V2zm9 1.5V7h3.5L14 3.5zM8 11h8v1.5H8V11zm0 4h8v1.5H8V15zm0 4h8v1.5H8V19z',
+0116: };
+0117: 
+0118: export const ProjectHeader = forwardRef(
+0119:   (
+0120:     {
+0121:       title,
+0122:       description,
+0123:       linkLabel = 'Visit website',
+0124:       url,
+0125:       secondaryLinkLabel,
+0126:       secondaryUrl,
+0127:       pdfLinkLabel,
+0128:       pdfUrl,
+0129:       roles,
+0130:       className,
+0131:     },
+0132:     ref
+0133:   ) => {
+0134:     const [isModalOpen, setIsModalOpen] = useState(false);
+0135: 
+0136:     return (
+0137:       <Section
+0138:         className={classes(styles.header, className)}
+0139:         as="section"
+0140:         ref={ref}
+0141:       >
+0142:         <div className={styles.headerShell}>
+0143:           <div className={styles.systemLine}>
+0144:             <RouterLink
+0145:               className={styles.backLink}
+0146:               to="/#projects"
+0147:               aria-label="Back to projects"
+0148:             >
+0149:               <Icon icon="arrow-left-line" size={12} />
+0150:               <span>Projects</span>
+0151:             </RouterLink>
+0152: 
+0153:             <span className={styles.systemName}>
+0154:               <b aria-hidden="true">&gt;_</b> PROJECT.SYSTEM
+0155:             </span>
+0156: 
+0157:             <span className={styles.systemMeta}>
+0158:               CASE FILE / 2026
+0159:             </span>
+0160:           </div>
+0161: 
+0162:           <div
+0163:             className={styles.headerContent}
+0164:             style={cssProps({
+0165:               initDelay: numToMs(initDelay),
+0166:             })}
+0167:           >
+0168:             <div className={styles.details}>
+0169:               <p className={styles.headerEyebrow}>
+0170:                 PROJECT / CASE STUDY
+0171:               </p>
+0172: 
+0173:               <Heading
+0174:                 className={styles.title}
+0175:                 level={2}
+0176:                 as="h1"
+0177:               >
+0178:                 {title}
+0179:               </Heading>
+0180: 
+0181:               <Text
+0182:                 className={styles.description}
+0183:                 size="xl"
+0184:                 as="p"
+0185:               >
+0186:                 {description}
+0187:               </Text>
+0188: 
+0189:               <div className={styles.headerActions}>
+0190:                 {!!url && (
+0191:                   <Button
+0192:                     secondary
+0193:                     iconHoverShift
+0194:                     className={styles.linkButton}
+0195:                     icon="chevron-right"
+0196:                     href={url}
+0197:                   >
+0198:                     {linkLabel}
+0199:                   </Button>
+0200:                 )}
+0201: 
+0202:                 {!!secondaryUrl && (
+0203:                   <Button
+0204:                     secondary
+0205:                     iconHoverShift
+0206:                     className={styles.linkButton}
+0207:                     icon="chevron-right"
+0208:                     href={secondaryUrl}
+0209:                   >
+0210:                     {secondaryLinkLabel}
+0211:                   </Button>
+0212:                 )}
+0213: 
+0214:                 {!!pdfUrl && (
+0215:                   <>
+0216:                     <Button
+0217:                       secondary
+0218:                       iconHoverShift
+0219:                       className={styles.linkButton}
+0220:                       icon="chevron-right"
+0221:                       onClick={() => setIsModalOpen(true)}
+0222:                     >
+0223:                       {pdfLinkLabel}
+0224:                     </Button>
+0225: 
+0226:                     <Modal
+0227:                       isOpen={isModalOpen}
+0228:                       onClose={() => setIsModalOpen(false)}
+0229:                     >
+0230:                       <iframe
+0231:                         src={pdfUrl}
+0232:                         style={{
+0233:                           width: '100vh',
+0234:                           height: '80vh',
+0235:                           border: 'none',
+0236:                         }}
+0237:                         title="PDF"
+0238:                       />
+0239:                     </Modal>
+0240:                   </>
+0241:                 )}
+0242:               </div>
+0243:             </div>
+0244: 
+0245:             {!!roles?.length && (
+0246:               <aside
+0247:                 className={styles.metaPanel}
+0248:                 aria-label="Project technologies"
+0249:               >
+0250:                 <p className={styles.metaLabel}>
+0251:                   TECH STACK / INDEX
+0252:                 </p>
+0253: 
+0254:                 <ul className={styles.meta}>
+0255:                   {roles.map((role, index) => (
+0256:                     <li
+0257:                       className={styles.metaItem}
+0258:                       style={cssProps({
+0259:                         delay: numToMs(
+0260:                           initDelay +
+0261:                             300 +
+0262:                             index * 140
+0263:                         ),
+0264:                       })}
+0265:                       key={role}
+0266:                     >
+0267:                       <span className={styles.metaIndex}>
+0268:                         {String(index + 1).padStart(2, '0')}
+0269:                       </span>
+0270: 
+0271:                       <svg
+0272:                         className={styles.metaIcon}
+0273:                         viewBox="0 0 24 24"
+0274:                         aria-hidden="true"
+0275:                       >
+0276:                         <path
+0277:                           d={
+0278:                             roleIcons[role]?.path ||
+0279:                             fallbackRoleIconPaths[role] ||
+0280:                             'M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16'
+0281:                           }
+0282:                           fill={
+0283:                             roleIcons[role]
+0284:                               ? `#${roleIcons[role].hex}`
+0285:                               : 'currentColor'
+0286:                           }
+0287:                         />
+0288:                       </svg>
+0289: 
+0290:                       <Text secondary>
+0291:                         {role}
+0292:                       </Text>
+0293:                     </li>
+0294:                   ))}
+0295:                 </ul>
+0296:               </aside>
+0297:             )}
+0298:           </div>
+0299:         </div>
+0300:       </Section>
+0301:     );
+0302:   }
+0303: );
+0304: 
+0305: export const ProjectContainer = ({
+0306:   className,
+0307:   ...rest
+0308: }) => (
+0309:   <article
+0310:     className={classes(styles.project, className)}
+0311:     {...rest}
+0312:   />
+0313: );
+0314: 
+0315: export const ProjectSection = forwardRef(
+0316:   (
+0317:     {
+0318:       className,
+0319:       light,
+0320:       padding = 'both',
+0321:       fullHeight,
+0322:       backgroundOverlayOpacity = 0.9,
+0323:       backgroundElement,
+0324:       children,
+0325:       ...rest
+0326:     },
+0327:     ref
+0328:   ) => (
+0329:     <section
+0330:       className={classes(styles.section, className)}
+0331:       data-light={light}
+0332:       data-full-height={fullHeight}
+0333:       ref={ref}
+0334:       {...rest}
+0335:     >
+0336:       <span
+0337:         className={styles.sectionIndex}
+0338:         aria-hidden="true"
+0339:       />
+0340: 
+0341:       {!!backgroundElement && (
+0342:         <div
+0343:           className={styles.sectionBackground}
+0344:           style={cssProps({
+0345:             opacity: backgroundOverlayOpacity,
+0346:           })}
+0347:         >
+0348:           {backgroundElement}
+0349:         </div>
+0350:       )}
+0351: 
+0352:       <Section
+0353:         className={styles.sectionInner}
+0354:         data-padding={padding}
+0355:       >
+0356:         {children}
+0357:       </Section>
+0358:     </section>
+0359:   )
+0360: );
+0361: 
+0362: export const ProjectBackground = ({
+0363:   opacity = 0.7,
+0364:   className,
+0365:   ...rest
+0366: }) => {
+0367:   const imageRef = useRef();
+0368: 
+0369:   useParallax(0.6, value => {
+0370:     if (!imageRef.current) {
+0371:       return;
+0372:     }
+0373: 
+0374:     imageRef.current.style.setProperty(
+0375:       '--offset',
+0376:       `${value}px`
+0377:     );
+0378:   });
+0379: 
+0380:   return (
+0381:     <Transition
+0382:       in
+0383:       timeout={msToNum(tokens.base.durationM)}
+0384:     >
+0385:       {({ visible, nodeRef }) => (
+0386:         <div
+0387:           className={classes(
+0388:             styles.backgroundImage,
+0389:             className
+0390:           )}
+0391:           data-visible={visible}
+0392:           ref={nodeRef}
+0393:         >
+0394:           <div
+0395:             className={styles.backgroundImageElement}
+0396:             ref={imageRef}
+0397:           >
+0398:             <Image
+0399:               cover
+0400:               alt=""
+0401:               role="presentation"
+0402:               {...rest}
+0403:             />
+0404:           </div>
+0405: 
+0406:           <div
+0407:             className={styles.backgroundScrim}
+0408:             style={cssProps({
+0409:               opacity,
+0410:             })}
+0411:           />
+0412:         </div>
+0413:       )}
+0414:     </Transition>
+0415:   );
+0416: };
+0417: 
+0418: export const ProjectImage = ({
+0419:   className,
+0420:   alt,
+0421:   ...rest
+0422: }) => (
+0423:   <div
+0424:     className={classes(styles.image, className)}
+0425:   >
+0426:     <Image
+0427:       reveal
+0428:       alt={alt}
+0429:       delay={300}
+0430:       {...rest}
+0431:     />
+0432:   </div>
+0433: );
+0434: 
+0435: export const ProjectImageColumns = ({
+0436:   images,
+0437: }) => (
+0438:   <div className={styles.imageColumns}>
+0439:     {images.map((image, index) => (
+0440:       <div
+0441:         key={index}
+0442:         className={styles.imageColumn}
+0443:       >
+0444:         <Image
+0445:           reveal
+0446:           alt={image.alt}
+0447:           delay={300}
+0448:           {...image}
+0449:         />
+0450:       </div>
+0451:     ))}
+0452:   </div>
+0453: );
+0454: 
+0455: export const ProjectSectionContent = ({
+0456:   className,
+0457:   width = 'l',
+0458:   ...rest
+0459: }) => (
+0460:   <div
+0461:     className={classes(
+0462:       styles.sectionContent,
+0463:       className
+0464:     )}
+0465:     data-width={width}
+0466:     {...rest}
+0467:   />
+0468: );
+0469: 
+0470: export const ProjectSectionHeading = ({
+0471:   className,
+0472:   level = 3,
+0473:   as = 'h2',
+0474:   ...rest
+0475: }) => (
+0476:   <Heading
+0477:     className={classes(
+0478:       styles.sectionHeading,
+0479:       className
+0480:     )}
+0481:     as={as}
+0482:     level={level}
+0483:     align="auto"
+0484:     {...rest}
+0485:   />
+0486: );
+0487: 
+0488: export const ProjectSectionText = ({
+0489:   className,
+0490:   ...rest
+0491: }) => (
+0492:   <Text
+0493:     className={classes(
+0494:       styles.sectionText,
+0495:       className
+0496:     )}
+0497:     size="l"
+0498:     as="p"
+0499:     {...rest}
+0500:   />
+0501: );
+0502: 
+0503: export const ProjectTextRow = ({
+0504:   center,
+0505:   stretch,
+0506:   justify = 'center',
+0507:   width = 'm',
+0508:   noMargin,
+0509:   className,
+0510:   centerMobile,
+0511:   ...rest
+0512: }) => (
+0513:   <div
+0514:     className={classes(
+0515:       styles.textRow,
+0516:       className
+0517:     )}
+0518:     data-center={center}
+0519:     data-stretch={stretch}
+0520:     data-center-mobile={centerMobile}
+0521:     data-no-margin={noMargin}
+0522:     data-width={width}
+0523:     data-justify={justify}
+0524:     {...rest}
+0525:   />
+0526: );
+0527: 
+0528: export const ProjectSectionColumns = ({
+0529:   className,
+0530:   centered,
+0531:   ...rest
+0532: }) => (
+0533:   <ProjectSectionContent
+0534:     className={classes(
+0535:       styles.sectionColumns,
+0536:       className
+0537:     )}
+0538:     data-centered={centered}
+0539:     {...rest}
+0540:   />
+0541: );
+
+------------------------------------------------------------
+FILE 05: app\layouts\project\project.module.css
+------------------------------------------------------------
+0001: @layer layout {
+0002:   @property --background1 {
+0003:     syntax: '<color>';
+0004:     inherits: true;
+0005:     initial-value: transparent;
+0006:   }
+0007: 
+0008:   @property --background2 {
+0009:     syntax: '<color>';
+0010:     inherits: true;
+0011:     initial-value: transparent;
+0012:   }
+0013: 
+0014:   @property --background3 {
+0015:     syntax: '<color>';
+0016:     inherits: true;
+0017:     initial-value: transparent;
+0018:   }
+0019: 
+0020:   .project {
+0021:     --background: #11100f;
+0022:     --backgroundLight: #1b1a18;
+0023:     --primary: #a8e063;
+0024:     --accent: #a8e063;
+0025:     --text: #f1f0ec;
+0026:     --textTitle: #f1f0ec;
+0027:     --textBody: #c9c6c0;
+0028:     --textLight: #a19e97;
+0029: 
+0030:     position: relative;
+0031:     width: 100%;
+0032:     display: flex;
+0033:     justify-content: center;
+0034:     flex-direction: column;
+0035:     align-items: center;
+0036:     color: var(--textBody);
+0037:     background: var(--background);
+0038:     font-family: var(--monoFontStack);
+0039:     counter-reset: project-section;
+0040:   }
+0041: 
+0042:   :global(body[data-theme='light']) .project {
+0043:     --background: #f4f6f2;
+0044:     --backgroundLight: #ffffff;
+0045:     --primary: #4d742d;
+0046:     --accent: #4d742d;
+0047:     --text: #1c241c;
+0048:     --textTitle: #182019;
+0049:     --textBody: #414b41;
+0050:     --textLight: #626e62;
+0051:   }
+0052: 
+0053:   .section {
+0054:     width: 100%;
+0055:     position: relative;
+0056:     display: grid;
+0057:     place-content: stretch;
+0058:     counter-increment: project-section;
+0059:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0060: 
+0061:     &[data-full-height='true'] {
+0062:       min-height: 100vh;
+0063:     }
+0064: 
+0065:     &[data-light='true'] {
+0066:       background: var(--backgroundLight);
+0067:     }
+0068:   }
+0069: 
+0070:   .sectionIndex {
+0071:     position: absolute;
+0072:     z-index: var(--zIndex2);
+0073:     top: var(--spaceM);
+0074:     left: max(var(--spaceOuter), calc((100vw - 1160px) / 2));
+0075:     color: var(--accent);
+0076:     font-size: var(--fontSizeBodyXS);
+0077:     letter-spacing: 0.08em;
+0078: 
+0079:     &::before {
+0080:       content: 'SECTION / ' counter(project-section, decimal-leading-zero);
+0081:     }
+0082:   }
+0083: 
+0084:   .sectionInner {
+0085:     --sectionPadding: clamp(2.75rem, 6vw, 5.25rem);
+0086: 
+0087:     grid-area: 1 / 1;
+0088:     display: flex;
+0089:     flex-direction: column;
+0090:     align-items: stretch;
+0091:     justify-content: flex-start;
+0092:     width: min(calc(100% - (var(--spaceOuter) * 2)), 1160px);
+0093:     max-width: 1160px;
+0094:     margin-inline: auto;
+0095:     padding-top: var(--sectionPadding);
+0096:     padding-bottom: var(--sectionPadding);
+0097:     position: relative;
+0098: 
+0099:     &[data-padding='none'] {
+0100:       padding-top: 0;
+0101:       padding-bottom: 0;
+0102:     }
+0103: 
+0104:     &[data-padding='both'] {
+0105:       padding-top: var(--sectionPadding);
+0106:       padding-bottom: var(--sectionPadding);
+0107:     }
+0108: 
+0109:     &[data-padding='top'] {
+0110:       padding-top: var(--sectionPadding);
+0111:     }
+0112: 
+0113:     &[data-padding='bottom'] {
+0114:       padding-bottom: var(--sectionPadding);
+0115:     }
+0116: 
+0117:     @media (--mediaLaptop) {
+0118:       --sectionPadding: var(--space5XL);
+0119:     }
+0120: 
+0121:     @media (--mediaTablet) {
+0122:       --sectionPadding: var(--space3XL);
+0123: 
+0124:       height: auto;
+0125:     }
+0126: 
+0127:     @media (--mediaMobile) {
+0128:       --sectionPadding: var(--space2XL);
+0129:     }
+0130:   }
+0131: 
+0132:   .sectionBackground {
+0133:     grid-area: 1 / 1;
+0134:     display: grid;
+0135:     place-content: stretch;
+0136: 
+0137:     & img {
+0138:       object-fit: cover;
+0139:       justify-self: stretch;
+0140:       align-self: stretch;
+0141:     }
+0142: 
+0143:     &::after {
+0144:       --background1: var(--background);
+0145:       --background2: color-mix(in lab, var(--background) var(--opacity), transparent);
+0146:       --background3: color-mix(in lab, var(--background) 0%, transparent);
+0147: 
+0148:       content: '';
+0149:       position: absolute;
+0150:       inset: 0;
+0151:       transition: var(--durationM) ease;
+0152:       transition-property: --background1, --background2, --background3;
+0153:       background: linear-gradient(
+0154:           var(--background1) 0%,
+0155:           var(--background2) 20%,
+0156:           var(--background3) 100%
+0157:         ),
+0158:         linear-gradient(
+0159:           var(--background3) 0%,
+0160:           var(--background2) 80%,
+0161:           var(--background1) 100%
+0162:         );
+0163: 
+0164:       @supports (background: linear-gradient(in lab, red, red)) {
+0165:         background: linear-gradient(
+0166:             in lab,
+0167:             var(--background1) 0%,
+0168:             var(--background2) 20%,
+0169:             var(--background3) 100%
+0170:           ),
+0171:           linear-gradient(
+0172:             in lab,
+0173:             var(--background3) 0%,
+0174:             var(--background2) 80%,
+0175:             var(--background1) 100%
+0176:           );
+0177:       }
+0178:     }
+0179:   }
+0180: 
+0181:   .backgroundImage {
+0182:     --imageHeight: clamp(140px, 18vw, 260px);
+0183: 
+0184:     position: absolute;
+0185:     top: 0;
+0186:     right: 0;
+0187:     left: 0;
+0188:     height: var(--imageHeight);
+0189:     overflow: hidden;
+0190:     opacity: 0;
+0191:     transition: opacity 2s ease;
+0192:     transform: translateZ(0);
+0193:     isolation: isolate;
+0194: 
+0195:     &[data-visible='true'] {
+0196:       opacity: 0.1;
+0197:     }
+0198:   }
+0199: 
+0200:   .backgroundImageElement {
+0201:     z-index: var(--zIndex0);
+0202:     position: absolute;
+0203:     inset: 0;
+0204:     height: var(--imageHeight);
+0205:     overflow: hidden;
+0206:     will-change: transform;
+0207:     display: grid;
+0208: 
+0209:     img,
+0210:     video {
+0211:       height: var(--imageHeight);
+0212:     }
+0213: 
+0214:     @media (--mediaUseMotion) {
+0215:       transform: translate3d(0, var(--offset), 0);
+0216:     }
+0217:   }
+0218: 
+0219:   .backgroundScrim {
+0220:     --background1: color-mix(in lab, var(--background) var(--opacity), transparent);
+0221:     --background2: var(--background);
+0222: 
+0223:     position: absolute;
+0224:     inset: 0;
+0225:     transition: var(--durationM) ease;
+0226:     transition-property: --background1, --background2;
+0227:     z-index: var(--zIndex1);
+0228:     background: color-mix(in lab, var(--background) 72%, transparent);
+0229: 
+0230:     @supports (background: linear-gradient(in lab, red, red)) {
+0231:       background: color-mix(in lab, var(--background) 72%, transparent);
+0232:     }
+0233:   }
+0234: 
+0235:   .header {
+0236:     z-index: var(--zIndex1);
+0237:     padding: clamp(2rem, 6vw, 4rem) var(--spaceOuter) var(--space2XL);
+0238: 
+0239:     @media (--mediaLaptop) {
+0240:       padding-bottom: var(--spaceXL);
+0241:     }
+0242: 
+0243:     @media (--mediaTablet) {
+0244:       padding-top: var(--space4XL);
+0245:     }
+0246: 
+0247:     @media (--mediaMobile) {
+0248:       padding-top: var(--space3XL);
+0249:     }
+0250:   }
+0251: 
+0252:   .headerShell {
+0253:     width: min(100%, 1160px);
+0254:     margin: 0 auto;
+0255:     overflow: hidden;
+0256:     border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0257:     border-radius: 4px;
+0258:     background: color-mix(in lab, var(--backgroundLight) 86%, var(--background));
+0259:     box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
+0260:   }
+0261: 
+0262:   .systemLine {
+0263:     min-height: 44px;
+0264:     padding: 0 clamp(1rem, 2.5vw, 1.6rem);
+0265:     display: flex;
+0266:     align-items: center;
+0267:     justify-content: space-between;
+0268:     gap: var(--spaceM);
+0269:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0270:     color: var(--textLight);
+0271:     font-size: inherit;
+0272:     line-height: 1.35;
+0273:     letter-spacing: 0.08em;
+0274:     text-transform: uppercase;
+0275: 
+0276:     & b {
+0277:       margin-right: var(--spaceS);
+0278:       color: var(--accent);
+0279:       font-weight: var(--fontWeightMedium);
+0280:     }
+0281:   }
+0282: 
+0283:   .headerContent {
+0284:     position: relative;
+0285:     display: grid;
+0286:     grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+0287:     gap: 0;
+0288:     max-width: 100%;
+0289: 
+0290:     @media (--mediaTablet) {
+0291:       grid-template-columns: minmax(0, 1fr);
+0292:     }
+0293:   }
+0294: 
+0295:   .headerShell {
+0296:     width: 100%;
+0297:     border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0298:     border-radius: 4px;
+0299:     background: color-mix(in lab, var(--backgroundLight) 86%, var(--background));
+0300:     box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
+0301:     overflow: hidden;
+0302:   }
+0303: 
+0304:   @media (--mediaMobile) {
+0305:     .headerShell .systemLine {
+0306:       grid-template-columns: auto minmax(0, 1fr);
+0307:       row-gap: 0.1rem;
+0308:       padding-block: 0.35rem;
+0309:     }
+0310: 
+0311:     .headerShell .backLink {
+0312:       grid-row: 1 / span 2;
+0313:       align-self: center;
+0314:     }
+0315: 
+0316:     .headerShell .systemName,
+0317:     .headerShell .systemMeta {
+0318:       grid-column: 2;
+0319:       justify-self: end;
+0320:       font-size: 0.65rem;
+0321:       line-height: 1.25;
+0322:     }
+0323: 
+0324:     .headerShell .backLink :global(svg) {
+0325:       width: 1em;
+0326:       height: 1em;
+0327:       flex-basis: 1em;
+0328:     }
+0329:   }
+0330: 
+0331:   .systemLine {
+0332:     min-height: 44px;
+0333:     padding: 0 clamp(1rem, 2.5vw, 1.6rem);
+0334:     display: flex;
+0335:     align-items: center;
+0336:     justify-content: space-between;
+0337:     gap: var(--spaceM);
+0338:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0339:     color: var(--textLight);
+0340:     font-size: var(--fontSizeBodyXS);
+0341:     line-height: 1.35;
+0342:     letter-spacing: 0.08em;
+0343:     text-transform: uppercase;
+0344: 
+0345:     & b {
+0346:       margin-right: var(--spaceS);
+0347:       color: var(--accent);
+0348:     }
+0349:   }
+0350: 
+0351:   .systemLine {
+0352:     display: grid;
+0353:     grid-template-columns: auto minmax(0, 1fr) auto;
+0354:   }
+0355: 
+0356:   .backLink {
+0357:     min-height: 0;
+0358:     padding: 8px 0;
+0359:     display: inline-flex;
+0360:     flex-direction: row;
+0361:     align-items: center;
+0362:     justify-self: start;
+0363:     gap: 0.35rem;
+0364:     color: var(--accent);
+0365:     font-size: var(--fontSizeBodyXS);
+0366:     line-height: 1.35;
+0367:     letter-spacing: 0.08em;
+0368:     text-decoration: none;
+0369:     text-transform: uppercase;
+0370:     white-space: nowrap;
+0371: 
+0372:     &:hover,
+0373:     &:focus-visible {
+0374:       color: var(--accent);
+0375:     }
+0376: 
+0377:     &:focus-visible {
+0378:       outline: 2px solid var(--accent);
+0379:       outline-offset: 2px;
+0380:     }
+0381: 
+0382:     & :global(svg) {
+0383:       align-self: center;
+0384:       overflow: visible;
+0385:     }
+0386: 
+0387:     & :global(svg) {
+0388:       display: block;
+0389:       width: 1em;
+0390:       height: 1em;
+0391:       flex: 0 0 1em;
+0392:     }
+0393:   }
+0394: 
+0395:   .systemName {
+0396:     min-width: 0;
+0397:     justify-self: center;
+0398:     white-space: nowrap;
+0399:   }
+0400: 
+0401:   .systemMeta {
+0402:     justify-self: end;
+0403:     text-align: right;
+0404:     letter-spacing: 0;
+0405:   }
+0406: 
+0407:   .headerEyebrow,
+0408:   .metaLabel {
+0409:     margin: 0 0 var(--spaceM);
+0410:     color: var(--textLight);
+0411:     font-size: var(--fontSizeBodyXS);
+0412:     letter-spacing: 0.08em;
+0413:     text-transform: uppercase;
+0414:   }
+0415: 
+0416:   .metaPanel {
+0417:     min-width: 0;
+0418:     padding: clamp(1.25rem, 3vw, 2rem);
+0419:     display: flex;
+0420:     flex-direction: column;
+0421:     border-left: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0422:     background: color-mix(in lab, var(--backgroundLight) 65%, var(--background));
+0423: 
+0424:     @media (--mediaTablet) {
+0425:       border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0426:       border-left: 0;
+0427:     }
+0428:   }
+0429: 
+0430:   .metaLabel {
+0431:     margin-bottom: var(--spaceL);
+0432:   }
+0433: 
+0434:   .metaIndex {
+0435:     flex: 0 0 auto;
+0436:     color: var(--accent);
+0437:     font-size: var(--fontSizeBodyXS);
+0438:   }
+0439: 
+0440:   @keyframes projectFadeSlide {
+0441:     0% {
+0442:       opacity: 0;
+0443:       transform: translate3d(0, var(--space3XL), 0);
+0444:     }
+0445: 
+0446:     100% {
+0447:       opacity: 1;
+0448:       transform: translate3d(0, 0, 0);
+0449:     }
+0450:   }
+0451: 
+0452:   .details {
+0453:     position: relative;
+0454:     min-width: 0;
+0455:     padding: clamp(1.25rem, 3.2vw, 2.6rem);
+0456: 
+0457:     &:only-child {
+0458:       grid-column: 1 / -1;
+0459:     }
+0460:   }
+0461: 
+0462:   .headerEyebrow,
+0463:   .metaLabel {
+0464:     margin: 0 0 var(--spaceM);
+0465:     color: var(--textLight);
+0466:     font-size: var(--fontSizeBodyXS);
+0467:     letter-spacing: 0.08em;
+0468:     text-transform: uppercase;
+0469:   }
+0470: 
+0471:   .title {
+0472:     max-width: 18ch;
+0473:     margin: 0 0 var(--spaceL);
+0474:     color: var(--textTitle);
+0475:     font-family: var(--monoFontStack);
+0476:     font-size: var(--fontSizeH2);
+0477:     line-height: 1.08;
+0478:     overflow-wrap: anywhere;
+0479: 
+0480:     @media (--mediaUseMotion) {
+0481:       opacity: 0;
+0482:       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin) var(--initDelay)
+0483:         forwards;
+0484:     }
+0485:   }
+0486: 
+0487:   .description {
+0488:     max-width: 70ch;
+0489:     padding-bottom: var(--spaceM);
+0490:     color: var(--textBody);
+0491:     font-size: var(--fontSizeBodyM);
+0492:     line-height: var(--lineHeightBody);
+0493: 
+0494:     @media (--mediaUseMotion) {
+0495:       opacity: 0;
+0496:       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)
+0497:         calc(var(--initDelay) + 100ms) forwards;
+0498:     }
+0499:   }
+0500: 
+0501:   .linkButton {
+0502:     padding-left: var(--spaceXS);
+0503: 
+0504:     @media (--mediaUseMotion) {
+0505:       opacity: 0;
+0506:       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)
+0507:         calc(var(--initDelay) + 200ms) forwards;
+0508:     }
+0509:   }
+0510: 
+0511:   .headerActions {
+0512:     display: flex;
+0513:     flex-wrap: wrap;
+0514:     gap: var(--spaceS) var(--spaceL);
+0515:   }
+0516: 
+0517:   .metaPanel {
+0518:     min-width: 0;
+0519:     padding: clamp(1.25rem, 3vw, 2rem);
+0520:     display: flex;
+0521:     flex-direction: column;
+0522:     border-left: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0523:     background: color-mix(in lab, var(--backgroundLight) 65%, var(--background));
+0524: 
+0525:     @media (--mediaTablet) {
+0526:       border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0527:       border-left: 0;
+0528:     }
+0529:   }
+0530: 
+0531:   .metaLabel {
+0532:     margin-bottom: var(--spaceL);
+0533:   }
+0534: 
+0535:   .meta {
+0536:     display: grid;
+0537:     grid-template-columns: minmax(0, 1fr);
+0538:     gap: var(--spaceS);
+0539:     margin: 0;
+0540:     padding: 0;
+0541:     list-style: none;
+0542:   }
+0543: 
+0544:   .metaItem {
+0545:     min-width: 0;
+0546:     width: 100%;
+0547:     min-height: 42px;
+0548:     padding: var(--spaceS) var(--spaceM);
+0549:     display: flex;
+0550:     align-items: center;
+0551:     gap: var(--spaceS);
+0552:     border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0553:     border-radius: 3px;
+0554:     background: color-mix(in lab, var(--backgroundLight) 78%, var(--background));
+0555:     font-size: var(--fontSizeBodyXS);
+0556:     transition: border-color var(--durationS) ease, background-color var(--durationS) ease;
+0557: 
+0558:     @media (--mediaUseMotion) {
+0559:       opacity: 0;
+0560:       transition: translate var(--durationS) var(--bezierFastoutSlowin), border-color var(--durationS) ease, background-color var(--durationS) ease;
+0561:       animation: projectFadeSlide 1.5s var(--bezierFastoutSlowin) var(--delay) forwards;
+0562:     }
+0563: 
+0564:     & :global(p) {
+0565:       min-width: 0;
+0566:       margin: 0;
+0567:       overflow-wrap: anywhere;
+0568:       white-space: normal;
+0569:     }
+0570:   }
+0571: 
+0572:   .metaItem:hover {
+0573:     translate: 4px 0;
+0574:     border-color: var(--accent);
+0575:     background: color-mix(in lab, var(--backgroundLight) 88%, var(--accent));
+0576:   }
+0577: 
+0578:   .metaIndex {
+0579:     flex: 0 0 auto;
+0580:     color: var(--accent);
+0581:     font-size: 0.65rem;
+0582:   }
+0583: 
+0584:   .metaIcon {
+0585:     width: 16px;
+0586:     height: 16px;
+0587:     flex: 0 0 16px;
+0588:   }
+0589: 
+0590:   .image {
+0591:     position: relative;
+0592:     display: grid;
+0593:     transform: translate3d(0, 0, 0);
+0594:     max-width: 100%;
+0595:     width: 100%;
+0596:     overflow: hidden;
+0597:     border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0598:     border-radius: 4px;
+0599:     background: var(--backgroundLight);
+0600: 
+0601:     & :global(img) {
+0602:       border-radius: 0;
+0603:     }
+0604:   }
+0605: 
+0606:   .sectionContent {
+0607:     max-width: 1160px;
+0608:     width: 100%;
+0609:     display: grid;
+0610:     gap: var(--space2XL);
+0611: 
+0612:     @media (--mediaLaptop) {
+0613:       gap: var(--spaceXL);
+0614:     }
+0615: 
+0616:     &[data-width='l'] {
+0617:       max-width: var(--maxWidthL);
+0618:     }
+0619: 
+0620:     &[data-width='xl'] {
+0621:       max-width: var(--maxWidthXL);
+0622:     }
+0623: 
+0624:     &[data-width='full'] {
+0625:       max-width: 100%;
+0626:     }
+0627:   }
+0628: 
+0629:   .sectionHeading {
+0630:     margin-bottom: var(--spaceL);
+0631:     color: var(--textTitle);
+0632:     font-family: var(--monoFontStack);
+0633:   }
+0634: 
+0635:   .sectionText {
+0636:     + a,
+0637:     + & {
+0638:       margin-top: var(--spaceL);
+0639:     }
+0640:   }
+0641: 
+0642:   .textRow {
+0643:     align-self: center;
+0644:     text-align: left;
+0645:     position: relative;
+0646:     display: flex;
+0647:     flex-direction: column;
+0648:     align-items: flex-start;
+0649: 
+0650:     @media (--mediaMobile) {
+0651:       text-align: left;
+0652:       align-items: flex-start;
+0653:     }
+0654: 
+0655:     &[data-width='s'] {
+0656:       max-width: var(--maxWidthS);
+0657:     }
+0658: 
+0659:     &[data-width='m'] {
+0660:       max-width: var(--maxWidthM);
+0661:     }
+0662: 
+0663:     &[data-width='l'] {
+0664:       max-width: var(--maxWidthL);
+0665:     }
+0666: 
+0667:     &[data-no-margin='true'] {
+0668:       margin-bottom: 0;
+0669:     }
+0670: 
+0671:     &[data-stretch='true'] {
+0672:       width: 100%;
+0673:     }
+0674: 
+0675:     &[data-center='true'] {
+0676:       align-items: center;
+0677:       text-align: center;
+0678:     }
+0679: 
+0680:     &[data-justify='start'] {
+0681:       justify-self: flex-start;
+0682:     }
+0683: 
+0684:     &[data-justify='center'] {
+0685:       justify-self: center;
+0686:     }
+0687: 
+0688:     &[data-justify='end'] {
+0689:       justify-self: flex-end;
+0690: 
+0691:       @media (--mediaMobile) {
+0692:         align-items: center;
+0693:         text-align: center;
+0694:       }
+0695:     }
+0696:   }
+0697: 
+0698:   .sectionColumns {
+0699:     display: grid;
+0700:     align-items: center;
+0701:     grid-template-columns: 1fr 1fr;
+0702:     gap: var(--space3XL);
+0703:     margin: 0;
+0704: 
+0705:     & p {
+0706:       hyphens: auto;
+0707:     }
+0708: 
+0709:     @media (--mediaTablet) {
+0710:       grid-template-columns: 1fr;
+0711:     }
+0712:   }
+0713: 
+0714:   .imageColumns {
+0715:     display: grid;
+0716:     grid-template-columns: repeat(3, 1fr);
+0717:     gap: var(--space-l);
+0718:     margin: 0 auto;
+0719:   }
+0720: 
+0721:   .imageColumn {
+0722:     position: relative;
+0723:     display: flex;
+0724:     align-items: flex-start;
+0725:     justify-content: center;
+0726:     aspect-ratio: 1;
+0727:     width: 100%;
+0728:   }
+0729: 
+0730:   .imageColumn img {
+0731:     border-radius: 12px;
+0732:     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+0733:     transition: transform 0.3s ease;
+0734:   }
+0735: 
+0736:   .imageColumn img:hover {
+0737:     transform: translateY(-4px);
+0738:   }
+0739: 
+0740:   @media (max-width: 1024px) {
+0741:     .imageColumns {
+0742:       grid-template-columns: repeat(2, 1fr);
+0743:     }
+0744:   }
+0745: 
+0746:   @media (max-width: 696px) {
+0747:     .imageColumns {
+0748:       grid-template-columns: 1fr;
+0749:     }
+0750:   }
+0751: }
+0752: 
+
+------------------------------------------------------------
+FILE 06: app\components\project-template\project-template.jsx
+------------------------------------------------------------
+0001: import { Fragment, useMemo } from 'react';
+0002: import { Footer } from '~/components/footer';
+0003: import {
+0004:   ProjectBackground,
+0005:   ProjectContainer,
+0006:   ProjectHeader,
+0007: } from '~/layouts/project';
+0008: import { useProjectPage } from '~/hooks/use-project-page';
+0009: import { useProjectImageViewer } from '~/hooks/use-project-image-viewer';
+0010: import { baseMeta } from '~/utils/meta';
+0011: import { ProjectImageViewer } from './project-image-viewer';
+0012: import { ProjectSections } from './project-sections';
+0013: 
+0014: const defaultSectionNames = ['header', 'intro', 'details'];
+0015: 
+0016: export const createProjectMeta = (title, description) => () => {
+0017:   return baseMeta({ title, description, prefix: 'Projects' });
+0018: };
+0019: 
+0020: export const ProjectTemplate = ({
+0021:   title,
+0022:   description,
+0023:   roles,
+0024:   url,
+0025:   secondaryUrl,
+0026:   secondaryLinkLabel,
+0027:   pdfUrl,
+0028:   pdfLinkLabel,
+0029:   backgroundImage,
+0030:   backgroundOptions,
+0031:   theme,
+0032:   imageViewer: imageViewerEnabled = false,
+0033:   sections,
+0034:   getImageHandlers,
+0035:   children,
+0036:   sectionNames,
+0037:   className
+0038: }) => {
+0039:   const resolvedSectionNames = useMemo(
+0040:     () => sections
+0041:       ? ['header', ...sections.map((section) => section.id)]
+0042:       : sectionNames || defaultSectionNames,
+0043:     [sections, sectionNames]
+0044:   );
+0045:   const {
+0046:     currentSectionIndex,
+0047:     visibleSections,
+0048:     sectionRefs
+0049:   } = useProjectPage(resolvedSectionNames);
+0050:   const themeStyles = theme ? {
+0051:     '--project-primary': theme.primary,
+0052:     '--project-secondary': theme.secondary,
+0053:   } : undefined;
+0054:   const imageViewer = useProjectImageViewer();
+0055:   const sectionImageHandlers = getImageHandlers || (imageViewerEnabled ? imageViewer.getImageHandlers : undefined);
+0056: 
+0057:   return (
+0058:     <Fragment>
+0059:       <ProjectContainer className={className} style={themeStyles}>
+0060:         {backgroundImage && (
+0061:           <ProjectBackground
+0062:             src={backgroundImage}
+0063:             srcSet={`${backgroundImage} 1280w, ${backgroundImage} 2560w`}
+0064:             width={1280}
+0065:             height={800}
+0066:             placeholder={backgroundImage}
+0067:             opacity={0.8}
+0068:             {...backgroundOptions}
+0069:           />
+0070:         )}
+0071:         <ProjectHeader
+0072:           title={title}
+0073:           description={description}
+0074:           url={url}
+0075:           secondaryUrl={secondaryUrl}
+0076:           secondaryLinkLabel={secondaryLinkLabel}
+0077:           pdfUrl={pdfUrl}
+0078:           pdfLinkLabel={pdfLinkLabel}
+0079:           roles={roles}
+0080:           ref={sectionRefs.header}
+0081:         />
+0082:         
+0083:         {/* Render children with section refs passed down */}
+0084:         {sections ? (
+0085:           <ProjectSections
+0086:             sections={sections}
+0087:             sectionRefs={sectionRefs}
+0088:             getImageHandlers={sectionImageHandlers}
+0089:           />
+0090:         ) : typeof children === 'function' ? (
+0091:           children({ sectionRefs, visibleSections, currentSectionIndex })
+0092:         ) : children}
+0093:       </ProjectContainer>
+0094:       {imageViewerEnabled && (
+0095:         <ProjectImageViewer {...imageViewer} />
+0096:       )}
+0097:       <Footer />
+0098:     </Fragment>
+0099:   );
+0100: };
+
+------------------------------------------------------------
+FILE 07: app\components\project-template\project-template.module.css
+------------------------------------------------------------
+[MISSING]
+
+------------------------------------------------------------
+FILE 08: app\components\project-template\project-sections.jsx
+------------------------------------------------------------
+0001: import { useEffect, useState } from 'react';
+0002: import { Image } from '~/components/image';
+0003: import { Link } from '~/components/link';
+0004: import {
+0005:   ProjectSection,
+0006:   ProjectSectionColumns,
+0007:   ProjectSectionContent,
+0008:   ProjectSectionHeading,
+0009:   ProjectSectionText,
+0010: } from '~/layouts/project';
+0011: import { createImageVariants } from '~/utils/project-helpers';
+0012: import styles from './project-sections.module.css';
+0013: 
+0014: // Natural width/height ratio, so CSS can shrink the frame to exactly the visible image.
+0015: const useImageRatio = (src) => {
+0016:   const [ratio, setRatio] = useState();
+0017: 
+0018:   useEffect(() => {
+0019:     if (!src) return undefined;
+0020:     const probe = new window.Image();
+0021:     const update = () => {
+0022:       if (probe.naturalHeight) setRatio(probe.naturalWidth / probe.naturalHeight);
+0023:     };
+0024:     probe.onload = update;
+0025:     probe.src = src;
+0026:     if (probe.complete) update();
+0027:     return () => {
+0028:       probe.onload = null;
+0029:     };
+0030:   }, [src]);
+0031: 
+0032:   return ratio;
+0033: };
+0034: 
+0035: const ImageFrame = ({ image, alt, section, className, getImageHandlers, style, children }) => {
+0036:   const ratio = useImageRatio(image);
+0037: 
+0038:   return (
+0039:     <div
+0040:       className={className}
+0041:       style={ratio ? { ...style, '--image-ratio': ratio } : style}
+0042:       {...getImageHandlers?.(image, alt)}
+0043:     >
+0044:       {children}
+0045:       <Image
+0046:         {...createImageVariants(image, alt, {
+0047:           ...section.imageOptions,
+0048:           sizes: section.imageSizes,
+0049:         })}
+0050:       />
+0051:     </div>
+0052:   );
+0053: };
+0054: 
+0055: const TimelineSection = ({ section, sectionRef, getImageHandlers }) => (
+0056:   <ProjectSection padding={section.padding || 'top'} ref={sectionRef}>
+0057:     <ProjectSectionContent>
+0058:       <div className={styles.timelineContainer}>
+0059:         <div className={styles.timelineItems} data-layout={section.layout || 'horizontal'}>
+0060:           {section.items.map((item, index) => (
+0061:             <div
+0062:               className={styles.timelineItem}
+0063:               data-step={item.stepNumber}
+0064:               key={item.id || item.stepNumber}
+0065:               style={{
+0066:                 '--item-offset': `${section.offsets?.[index] || 0}px`,
+0067:                 '--item-delay': `${1 + index * 0.3}s`,
+0068:               }}
+0069:             >
+0070:               <ImageFrame
+0071:                 image={item.image}
+0072:                 alt={item.alt || item.title}
+0073:                 section={section}
+0074:                 className={styles.timelineImage}
+0075:                 getImageHandlers={getImageHandlers}
+0076:               >
+0077:                 <span className={styles.stepNumber}>{item.stepNumber}</span>
+0078:               </ImageFrame>
+0079:               <div className={styles.timelineContent}>
+0080:                 <h3>{item.title}</h3>
+0081:                 <p>{item.description}</p>
+0082:               </div>
+0083:             </div>
+0084:           ))}
+0085:         </div>
+0086:       </div>
+0087:     </ProjectSectionContent>
+0088:   </ProjectSection>
+0089: );
+0090: 
+0091: const FeatureSection = ({ section, sectionRef, getImageHandlers }) => (
+0092:   <ProjectSection ref={sectionRef}>
+0093:     <ProjectSectionContent>
+0094:       <ProjectSectionHeading>{section.heading}</ProjectSectionHeading>
+0095:       {section.description && (
+0096:         <ProjectSectionText>{section.description}</ProjectSectionText>
+0097:       )}
+0098:       <div className={styles.featureItems} data-layout={section.layout || 'alternating'}>
+0099:         {section.items.map((item, index) => (
+0100:           <article
+0101:             className={styles.featureCard}
+0102:             data-feature={item.id || `feature-${item.featureNumber}`}
+0103:             key={item.id || item.featureNumber}
+0104:             style={{ '--item-delay': `${section.delays?.[index] ?? index * 0.2}s` }}
+0105:           >
+0106:             <ImageFrame
+0107:               image={item.image}
+0108:               alt={item.alt || item.title}
+0109:               section={section}
+0110:               className={styles.featureImage}
+0111:               getImageHandlers={getImageHandlers}
+0112:             >
+0113:               <span className={styles.featureNumber}>{item.featureNumber}</span>
+0114:             </ImageFrame>
+0115:             <div className={styles.featureContent}>
+0116:               <h3>{item.title}</h3>
+0117:               <p>{item.description}</p>
+0118:             </div>
+0119:           </article>
+0120:         ))}
+0121:       </div>
+0122:     </ProjectSectionContent>
+0123:   </ProjectSection>
+0124: );
+0125: 
+0126: const ImageTextSection = ({ section, sectionRef, getImageHandlers }) => (
+0127:   <ProjectSection ref={sectionRef}>
+0128:     <ProjectSectionColumns centered className={styles.imageTextColumns}>
+0129:       <div className={styles.imageTextCopy}>
+0130:         <ProjectSectionHeading>{section.heading}</ProjectSectionHeading>
+0131:         {section.paragraphs.map((paragraph) => (
+0132:           <ProjectSectionText key={paragraph}>{paragraph}</ProjectSectionText>
+0133:         ))}
+0134:       </div>
+0135:       <div className={styles.imageStack}>
+0136:         {section.images.map((image, index) => (
+0137:           <ImageFrame
+0138:             image={image.src}
+0139:             alt={image.alt}
+0140:             section={section}
+0141:             className={styles.imageStackItem}
+0142:             getImageHandlers={getImageHandlers}
+0143:             style={{ '--image-offset': `${section.imageOffsets?.[index] ?? (index === 0 ? 5 : -5)}%` }}
+0144:             key={image.alt}
+0145:           />
+0146:         ))}
+0147:       </div>
+0148:     </ProjectSectionColumns>
+0149:   </ProjectSection>
+0150: );
+0151: 
+0152: const renderTextContent = (content) => Array.isArray(content)
+0153:   ? content.map((segment, index) => typeof segment === 'string'
+0154:       ? segment
+0155:       : <Link href={segment.href} key={`${segment.href}-${index}`}>{segment.text}</Link>)
+0156:   : content;
+0157: 
+0158: const TextSection = ({ section, sectionRef }) => (
+0159:   <ProjectSection ref={sectionRef}>
+0160:     <ProjectSectionContent>
+0161:       {section.heading && <ProjectSectionHeading>{section.heading}</ProjectSectionHeading>}
+0162:       {section.paragraphs?.map((paragraph, index) => (
+0163:         <ProjectSectionText key={index}>{paragraph}</ProjectSectionText>
+0164:       ))}
+0165:       {section.blocks?.map((block, index) => (
+0166:         block.type === 'heading' ? (
+0167:           <ProjectSectionHeading key={index}>{block.text}</ProjectSectionHeading>
+0168:         ) : (
+0169:           <ProjectSectionText key={index}>{renderTextContent(block.content)}</ProjectSectionText>
+0170:         )
+0171:       ))}
+0172:     </ProjectSectionContent>
+0173:   </ProjectSection>
+0174: );
+0175: 
+0176: const sectionRenderers = {
+0177:   timeline: TimelineSection,
+0178:   features: FeatureSection,
+0179:   'image-text': ImageTextSection,
+0180:   text: TextSection,
+0181: };
+0182: 
+0183: export const ProjectSections = ({ sections, sectionRefs, getImageHandlers }) => (
+0184:   <>
+0185:     {sections.map((section) => {
+0186:       const SectionRenderer = sectionRenderers[section.type];
+0187: 
+0188:       if (!SectionRenderer) {
+0189:         throw new Error(`Unknown project section type: ${section.type}`);
+0190:       }
+0191: 
+0192:       return (
+0193:         <SectionRenderer
+0194:           key={section.id}
+0195:           section={section}
+0196:           sectionRef={sectionRefs[section.id]}
+0197:           getImageHandlers={getImageHandlers}
+0198:         />
+0199:       );
+0200:     })}
+0201:   </>
+0202: );
+
+------------------------------------------------------------
+FILE 09: app\hooks\use-project-page.js
+------------------------------------------------------------
+0001: import { useEffect, useRef, useState, useMemo } from 'react';
+0002: import { 
+0003:   createSectionObserver, 
+0004:   observeSections 
+0005: } from '~/utils/intersection-observers';
+0006: import { 
+0007:   createSectionNavigationHandler, 
+0008:   addSectionNavigationListener 
+0009: } from '~/utils/navigation';
+0010: 
+0011: export const useProjectPage = (sectionNames = []) => {
+0012:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0013:   const [visibleSections, setVisibleSections] = useState([]);
+0014: 
+0015:   // Create refs for each section dynamically
+0016:   const sectionRefs = useMemo(() => 
+0017:     sectionNames.reduce((refs, name) => {
+0018:       refs[name] = { current: null };
+0019:       return refs;
+0020:     }, {}), 
+0021:     [sectionNames]
+0022:   );
+0023: 
+0024:   // Create sections array for navigation
+0025:   const sections = useMemo(() => 
+0026:     sectionNames.map(name => sectionRefs[name]), 
+0027:     [sectionRefs, sectionNames]
+0028:   );
+0029: 
+0030:   // Section intersection observer
+0031:   useEffect(() => {
+0032:     if (!sections.every(section => section.current)) return;
+0033: 
+0034:     const handleSectionChange = (section, entry) => {
+0035:       const sectionIndex = sections.findIndex(s => s.current === section);
+0036:       
+0037:       if (visibleSections.includes(section)) return;
+0038:       
+0039:       setVisibleSections(prevSections => [...prevSections, section]);
+0040:       
+0041:       if (sectionIndex !== -1) {
+0042:         setCurrentSectionIndex(sectionIndex);
+0043:       }
+0044:     };
+0045: 
+0046:     const observer = createSectionObserver(handleSectionChange);
+0047:     observeSections(observer, sections);
+0048:     
+0049:     return () => observer.disconnect();
+0050:   }, [sections, visibleSections]);
+0051: 
+0052:   // Section navigation keyboard handler
+0053:   useEffect(() => {
+0054:     const handler = createSectionNavigationHandler(sections, currentSectionIndex, setCurrentSectionIndex);
+0055:     return addSectionNavigationListener(handler);
+0056:   }, [currentSectionIndex, sections]);
+0057: 
+0058:   return {
+0059:     currentSectionIndex,
+0060:     visibleSections,
+0061:     sectionRefs,
+0062:     sections
+0063:   };
+0064: };
+
+------------------------------------------------------------
+FILE 10: app\routes\projects.sangfroid\route.js
+------------------------------------------------------------
+0001: export {
+0002:   Sangfroid as default,
+0003:   meta,
+0004: } from './sangfroid.page';
+
+------------------------------------------------------------
+FILE 11: app\routes\projects.sangfroid\sangfroid.page.jsx
+------------------------------------------------------------
+0001: import {
+0002:   ProjectTemplate,
+0003:   createProjectMeta,
+0004: } from '~/components/project-template';
+0005: import { sangfroidProject } from './sangfroid.project';
+0006: 
+0007: export const meta = createProjectMeta(
+0008:   sangfroidProject.title,
+0009:   sangfroidProject.description
+0010: );
+0011: 
+0012: export const Sangfroid = () => (
+0013:   <ProjectTemplate {...sangfroidProject} />
+0014: );
+
+------------------------------------------------------------
+FILE 12: app\routes\projects.sangfroid\sangfroid.project.js
+------------------------------------------------------------
+0001: // @ts-check
+0002: 
+0003: import answerEditor from '~/assets/sangfroid/answer-editor.png';
+0004: import feed from '~/assets/sangfroid/feed.png';
+0005: import profile from '~/assets/sangfroid/profile.png';
+0006: import progress from '~/assets/sangfroid/progress.png';
+0007: import savedQuestions from '~/assets/sangfroid/saved-questions.png';
+0008: 
+0009: import architecture from '~/assets/sangfroid/sangfroid-architecture.png';
+0010: import techStack from '~/assets/sangfroid/sangfroid-tech-stack.png';
+0011: import aiFeedbackPipeline from '~/assets/sangfroid/sangfroid-ai-feedback-pipeline.png';
+0012: import awsDeployment from '~/assets/sangfroid/sangfroid-aws-deployment.png';
+0013: 
+0014: /** @type {import('~/components/project-template/project-definition').ProjectDefinition} */
+0015: export const sangfroidProject = {
+0016:   title: 'Sangfroid',
+0017: 
+0018:   description:
+0019:     'An offline-first Android interview preparation app that turns CV evidence, skills, practice history, and previous answers into personalized questions, guided practice, structured AI feedback, saved revisions, and measurable progress.',
+0020: 
+0021:   roles: [
+0022:     'Kotlin',
+0023:     'Jetpack Compose',
+0024:     'Room',
+0025:     'Hilt',
+0026:     'Java',
+0027:     'Spring Boot',
+0028:     'AWS',
+0029:     'Qwen',
+0030:   ],
+0031: 
+0032:   url: 'https://github.com/julesmeister/sangfroid',
+0033:   linkLabel: 'View on GitHub',
+0034: 
+0035:   backgroundImage: feed,
+0036: 
+0037:   backgroundOptions: {
+0038:     srcSet: `${feed} 473w`,
+0039:     width: 473,
+0040:     height: 1024,
+0041:     opacity: 0.8,
+0042:   },
+0043: 
+0044:   theme: {
+0045:     primary: '#72EBDD',
+0046:     secondary: '#147F75',
+0047:   },
+0048: 
+0049:   imageViewer: true,
+0050: 
+0051:   sections: [
+0052:     /*
+0053:      * =========================================================
+0054:      * PRODUCT LOOP
+0055:      * =========================================================
+0056:      */
+0057: 
+0058:     {
+0059:       id: 'practice-loop',
+0060:       type: 'timeline',
+0061:       layout: 'horizontal',
+0062:       offsets: [50, 25, 60],
+0063: 
+0064:       imageOptions: {
+0065:         width: 473,
+0066:         height: 1024,
+0067:       },
+0068: 
+0069:       imageSizes:
+0070:         '(max-width: 768px) 90vw, 45vw',
+0071: 
+0072:       items: [
+0073:         {
+0074:           id: 'personalize',
+0075:           stepNumber: 1,
+0076:           image: profile,
+0077:           title: 'Personalize',
+0078:           description:
+0079:             'Import CV evidence and build an interview profile from skills, projects, experience, target roles, and areas that need more practice.',
+0080:           alt:
+0081:             'Sangfroid interview profile showing CV analysis, extracted skills, projects, and professional context',
+0082:         },
+0083: 
+0084:         {
+0085:           id: 'practice',
+0086:           stepNumber: 2,
+0087:           image: answerEditor,
+0088:           title: 'Practice',
+0089:           description:
+0090:             'Answer recommended or saved interview questions using text or voice. Drafts persist locally and each submitted answer becomes a separate attempt.',
+0091:           alt:
+0092:             'Sangfroid voice interview practice screen with recording controls and an active interview question',
+0093:         },
+0094: 
+0095:         {
+0096:           id: 'improve',
+0097:           stepNumber: 3,
+0098:           image: progress,
+0099:           title: 'Improve',
+0100:           description:
+0101:             'Use structured feedback, saved revisions, previous attempts, score trends, feedback coverage, and CV insights to decide what to practise next.',
+0102:           alt:
+0103:             'Sangfroid progress dashboard showing interview readiness, attempts, revisions, evaluation coverage, and CV insights',
+0104:         },
+0105:       ],
+0106:     },
+0107: 
+0108:     /*
+0109:      * =========================================================
+0110:      * PERSONALIZED EXPERIENCE
+0111:      * =========================================================
+0112:      */
+0113: 
+0114:     {
+0115:       id: 'personalized-practice',
+0116:       type: 'features',
+0117:       layout: 'alternating',
+0118:       delays: [0.2, 0.4, 0.6],
+0119: 
+0120:       heading:
+0121:         'Practice Built Around the Candidate',
+0122: 
+0123:       description:
+0124:         'Instead of treating interview preparation as a static question bank, Sangfroid connects professional evidence, question recommendations, repeated attempts, feedback, and progress into one practice system.',
+0125: 
+0126:       imageOptions: {
+0127:         width: 473,
+0128:         height: 1024,
+0129:       },
+0130: 
+0131:       imageSizes:
+0132:         '(max-width: 768px) 85vw, 40vw',
+0133: 
+0134:       items: [
+0135:         {
+0136:           id: 'question-feed',
+0137:           featureNumber: 4,
+0138:           image: feed,
+0139:           title:
+0140:             'Questions With a Reason',
+0141: 
+0142:           description:
+0143:             'The feed recommends questions using category, difficulty, CV evidence, saved skills, target-role context, and previous practice. Each question also explains why an interviewer may ask it.',
+0144: 
+0145:           alt:
+0146:             'Sangfroid personalized interview question feed showing a recommended technical question and practice controls',
+0147:         },
+0148: 
+0149:         {
+0150:           id: 'saved-practice',
+0151:           featureNumber: 5,
+0152:           image: savedQuestions,
+0153:           title:
+0154:             'A Reusable Practice Library',
+0155: 
+0156:           description:
+0157:             'Saved questions preserve category, previous attempts, latest scores, revisions, history, and why the question matters. Saved and generated questions use the same practice workflow.',
+0158: 
+0159:           alt:
+0160:             'Sangfroid saved questions screen showing interview categories, scores, attempts, revisions, practice actions, and question explanations',
+0161:         },
+0162: 
+0163:         {
+0164:           id: 'progress-intelligence',
+0165:           featureNumber: 6,
+0166:           image: progress,
+0167:           title:
+0168:             'Progress Backed by Evidence',
+0169: 
+0170:           description:
+0171:             'Progress combines attempts, completed evaluations, saved revisions, feedback coverage, score movement, question performance, and CV-based practice instead of reducing progress to a simple streak.',
+0172: 
+0173:           alt:
+0174:             'Sangfroid progress screen showing interview readiness, practice statistics, evaluation coverage, and CV-based questions',
+0175:         },
+0176:       ],
+0177:     },
+0178: 
+0179:     /*
+0180:      * =========================================================
+0181:      * ANSWER WORKSPACE
+0182:      * =========================================================
+0183:      */
+0184: 
+0185:     {
+0186:       id: 'answer-workspace',
+0187:       type: 'image-text',
+0188: 
+0189:       heading:
+0190:         'Guidance Without Replacing the Candidate',
+0191: 
+0192:       paragraphs: [
+0193:         'The answer editor works as a persistent practice workspace. Candidates can type, answer by voice, revisit previous attempts, and reuse earlier answers without leaving the question.',
+0194: 
+0195:         'An optional Qwen-generated ideal answer appears as lightweight continuation guidance rather than replacing the candidate’s response. The editor remains usable while new guidance is generated.',
+0196: 
+0197:         'Drafts persist automatically and every submission becomes its own attempt, preserving practice history instead of overwriting previous work.',
+0198:       ],
+0199: 
+0200:       imageOffsets: [7, -7],
+0201: 
+0202:       imageOptions: {
+0203:         width: 473,
+0204:         height: 1024,
+0205:       },
+0206: 
+0207:       imageSizes:
+0208:         '(max-width: 768px) 82vw, 36vw',
+0209: 
+0210:       images: [
+0211:         {
+0212:           src: answerEditor,
+0213:           alt:
+0214:             'Sangfroid answer workspace showing voice recording controls and active interview practice',
+0215:         },
+0216: 
+0217:         {
+0218:           src: feed,
+0219:           alt:
+0220:             'Sangfroid question feed used to enter the personalized interview practice workflow',
+0221:         },
+0222:       ],
+0223:     },
+0224: 
+0225:     /*
+0226:      * =========================================================
+0227:      * ARCHITECTURE
+0228:      * =========================================================
+0229:      */
+0230: 
+0231:     {
+0232:       id: 'android-architecture',
+0233:       type: 'image-text',
+0234: 
+0235:       heading:
+0236:         'Offline-First Android Architecture',
+0237: 
+0238:       paragraphs: [
+0239:         'The Android client uses Kotlin and Jetpack Compose with an MVVM-style layered architecture. ViewModels expose UI state through StateFlow, use cases contain focused application operations, and repositories separate the domain layer from persistence and networking.',
+0240: 
+0241:         'Room provides local persistence for questions, drafts, attempts, evaluations, revisions, profile data, CV evidence, saved questions, and progress. Retrofit handles remote operations through the Spring Boot API, while Hilt provides dependencies across the Android layers.',
+0242:       ],
+0243: 
+0244:       imageOffsets: [0],
+0245: 
+0246:       imageSizes:
+0247:         '(max-width: 768px) 94vw, 52vw',
+0248: 
+0249:       images: [
+0250:         {
+0251:           src: architecture,
+0252:           alt:
+0253:             'Sangfroid architecture showing Jetpack Compose, ViewModel and StateFlow, use cases, repositories, Room, Retrofit, Spring Boot, and Qwen',
+0254:         },
+0255:       ],
+0256:     },
+0257: 
+0258:     /*
+0259:      * =========================================================
+0260:      * TECHNOLOGY STACK
+0261:      * =========================================================
+0262:      */
+0263: 
+0264:     {
+0265:       id: 'technology-stack',
+0266:       type: 'image-text',
+0267: 
+0268:       heading:
+0269:         'Built End to End',
+0270: 
+0271:       paragraphs: [
+0272:         'Sangfroid spans the native Android experience, local persistence, REST networking, backend development, generative AI integration, containerization, and AWS deployment.',
+0273: 
+0274:         'The client uses Kotlin, Jetpack Compose, Room, Hilt, StateFlow, coroutines, and Retrofit. The backend uses Java 21, Spring Boot, Spring Security, Jackson, and Qwen, with AWS providing the production runtime and operational infrastructure.',
+0275:       ],
+0276: 
+0277:       imageOffsets: [0],
+0278: 
+0279:       imageSizes:
+0280:         '(max-width: 768px) 94vw, 52vw',
+0281: 
+0282:       images: [
+0283:         {
+0284:           src: techStack,
+0285:           alt:
+0286:             'Sangfroid technology stack covering Android, application architecture, local data, Spring Boot, Qwen, and AWS',
+0287:         },
+0288:       ],
+0289:     },
+0290: 
+0291:     /*
+0292:      * =========================================================
+0293:      * AI PIPELINE
+0294:      * =========================================================
+0295:      */
+0296: 
+0297:     {
+0298:       id: 'ai-feedback',
+0299:       type: 'image-text',
+0300: 
+0301:       heading:
+0302:         'AI Behind a Controlled Backend Boundary',
+0303: 
+0304:       paragraphs: [
+0305:         'The Android application never talks directly to Qwen. Retrofit sends the interview context to a Java 21 Spring Boot API, which builds the prompt, calls Qwen, and controls the response before sending typed data back to Android.',
+0306: 
+0307:         'Generated output is parsed, cleaned, normalized, and validated rather than trusted directly. The parser handles malformed JSON, blank or duplicate values, unexpected list sizes, and rubric scores outside the application contract.',
+0308: 
+0309:         'Valid evaluations can contain a summary, strengths, missing points, suggestions, an improved outline, an improved answer example, follow-up questions, and rubric scores.',
+0310:       ],
+0311: 
+0312:       imageOffsets: [0],
+0313: 
+0314:       imageSizes:
+0315:         '(max-width: 768px) 94vw, 52vw',
+0316: 
+0317:       images: [
+0318:         {
+0319:           src: aiFeedbackPipeline,
+0320:           alt:
+0321:             'Sangfroid AI feedback pipeline from Android and Retrofit through Spring Boot, Qwen, validation, and structured feedback',
+0322:         },
+0323:       ],
+0324:     },
+0325: 
+0326:     /*
+0327:      * =========================================================
+0328:      * AWS
+0329:      * =========================================================
+0330:      */
+0331: 
+0332:     {
+0333:       id: 'aws-deployment',
+0334:       type: 'image-text',
+0335: 
+0336:       heading:
+0337:         'Containerized and Deployed on AWS',
+0338: 
+0339:       paragraphs: [
+0340:         'The Spring Boot backend is containerized so deployment remains separate from the Android application. Amazon ECR stores the container image and ECS Fargate runs it without requiring a manually managed server instance.',
+0341: 
+0342:         'AWS Secrets Manager provides sensitive backend configuration such as the Qwen API credential, keeping secrets outside the Android application and container source. CloudWatch provides runtime logs for application behavior and troubleshooting.',
+0343:       ],
+0344: 
+0345:       imageOffsets: [0],
+0346: 
+0347:       imageSizes:
+0348:         '(max-width: 768px) 94vw, 52vw',
+0349: 
+0350:       images: [
+0351:         {
+0352:           src: awsDeployment,
+0353:           alt:
+0354:             'Sangfroid AWS deployment showing the Android client, Spring Boot on ECS Fargate, ECR, Secrets Manager, CloudWatch, and Qwen',
+0355:         },
+0356:       ],
+0357:     },
+0358: 
+0359:     /*
+0360:      * =========================================================
+0361:      * ATTEMPTS AND REVISIONS
+0362:      * =========================================================
+0363:      */
+0364: 
+0365:     {
+0366:       id: 'practice-history',
+0367:       type: 'text',
+0368: 
+0369:       heading:
+0370:         'Practice History, Not Disposable Answers',
+0371: 
+0372:       paragraphs: [
+0373:         'Every submitted answer is stored as its own attempt. Candidates can move between the question and previous attempts, inspect evaluation status, reopen feedback, reuse an earlier answer as a new draft, or delete an individual attempt.',
+0374: 
+0375:         'Improved answers are versioned separately from attempts. Multiple AI-assisted revisions can therefore be saved for the same response without replacing earlier versions, making improvement visible over time.',
+0376:       ],
+0377:     },
+0378: 
+0379:     /*
+0380:      * =========================================================
+0381:      * CV PERSONALIZATION
+0382:      * =========================================================
+0383:      */
+0384: 
+0385:     {
+0386:       id: 'personalization-pipeline',
+0387:       type: 'image-text',
+0388: 
+0389:       heading:
+0390:         'From CV Evidence to the Next Question',
+0391: 
+0392:       paragraphs: [
+0393:         'CV import uses semantic extraction rather than a hardcoded list of technical skills. This allows Sangfroid to identify useful professional evidence across technical and non-technical backgrounds.',
+0394: 
+0395:         'Structured CV evidence, profile skills, target-role preferences, weaker practice areas, and previous progress can influence future questions. CV insights also show which evidence has already shaped practice and what has not yet been explored.',
+0396:       ],
+0397: 
+0398:       imageOffsets: [0],
+0399: 
+0400:       imageOptions: {
+0401:         width: 473,
+0402:         height: 1024,
+0403:       },
+0404: 
+0405:       imageSizes:
+0406:         '(max-width: 768px) 82vw, 36vw',
+0407: 
+0408:       images: [
+0409:         {
+0410:           src: profile,
+0411:           alt:
+0412:             'Sangfroid interview profile showing CV-derived role information, extracted skills, and project evidence',
+0413:         },
+0414:       ],
+0415:     },
+0416: 
+0417:     /*
+0418:      * =========================================================
+0419:      * ENGINEERING
+0420:      * =========================================================
+0421:      */
+0422: 
+0423:     {
+0424:       id: 'engineering',
+0425:       type: 'text',
+0426: 
+0427:       heading:
+0428:         'Engineering Beyond the Happy Path',
+0429: 
+0430:       paragraphs: [
+0431:         'Building Sangfroid meant solving interaction and reliability problems that appear during real use: keeping editor focus while an ideal answer generates, preserving the visible editing position during asynchronous updates, handling non-deterministic Qwen output, and keeping long attempt histories usable on a phone.',
+0432: 
+0433:         'The interface also evolved around those edge cases. Attempt tabs scroll and reposition automatically, the trailing folder tab connects cleanly with the practice card, long-running feedback reduces to a compact loading state, and completed AI results expand back into the full feedback experience.',
+0434: 
+0435:         'The result is one connected product model: CV evidence informs questions, questions create attempts, attempts create feedback and revisions, and those outcomes feed progress and future practice.',
+0436:       ],
+0437:     },
+0438: 
+0439:     /*
+0440:      * =========================================================
+0441:      * SOURCE
+0442:      * =========================================================
+0443:      */
+0444: 
+0445:     {
+0446:       id: 'source',
+0447:       type: 'text',
+0448: 
+0449:       heading:
+0450:         'Explore the Source',
+0451: 
+0452:       blocks: [
+0453:         {
+0454:           type: 'paragraph',
+0455:           content: [
+0456:             'The Android source code, project history, and implementation details are available on ',
+0457:             {
+0458:               text: 'GitHub',
+0459:               href: 'https://github.com/julesmeister/sangfroid',
+0460:             },
+0461:             '.',
+0462:           ],
+0463:         },
+0464:       ],
+0465:     },
+0466:   ],
+0467: };
+
+------------------------------------------------------------
+FILE 13: app\routes\projects.rent-a-friend\route.js
+------------------------------------------------------------
+0001: export { RentAFriend as default, meta } from './rent-a-friend.page';
+
+------------------------------------------------------------
+FILE 14: app\routes\projects.rent-a-friend\rent-a-friend.page.jsx
+------------------------------------------------------------
+0001: import {
+0002:   ProjectTemplate,
+0003:   createProjectMeta,
+0004: } from '~/components/project-template';
+0005: import { rentAFriendProject } from './rent-a-friend.project';
+0006: 
+0007: export const meta = createProjectMeta(
+0008:   rentAFriendProject.title,
+0009:   rentAFriendProject.description
+0010: );
+0011: 
+0012: export const RentAFriend = () => (
+0013:   <ProjectTemplate {...rentAFriendProject} />
+0014: );
+
+------------------------------------------------------------
+FILE 15: app\routes\projects.rent-a-friend\rent-a-friend.project.js
+------------------------------------------------------------
+0001: // @ts-check
+0002: 
+0003: import architecture from '~/assets/rent_a_friend/architecture.jpg';
+0004: import awsDeployment from '~/assets/rent_a_friend/aws-deployment.jpg';
+0005: import checkOut from '~/assets/rent_a_friend/check-out.png';
+0006: import gallery from '~/assets/rent_a_friend/gallery.png';
+0007: import hero from '~/assets/rent_a_friend/hero.png';
+0008: import myBookings from '~/assets/rent_a_friend/my-bookings.png';
+0009: import signIn from '~/assets/rent_a_friend/sign-in.png';
+0010: import testResults from '~/assets/rent_a_friend/test-results.png';
+0011: 
+0012: 
+0013: export const rentAFriendProject = {
+0014:   title: 'Rent-a-Friend',
+0015: 
+0016:   description:
+0017:     'A full-stack booking platform that evolved from an Angular frontend concept into a secure, tested, and containerized cloud application. The project combines a Spring Boot REST API, JWT authentication, role and ownership-based authorization, DynamoDB persistence, private S3 assets, asynchronous SQS events, and an AWS deployment built around CloudFront, an Application Load Balancer, and ECS Fargate.',
+0018: 
+0019:   roles: [
+0020:     'Angular',
+0021:     'TypeScript',
+0022:     'Java 21',
+0023:     'Spring Boot',
+0024:     'Spring Security',
+0025:     'Docker',
+0026:     'AWS',
+0027:   ],
+0028: 
+0029:   url: 'https://dbw1c29mj2m18.cloudfront.net/',
+0030:   linkLabel: 'View Website',
+0031: 
+0032:   backgroundImage: hero,
+0033: 
+0034:   backgroundOptions: {
+0035:     srcSet: `${hero} 1280w, ${hero} 2560w`,
+0036:     width: 1280,
+0037:     height: 800,
+0038:     opacity: 0.82,
+0039:   },
+0040: 
+0041:   theme: {
+0042:     primary: '#e46f51',
+0043:     secondary: '#b94f39',
+0044:   },
+0045: 
+0046:   imageViewer: true,
+0047: 
+0048:   sections: [
+0049:     {
+0050:       id: 'experience',
+0051:       type: 'timeline',
+0052:       layout: 'horizontal',
+0053:       offsets: [45, 10, 55],
+0054: 
+0055:       imageOptions: {
+0056:         width: 720,
+0057:         height: 460,
+0058:       },
+0059: 
+0060:       imageSizes: '(max-width: 768px) 90vw, 32vw',
+0061: 
+0062:       items: [
+0063:         {
+0064:           id: 'discover',
+0065:           stepNumber: 1,
+0066:           image: gallery,
+0067:           title: 'Discover Companions',
+0068:           description:
+0069:             'Users can browse companion profiles, compare interests and hourly rates, and begin a booking from the Angular frontend. The gallery preserves the approachable experience of the original concept while loading application data through the backend.',
+0070:           alt: 'Rent-a-Friend companion gallery displaying available profiles, hourly rates, and booking actions',
+0071:         },
+0072:         {
+0073:           id: 'book',
+0074:           stepNumber: 2,
+0075:           image: checkOut,
+0076:           title: 'Create a Booking',
+0077:           description:
+0078:             'The checkout flow sends only the selected companion and requested duration. Spring Boot retrieves the authoritative hourly rate, validates the request, and calculates the final booking total on the server.',
+0079:           alt: 'Rent-a-Friend checkout interface showing a selected companion, booking duration, and calculated total',
+0080:         },
+0081:         {
+0082:           id: 'manage',
+0083:           stepNumber: 3,
+0084:           image: myBookings,
+0085:           title: 'Manage Bookings',
+0086:           description:
+0087:             'Authenticated customers can view their own booking history and cancel eligible bookings. Each booking follows a controlled lifecycle from pending to confirmed, completed, or cancelled.',
+0088:           alt: 'Rent-a-Friend My Bookings page displaying an authenticated customer booking and its current status',
+0089:         },
+0090:       ],
+0091:     },
+0092: 
+0093:     {
+0094:       id: 'full-stack',
+0095:       type: 'image-text',
+0096:       heading: 'From Frontend Concept to Full-Stack Application',
+0097: 
+0098:       paragraphs: [
+0099:         'Rent-a-Friend began as an Angular interface with companion profiles stored directly in TypeScript. I progressively moved persistent data, security, and business rules behind a layered Spring Boot REST API, turning the original frontend concept into a complete cloud application.',
+0100: 
+0101:         'The backend is organized into controllers, services, repositories, domain models, security components, and AWS integrations. This separation keeps HTTP handling, business rules, authorization, and persistence independently testable and maintainable.',
+0102: 
+0103:         'Authentication follows the same trust boundary. Passwords are hashed with BCrypt, successful sign-in produces a signed JWT, and Spring Security uses the authenticated identity and assigned role to determine which operations are available.',
+0104:       ],
+0105: 
+0106:       imageOptions: {
+0107:         width: 720,
+0108:         height: 720,
+0109:       },
+0110: 
+0111:       imageSizes: '(max-width: 696px) 88vw, 38vw',
+0112:       imageOffsets: [5, -5],
+0113: 
+0114:       images: [
+0115:         {
+0116:           src: signIn,
+0117:           alt: 'Rent-a-Friend sign-in interface for authenticating customers before accessing protected bookings',
+0118:         },
+0119:         {
+0120:           src: architecture,
+0121:           alt: 'Rent-a-Friend AWS cloud architecture connecting CloudFront, S3, an Application Load Balancer, ECS Fargate, DynamoDB, SQS, and supporting services',
+0122:         },
+0123:       ],
+0124:     },
+0125: 
+0126:     {
+0127:       id: 'backend-rules',
+0128:       type: 'text',
+0129:       heading: 'Business Rules Belong in the Backend',
+0130: 
+0131:       paragraphs: [
+0132:         'Spring Boot owns the application’s important decisions rather than trusting values supplied by the browser. When a booking is created, the client submits the selected friend identifier and requested number of hours. The backend loads the stored companion profile, retrieves the authoritative hourly rate, validates the duration, and calculates the total before saving anything.',
+0133: 
+0134:         'Bookings follow a controlled lifecycle. New bookings begin as PENDING, eligible pending bookings can become CONFIRMED or CANCELLED, and confirmed bookings can become COMPLETED or CANCELLED. Unsupported transitions are rejected by the service layer instead of being represented only as disabled controls in the frontend.',
+0135: 
+0136:         'Authorization is enforced at multiple levels. CUSTOMER accounts can create, view, and cancel their own bookings. COMPANION and ADMIN accounts can perform lifecycle operations such as confirmation and completion. Ownership checks also compare the authenticated JWT subject with the customer attached to the requested booking.',
+0137: 
+0138:         'This distinction between authentication, role authorization, and resource ownership prevents one authenticated customer from viewing or modifying another customer’s booking.',
+0139:       ],
+0140:     },
+0141: 
+0142:     {
+0143:       id: 'cloud-services',
+0144:       type: 'features',
+0145:       layout: 'alternating',
+0146:       delays: [0.2, 0.4, 0.6],
+0147: 
+0148:       heading: 'Cloud Services with Defined Responsibilities',
+0149: 
+0150:       description:
+0151:         'The AWS architecture grew from concrete application requirements. Persistence, private assets, asynchronous events, container execution, secrets, delivery, and observability each have their own clearly defined responsibility.',
+0152: 
+0153:       imageOptions: {
+0154:         width: 780,
+0155:         height: 500,
+0156:       },
+0157: 
+0158:       imageSizes: '(max-width: 768px) 85vw, 42vw',
+0159: 
+0160:       items: [
+0161:         {
+0162:           id: 'aws-data',
+0163:           featureNumber: 4,
+0164:           image: architecture,
+0165:           title: 'Data, Private Assets, and Events',
+0166:           description:
+0167:             'DynamoDB stores users, companion profiles, and bookings. A CustomerBookingsIndex global secondary index retrieves a customer’s booking history through customerId without scanning the entire bookings table. Profile images remain private in S3 and are displayed through temporary presigned URLs. Booking lifecycle changes publish asynchronous events to Amazon SQS.',
+0168:           alt: 'AWS architecture diagram showing DynamoDB data, private S3 assets, SQS events, and the deployed application',
+0169:         },
+0170:         {
+0171:           id: 'aws-deployment',
+0172:           featureNumber: 5,
+0173:           image: awsDeployment,
+0174:           title: 'Containerized on ECS Fargate',
+0175:           description:
+0176:             'The Java 21 Spring Boot backend is packaged using a multi-stage Docker build, pushed as a versioned image to Amazon ECR, and deployed as an ECS Fargate service. An Application Load Balancer performs health checks and routes API traffic to healthy container tasks.',
+0177:           alt: 'AWS console deployment evidence showing the Rent-a-Friend ECS service and supporting cloud resources',
+0178:         },
+0179:         {
+0180:           id: 'automated-testing',
+0181:           featureNumber: 6,
+0182:           image: testResults,
+0183:           title: 'Tested Before Deployment',
+0184:           description:
+0185:             'JUnit, Mockito, and MockMvc tests exercise service behavior, REST endpoints, booking ownership, role authorization, pricing, and lifecycle transitions. The test suite helps catch invalid behavior before a new container revision is published and deployed.',
+0186:           alt: 'Rent-a-Friend automated Java test results running successfully in the development environment',
+0187:         },
+0188:       ],
+0189:     },
+0190: 
+0191:     {
+0192:       id: 'architecture',
+0193:       type: 'image-text',
+0194:       heading: 'A Connected AWS Architecture',
+0195: 
+0196:       paragraphs: [
+0197:         'The Angular frontend is hosted in a private Amazon S3 bucket and delivered through CloudFront. Requests for frontend assets remain on the static delivery path, while requests under /api/* are routed through CloudFront to an Application Load Balancer.',
+0198: 
+0199:         'The load balancer forwards healthy API traffic to Spring Boot containers running as an ECS Fargate service. The application then communicates with DynamoDB for persistent data, private S3 storage for profile images, and SQS for booking lifecycle events.',
+0200: 
+0201:         'This design keeps the static frontend and containerized backend independently deployable. CloudFront provides one public entry point while the backend remains protected behind the load balancer and its security groups.',
+0202:       ],
+0203: 
+0204:       imageOptions: {
+0205:         width: 800,
+0206:         height: 540,
+0207:       },
+0208: 
+0209:       imageSizes: '(max-width: 696px) 88vw, 41vw',
+0210:       imageOffsets: [6, -6],
+0211: 
+0212:       images: [
+0213:         {
+0214:           src: architecture,
+0215:           alt: 'Detailed Rent-a-Friend cloud architecture showing CloudFront routing to private S3 and an ALB-backed ECS Fargate service',
+0216:         },
+0217:         {
+0218:           src: awsDeployment,
+0219:           alt: 'AWS deployment evidence showing the running Rent-a-Friend container service and application infrastructure',
+0220:         },
+0221:       ],
+0222:     },
+0223: 
+0224:     {
+0225:       id: 'security',
+0226:       type: 'text',
+0227:       heading: 'Security Across Application Boundaries',
+0228: 
+0229:       paragraphs: [
+0230:         'Passwords are protected with BCrypt and are never stored as plaintext. After successful authentication, the backend issues a signed JWT that identifies the user and carries the information needed by Spring Security to establish the authenticated request context.',
+0231: 
+0232:         'Protected endpoints do not rely on a customer identifier supplied by the browser. The backend obtains the authenticated identity from the validated JWT and uses that identity when loading or modifying customer-owned resources.',
+0233: 
+0234:         'The S3 bucket containing profile images remains private. Instead of exposing the bucket publicly, Spring Boot generates temporary presigned URLs that allow Angular to display specific objects for a limited period.',
+0235: 
+0236:         'The JWT signing secret is stored in AWS Secrets Manager rather than being committed to the source repository or copied into the Docker image.',
+0237:       ],
+0238:     },
+0239: 
+0240:     {
+0241:       id: 'container-deployment',
+0242:       type: 'text',
+0243:       heading: 'Containerized Deployment',
+0244: 
+0245:       paragraphs: [
+0246:         'The backend uses a multi-stage Docker build. Maven compiles and packages the Java 21 Spring Boot application in the build stage. The runtime stage contains only the completed application and the Java runtime required to execute it, producing a cleaner deployment artifact.',
+0247: 
+0248:         'Versioned container images are pushed to Amazon Elastic Container Registry and referenced by ECS task-definition revisions. Updating the Fargate service starts a rolling deployment so the load balancer can verify replacement tasks before older tasks are stopped.',
+0249: 
+0250:         'Infrastructure permissions are separated from application permissions. The ECS execution role supports container startup requirements such as pulling the ECR image, retrieving runtime secrets, and sending logs. The ECS task role grants the running Spring Boot application access to DynamoDB, S3, and SQS.',
+0251: 
+0252:         'CloudWatch receives logs from the running containers, providing a central place to inspect application startup, authentication failures, authorization responses, runtime errors, and deployment health.',
+0253:       ],
+0254:     },
+0255: 
+0256:     {
+0257:       id: 'booking-events',
+0258:       type: 'text',
+0259:       heading: 'Asynchronous Booking Events',
+0260: 
+0261:       paragraphs: [
+0262:         'Booking lifecycle operations publish events such as BOOKING_CREATED, BOOKING_CONFIRMED, BOOKING_CANCELLED, and BOOKING_COMPLETED to Amazon SQS.',
+0263: 
+0264:         'Publishing events separately from the synchronous booking response creates an integration point for future notification, analytics, auditing, or workflow services without requiring those operations to run inside the original HTTP request.',
+0265: 
+0266:         'The booking operation remains responsible for validating and persisting the domain change. SQS carries the resulting event so additional consumers can react independently.',
+0267:       ],
+0268:     },
+0269: 
+0270:     {
+0271:       id: 'engineering-evidence',
+0272:       type: 'image-text',
+0273:       heading: 'Deployment and Engineering Evidence',
+0274: 
+0275:       paragraphs: [
+0276:         'The project evidence goes beyond finished interface screenshots. The deployment view demonstrates the containerized application running through AWS infrastructure, while the test view shows the automated verification used before publishing a new application revision.',
+0277: 
+0278:         'Together, the images document the delivery path from application code to automated tests, a multi-stage Docker image, Amazon ECR, an ECS task definition, a managed Fargate service, load balancer health checks, and centralized CloudWatch logging.',
+0279:       ],
+0280: 
+0281:       imageOptions: {
+0282:         width: 780,
+0283:         height: 500,
+0284:       },
+0285: 
+0286:       imageSizes: '(max-width: 696px) 88vw, 41vw',
+0287:       imageOffsets: [6, -6],
+0288: 
+0289:       images: [
+0290:         {
+0291:           src: awsDeployment,
+0292:           alt: 'Rent-a-Friend AWS deployment evidence showing the application service and cloud infrastructure',
+0293:         },
+0294:         {
+0295:           src: testResults,
+0296:           alt: 'Rent-a-Friend Java automated tests executing successfully before container deployment',
+0297:         },
+0298:       ],
+0299:     },
+0300: 
+0301:     {
+0302:       id: 'learning',
+0303:       type: 'text',
+0304:       heading: 'What I Learned',
+0305: 
+0306:       paragraphs: [
+0307:         'The most valuable part of Rent-a-Friend was not simply using several AWS services. It was learning where each responsibility belongs and how the boundaries between the frontend, backend, security layer, data model, container runtime, and cloud infrastructure affect one another.',
+0308: 
+0309:         'The application work included migrating frontend mock data to DynamoDB, designing access patterns and a global secondary index, implementing server-authoritative pricing, separating authentication from authorization and ownership, diagnosing legitimate Spring Security 403 responses, generating private S3 presigned URLs, and publishing asynchronous SQS events.',
+0310: 
+0311:         'The delivery work included writing JUnit, Mockito, and MockMvc tests, creating a multi-stage Docker build, handling AWS credentials during local container development, publishing versioned images to ECR, deploying ECS task-definition revisions, configuring load balancer health checks and security groups, and separating execution-role permissions from task-role permissions.',
+0312: 
+0313:         'The finished application represents more than a collection of technologies. It demonstrates how I approached architecture, security, testing, debugging, deployment, and incremental cloud migration as one connected engineering problem.',
+0314:       ],
+0315:     },
+0316: 
+0317:     {
+0318:       id: 'tech-stack',
+0319:       type: 'text',
+0320:       heading: 'Technology Stack',
+0321: 
+0322:       paragraphs: [
+0323:         'The frontend is built with Angular and TypeScript. The backend uses Java 21, Spring Boot, Spring Web, Spring Security, BCrypt password hashing, JWT authentication, Maven, JUnit, Mockito, and MockMvc.',
+0324: 
+0325:         'The cloud architecture uses Amazon DynamoDB, Amazon S3, Amazon SQS, AWS Secrets Manager, Amazon Elastic Container Registry, Amazon ECS with AWS Fargate, an Application Load Balancer, Amazon CloudWatch, Amazon CloudFront, and AWS Identity and Access Management.',
+0326: 
+0327:         'Docker provides a repeatable container artifact across local development and AWS deployment. The overall architecture keeps the frontend, backend, persistent data, private assets, asynchronous events, secrets, and deployment infrastructure independently maintainable.',
+0328:       ],
+0329:     },
+0330:   ],
+0331: };
+
+------------------------------------------------------------
+FILE 16: app\routes\projects.deutschcraft\route.js
+------------------------------------------------------------
+0001: export { DeutschCraft as default, meta } from './deutschcraft.page';
+0002: 
+
+------------------------------------------------------------
+FILE 17: app\routes\projects.deutschcraft\deutschcraft.page.jsx
+------------------------------------------------------------
+0001: import { ProjectTemplate, createProjectMeta } from '~/components/project-template';
+0002: import { deutschCraftProject } from './deutschcraft.project';
+0003: 
+0004: export const meta = createProjectMeta(deutschCraftProject.title, deutschCraftProject.description);
+0005: 
+0006: export const DeutschCraft = () => <ProjectTemplate {...deutschCraftProject} />;
+0007: 
+
+------------------------------------------------------------
+FILE 18: app\routes\projects.deutschcraft\deutschcraft.project.js
+------------------------------------------------------------
+0001: // @ts-check
+0002: import dashboard from '~/assets/deutschcraft/dashboard.png';
+0003: import flashcardCategories from '~/assets/deutschcraft/flashcard-categories.png';
+0004: import flashcardPractice from '~/assets/deutschcraft/flashcard-practice.png';
+0005: import writingExercises from '~/assets/deutschcraft/writing-exercises.png';
+0006: import writingInterface from '~/assets/deutschcraft/writing-interface.png';
+0007: import grammarPractice from '~/assets/deutschcraft/grammar-practice.png';
+0008: import answerHub from '~/assets/deutschcraft/answer-hub.png';
+0009: import exerciseDetail from '~/assets/deutschcraft/exercise-detail.png';
+0010: import socialFeed from '~/assets/deutschcraft/social-feed.png';
+0011: import liveClassroom from '~/assets/deutschcraft/live-classroom.png';
+0012: import pacmanGame from '~/assets/deutschcraft/pacman-game.png';
+0013: import achievements from '~/assets/deutschcraft/achievements.png';
+0014: import dictionary from '~/assets/deutschcraft/dictionary.png';
+0015: import syllabus from '~/assets/deutschcraft/syllabus.png';
+0016: 
+0017: /** @type {import('~/components/project-template/project-definition').ProjectDefinition} */
+0018: export const deutschCraftProject = {
+0019:   title: 'DeutschCraft',
+0020:   description: 'A comprehensive German language learning platform featuring spaced-repetition flashcards across 25+ vocabulary categories, writing exercises with CEFR-leveled prompts, grammar practice with translation drills, an Answer Hub for Schritte textbook exercises, live voice classrooms, social feed with peer corrections, and gamified Der Die Das practice with a Pacman-style game.',
+0021:   roles: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Framer Motion'],
+0022:   url: 'https://github.com/julesmeister/deutschcraft',
+0023:   linkLabel: 'View on GitHub',
+0024:   backgroundImage: dashboard,
+0025:   backgroundOptions: {
+0026:     srcSet: `${dashboard} 1280w, ${dashboard} 2560w`,
+0027:     width: 1280,
+0028:     height: 800,
+0029:     opacity: 0.8,
+0030:   },
+0031:   theme: { primary: '#e6a817', secondary: '#d4940f' },
+0032:   imageViewer: true,
+0033:   sections: [
+0034:     {
+0035:       id: 'intro',
+0036:       type: 'timeline',
+0037:       layout: 'horizontal',
+0038:       offsets: [50, 30, 60],
+0039:       imageOptions: { width: 600, height: 400 },
+0040:       imageSizes: '(max-width: 768px) 90vw, 45vw',
+0041:       items: [
+0042:         {
+0043:           stepNumber: 1,
+0044:           image: dashboard,
+0045:           title: 'Student Dashboard',
+0046:           description: 'Central hub showing 3,375+ words learned, mastery stats, weekly progress charts, daily goals, and quick access to Practice, Write, Review, and Social sections. Quick Practice with fill-in-the-blank exercises keeps vocabulary sharp.',
+0047:         },
+0048:         {
+0049:           stepNumber: 2,
+0050:           image: flashcardCategories,
+0051:           title: 'Vocabulary Categories',
+0052:           description: 'B1-level vocabulary organized into 25+ categories including Abstract Concepts, Adjectives, Adverbs, General Verbs, Separable Verbs, and more. Each card shows due count, total cards, and completion status with color-coded progress bars.',
+0053:         },
+0054:         {
+0055:           stepNumber: 3,
+0056:           image: flashcardPractice,
+0057:           title: 'Flashcard Practice',
+0058:           description: 'Interactive spaced-repetition flashcards with English-to-German translation. Rate knowledge as Forgotten, Hard, Good, Easy, or Expert. Bookmark words, track mastery percentage, and navigate with keyboard shortcuts.',
+0059:         },
+0060:       ],
+0061:     },
+0062:     {
+0063:       id: 'features',
+0064:       type: 'features',
+0065:       layout: 'alternating',
+0066:       delays: [0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8],
+0067:       heading: 'Comprehensive Learning Suite',
+0068:       description: 'DeutschCraft combines proven language learning methodologies with modern web technologies. From spaced-repetition flashcards and grammar drills to live voice classrooms and gamified article practice, every feature is designed to accelerate German fluency across all CEFR levels from A1 to C2.',
+0069:       imageOptions: { width: 500, height: 350 },
+0070:       imageSizes: '(max-width: 768px) 85vw, 40vw',
+0071:       items: [
+0072:         { featureNumber: 4, image: writingExercises, title: 'Writing Exercises', description: '282 completed exercises across CEFR levels A1-C2 with 92% average score. Choose from Creative Writing, Translation, Email Writing, Letter Writing, and Freestyle. Track recent submissions with review status and word counts.' },
+0073:         { featureNumber: 5, image: writingInterface, title: 'Writing Interface', description: 'Rich writing editor with task instructions, grammar focus tags (Perfect tense, Time expressions), vocabulary suggestions, and writing tips. Draft or submit directly with word count tracking and Redemittel reference panel.' },
+0074:         { featureNumber: 6, image: grammarPractice, title: 'Grammar Practice', description: 'Interactive grammar drills like "Negation with kein" — translate English sentences to German with instant correctness feedback. Rate difficulty with spaced-repetition controls and progress through 10-question sessions.' },
+0075:         { featureNumber: 7, image: answerHub, title: 'Answer Hub', description: 'Practice Schritte International Neu textbook exercises organized by Lektion (1-14) with completion tracking. View exercise counts, progress percentages, and practice all exercises or individual lessons across CEFR levels.' },
+0076:         { featureNumber: 8, image: exerciseDetail, title: 'Exercise Detail', description: 'Individual exercise view with audio attachments for listening practice, multiple answer items, "Copy for AI" functionality, discussion threads with batch-mates, and built-in dictionary lookup. Supports audio playback for pronunciation.' },
+0077:         { featureNumber: 9, image: socialFeed, title: 'Social Feed', description: 'Community practice space where students post in German and receive peer corrections. Teacher dashboard shows teaching impact stats, common mistake patterns (article usage, verb conjugation, word order), and suggested topics.' },
+0078:         { featureNumber: 10, image: liveClassroom, title: 'Live Classroom', description: 'Real-time voice and video sessions with teacher controls (Mute, Cam, Stop), layout options (Teacher, Gallery, Left, Right), shared writing board, classroom tools (Dice, Groups, Picker, Timer, Score), and exercise/material sharing.' },
+0079:         { featureNumber: 11, image: pacmanGame, title: 'Der Die Das Pacman', description: 'Gamified German noun gender learning — control Pacman to eat the correct article (der/die/das) for word endings like -ig, -er, -um. Tracks score, correct/wrong answers, streak, and endings learned with lives system.' },
+0080:         { featureNumber: 12, image: achievements, title: 'Learning Progress', description: 'Detailed progress tracking with 3,531 total cards, 2,432 mastered, 81% accuracy. Category breakdown shows completion per topic (Separable Verbs 92%, Adjectives 95%, Technology 100%). Session history with accuracy and duration.' },
+0081:       ],
+0082:     },
+0083:     {
+0084:       id: 'dashboard',
+0085:       type: 'image-text',
+0086:       heading: 'Built for Language Learners',
+0087:       paragraphs: [
+0088:         'DeutschCraft evolved from Testmanship Web V2 into a full-featured German learning platform. The dictionary provides instant access to 5,862+ German-English translations with bidirectional search. The structured syllabus maps grammar topics, vocabulary themes, and communication skills to the Schritte International Neu textbook series with weekly study schedules.',
+0089:         'The platform supports both self-study and teacher-led learning. Teachers can create live voice rooms with shared writing boards, classroom tools, and exercise materials. The social feed enables peer corrections with teaching impact tracking. Firebase powers real-time synchronization across all features with robust offline support.',
+0090:       ],
+0091:       imageOptions: { width: 350, height: 750 },
+0092:       imageSizes: '(max-width: 696px) 200px, 343px',
+0093:       imageOffsets: [6, -6],
+0094:       images: [
+0095:         { src: dictionary, alt: 'DeutschCraft: German-English dictionary with 5,862+ entries, bidirectional search, and detailed translations including conjugations and usage context' },
+0096:         { src: syllabus, alt: 'DeutschCraft: Comprehensive German language syllabus from A1 to C2 with grammar topics, vocabulary themes, communication skills, and weekly study schedule mapped to Schritte textbook' },
+0097:       ],
+0098:     },
+0099:     {
+0100:       id: 'tech-stack',
+0101:       type: 'text',
+0102:       heading: 'Modern Tech Stack',
+0103:       paragraphs: [
+0104:         'Built with Next.js 15 using the App Router for optimal performance and SEO. TypeScript ensures type safety throughout the codebase. Tailwind CSS 4 powers the responsive design with smooth animations via Framer Motion. Firebase provides real-time database synchronization and authentication, while Turso adds local-first database capabilities for the dictionary.',
+0105:         'The platform leverages TanStack Query for efficient data fetching, TipTap for the rich text editor, and ApexCharts for analytics visualizations. Live voice sessions use WebRTC for low-latency audio/video. The gamified Der Die Das modes combine Canvas animations with spaced-repetition algorithms for an engaging learning experience.',
+0106:       ],
+0107:     },
+0108:   ],
+0109: };
+
+------------------------------------------------------------
+FILE 19: app\routes\projects.blueprintjs_flutter\route.js
+------------------------------------------------------------
+0001: export { BlueprintjsFlutter as default, meta } from './blueprintjs-flutter.page';
+
+------------------------------------------------------------
+FILE 20: app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.page.jsx
+------------------------------------------------------------
+0001: import { ProjectTemplate, createProjectMeta } from '~/components/project-template';
+0002: import { blueprintFlutterProject } from './blueprintjs-flutter.project';
+0003: 
+0004: export const meta = createProjectMeta(blueprintFlutterProject.title, blueprintFlutterProject.description);
+0005: 
+0006: export const BlueprintjsFlutter = () => <ProjectTemplate {...blueprintFlutterProject} />;
+0007: 
+
+------------------------------------------------------------
+FILE 21: app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.project.js
+------------------------------------------------------------
+0001: // @ts-check
+0002: import homeDesktop from '~/assets/blueprintjs_flutter/home-desktop.png';
+0003: import home from '~/assets/blueprintjs_flutter/home.png';
+0004: import cards from '~/assets/blueprintjs_flutter/cards.png';
+0005: import colors from '~/assets/blueprintjs_flutter/colors.png';
+0006: import dialog from '~/assets/blueprintjs_flutter/dialog.png';
+0007: import form1 from '~/assets/blueprintjs_flutter/form1.png';
+0008: import table from '~/assets/blueprintjs_flutter/table.png';
+0009: import navbar from '~/assets/blueprintjs_flutter/navbar.png';
+0010: 
+0011: /** @type {import('~/components/project-template/project-definition').ProjectDefinition} */
+0012: export const blueprintFlutterProject = {
+0013:   title: 'Blueprint Flutter Components',
+0014:   description: 'A comprehensive Flutter implementation of the Blueprint.js design system. This open-source library recreates Blueprint\'s core components and design language for Flutter applications, featuring 26+ components with pixel-perfect design fidelity and faithful Blueprint.js interactions.',
+0015:   roles: ['Flutter', 'Dart', 'Custom Components', 'Open Source'],
+0016:   url: 'https://github.com/julesmeister/blueprintjs_flutter',
+0017:   linkLabel: 'View on GitHub',
+0018:   backgroundImage: homeDesktop,
+0019:   backgroundOptions: {
+0020:     srcSet: `${homeDesktop} 1280w, ${homeDesktop} 2560w`,
+0021:     width: 1280,
+0022:     height: 800,
+0023:     opacity: 0.8,
+0024:   },
+0025:   theme: { primary: '#137cbd', secondary: '#0e5a8a' },
+0026:   imageViewer: true,
+0027:   sections: [
+0028:     {
+0029:       id: 'intro',
+0030:       type: 'timeline',
+0031:       layout: 'horizontal',
+0032:       offsets: [60, 20, 40],
+0033:       imageOptions: { width: 600, height: 400 },
+0034:       imageSizes: '(max-width: 768px) 90vw, 45vw',
+0035:       items: [
+0036:         {
+0037:           stepNumber: 1,
+0038:           image: home,
+0039:           title: 'Explore Components',
+0040:           description: 'Start with our comprehensive library of 26+ Flutter components that faithfully recreate the Blueprint.js design system. Each component maintains pixel-perfect styling and interactions.',
+0041:         },
+0042:         {
+0043:           stepNumber: 2,
+0044:           image: cards,
+0045:           title: 'Interactive Elements',
+0046:           description: 'Build engaging interfaces with interactive cards, buttons, and navigation components. All components support intent-based theming and Flutter best practices.',
+0047:         },
+0048:         {
+0049:           stepNumber: 3,
+0050:           image: form1,
+0051:           title: 'Form Controls',
+0052:           description: 'Create powerful forms with Blueprint\'s signature input fields, checkboxes, radio buttons, and select dropdowns, all with consistent styling and validation states.',
+0053:         },
+0054:       ],
+0055:     },
+0056:     {
+0057:       id: 'components',
+0058:       type: 'features',
+0059:       layout: 'alternating',
+0060:       delays: [0.2, 0.4, 0.6],
+0061:       heading: 'Advanced Components',
+0062:       description: 'Blueprint Flutter Components combines faithful design reproduction with Flutter\'s powerful widget system. Each component maintains Blueprint\'s visual identity while following Flutter best practices for state management, animations, and accessibility.',
+0063:       imageOptions: { width: 500, height: 350 },
+0064:       imageSizes: '(max-width: 768px) 85vw, 40vw',
+0065:       items: [
+0066:         {
+0067:           id: 'dialogs',
+0068:           featureNumber: 4,
+0069:           image: dialog,
+0070:           title: 'Modal Dialogs',
+0071:           alt: 'Modal dialogs with perfect header alignment and Blueprint styling',
+0072:           description: 'Professional modal dialogs with perfect header alignment, customizable actions, and intent-based styling.',
+0073:         },
+0074:         {
+0075:           id: 'data',
+0076:           featureNumber: 5,
+0077:           image: table,
+0078:           title: 'Data Display',
+0079:           alt: 'Data tables with sorting, selection, and perfect alignment',
+0080:           description: 'Complex data tables with sorting, selection, tree views, and perfectly aligned headers and cells.',
+0081:         },
+0082:         {
+0083:           id: 'navigation',
+0084:           featureNumber: 6,
+0085:           image: navbar,
+0086:           title: 'Navigation',
+0087:           alt: 'Navigation bars with groups, alignments, and Blueprint styling',
+0088:           description: 'Professional navigation bars, breadcrumbs, and tabs with groups, alignments, and responsive behavior.',
+0089:         },
+0090:       ],
+0091:     },
+0092:     {
+0093:       id: 'features',
+0094:       type: 'image-text',
+0095:       heading: 'Design System Fidelity',
+0096:       paragraphs: [
+0097:         'This Flutter implementation recreates 26+ Blueprint.js components with faithful design reproduction and proper Flutter architecture. Each component maintains Blueprint\'s visual identity while following Flutter best practices for state management, animations, and widget composition.',
+0098:         'Key features include complete Blueprint color palette implementation, intent-based theming (Primary, Success, Warning, Danger), responsive layouts with the 10px grid system, factory methods for convenient component creation, and comprehensive examples with documentation for each component.',
+0099:       ],
+0100:       imageOptions: { width: 350, height: 750 },
+0101:       imageSizes: '(max-width: 768px) 200px, 343px',
+0102:       images: [
+0103:         { src: colors, alt: 'Blueprint Flutter: Complete color palette and theme system with Blueprint.js fidelity.' },
+0104:         { src: table, alt: 'Blueprint Flutter: Data tables with sorting, selection, and perfect alignment.' },
+0105:       ],
+0106:     },
+0107:   ],
+0108: };
+
+------------------------------------------------------------
+FILE 22: scripts\prerender-github.mjs
+------------------------------------------------------------
+0001: import { spawn } from 'node:child_process';
+0002: import {
+0003:   cp,
+0004:   mkdir,
+0005:   rm,
+0006:   writeFile,
+0007: } from 'node:fs/promises';
+0008: import path from 'node:path';
+0009: 
+0010: const projectRoot =
+0011:   process.cwd();
+0012: 
+0013: const clientDirectory =
+0014:   path.join(
+0015:     projectRoot,
+0016:     'build',
+0017:     'client'
+0018:   );
+0019: 
+0020: const outputDirectory =
+0021:   path.join(
+0022:     projectRoot,
+0023:     'build',
+0024:     'github-pages'
+0025:   );
+0026: 
+0027: const serverOrigin =
+0028:   'http://127.0.0.1:8788';
+0029: 
+0030: const routes = [
+0031:   '/',
+0032: 
+0033:   '/home',
+0034:   '/certificates',
+0035:   '/contact',
+0036:   '/uses',
+0037: 
+0038:   '/privacy/sangfroid',
+0039: 
+0040:   '/articles',
+0041:   '/articles/finding-my-way-back-to-tech',
+0042:   '/articles/from-salesforce-to-personal-projects',
+0043:   '/articles/land-in-germany',
+0044:   '/articles/pivoting-to-salesforce',
+0045:   '/articles/shift-focus',
+0046:   '/articles/teaching-german-tech',
+0047: 
+0048:   '/projects/contact-management-app',
+0049:   '/projects/airlineCrewScheduling',
+0050:   '/projects/blueprintjs_flutter',
+0051:   '/projects/orbitandchillmobile',
+0052:   '/projects/deutschcraftchat',
+0053:   '/projects/lotelreactnative',
+0054:   '/projects/testmanshipwebv2',
+0055:   '/projects/orbitandchill',
+0056:   '/projects/rent-a-friend',
+0057:   '/projects/deutschcraft',
+0058:   '/projects/lotelkotlin',
+0059:   '/projects/testmanship',
+0060:   '/projects/sweldo-old',
+0061:   '/projects/sangfroid',
+0062:   '/projects/cTrader',
+0063:   '/projects/sweldo',
+0064:   '/projects/lotel',
+0065: ];
+0066: 
+0067: const sleep =
+0068:   milliseconds =>
+0069:     new Promise(
+0070:       resolve =>
+0071:         setTimeout(
+0072:           resolve,
+0073:           milliseconds
+0074:         )
+0075:     );
+0076: 
+0077: async function waitForServer() {
+0078:   const maximumAttempts =
+0079:     60;
+0080: 
+0081:   for (
+0082:     let attempt = 1;
+0083:     attempt <= maximumAttempts;
+0084:     attempt += 1
+0085:   ) {
+0086:     try {
+0087:       const response =
+0088:         await fetch(
+0089:           serverOrigin,
+0090:           {
+0091:             redirect: 'follow',
+0092:           }
+0093:         );
+0094: 
+0095:       if (
+0096:         response.ok
+0097:       ) {
+0098:         console.log(
+0099:           `Wrangler server is ready after ${attempt} attempt(s).`
+0100:         );
+0101: 
+0102:         return;
+0103:       }
+0104:     } catch {
+0105:       /*
+0106:        * Wrangler is still starting.
+0107:        */
+0108:     }
+0109: 
+0110:     await sleep(
+0111:       1_000
+0112:     );
+0113:   }
+0114: 
+0115:   throw new Error(
+0116:     `Wrangler did not become available at ${serverOrigin} within ${maximumAttempts} seconds.`
+0117:   );
+0118: }
+0119: 
+0120: function getOutputFile(
+0121:   route
+0122: ) {
+0123:   if (
+0124:     route === '/'
+0125:   ) {
+0126:     return path.join(
+0127:       outputDirectory,
+0128:       'index.html'
+0129:     );
+0130:   }
+0131: 
+0132:   const normalizedRoute =
+0133:     route.replace(
+0134:       /^\/+|\/+$/g,
+0135:       ''
+0136:     );
+0137: 
+0138:   return path.join(
+0139:     outputDirectory,
+0140:     normalizedRoute,
+0141:     'index.html'
+0142:   );
+0143: }
+0144: 
+0145: function makeGitHubPagesHtml(
+0146:   html
+0147: ) {
+0148:   const githubPagesNavigationScript =
+0149:     `
+0150: <script>
+0151: (function () {
+0152:   function normalizeInternalUrl(url) {
+0153:     if (url.origin !== window.location.origin) {
+0154:       return null;
+0155:     }
+0156: 
+0157:     const pathname = url.pathname;
+0158: 
+0159:     if (
+0160:       pathname.startsWith('/assets/') ||
+0161:       pathname.startsWith('/api/') ||
+0162:       pathname.includes('.') ||
+0163:       pathname === '/'
+0164:     ) {
+0165:       return url.href;
+0166:     }
+0167: 
+0168:     if (!pathname.endsWith('/')) {
+0169:       url.pathname = pathname + '/';
+0170:     }
+0171: 
+0172:     return url.href;
+0173:   }
+0174: 
+0175:   document.addEventListener(
+0176:     'click',
+0177:     function (event) {
+0178:       const anchor =
+0179:         event.target.closest('a');
+0180: 
+0181:       if (!anchor) return;
+0182:       if (event.defaultPrevented) return;
+0183:       if (event.button !== 0) return;
+0184: 
+0185:       if (
+0186:         event.metaKey ||
+0187:         event.ctrlKey ||
+0188:         event.shiftKey ||
+0189:         event.altKey
+0190:       ) {
+0191:         return;
+0192:       }
+0193: 
+0194:       if (
+0195:         anchor.target &&
+0196:         anchor.target !== '_self'
+0197:       ) {
+0198:         return;
+0199:       }
+0200: 
+0201:       if (
+0202:         anchor.hasAttribute('download')
+0203:       ) {
+0204:         return;
+0205:       }
+0206: 
+0207:       const href =
+0208:         anchor.getAttribute('href');
+0209: 
+0210:       if (!href) return;
+0211:       if (href.startsWith('#')) return;
+0212:       if (href.startsWith('mailto:')) return;
+0213:       if (href.startsWith('tel:')) return;
+0214:       if (href.startsWith('javascript:')) return;
+0215: 
+0216:       const url =
+0217:         new URL(
+0218:           anchor.href,
+0219:           window.location.href
+0220:         );
+0221: 
+0222:       if (
+0223:         url.origin !==
+0224:         window.location.origin
+0225:       ) {
+0226:         return;
+0227:       }
+0228: 
+0229:       const destination =
+0230:         normalizeInternalUrl(
+0231:           url
+0232:         );
+0233: 
+0234:       if (!destination) return;
+0235: 
+0236:       event.preventDefault();
+0237:       event.stopImmediatePropagation();
+0238: 
+0239:       window.location.assign(
+0240:         destination
+0241:       );
+0242:     },
+0243:     true
+0244:   );
+0245: })();
+0246: </script>`;
+0247: 
+0248:   return html
+0249:     .replaceAll(
+0250:       'https://julesmeister.pages.dev',
+0251:       'https://julesmeister.github.io'
+0252:     )
+0253:     .replaceAll(
+0254:       'action="/api/set-theme"',
+0255:       'action="https://julesmeister.pages.dev/api/set-theme"'
+0256:     )
+0257:     .replace(
+0258:       '</body>',
+0259:       `${githubPagesNavigationScript}</body>`
+0260:     );
+0261: }
+0262: 
+0263: async function prerenderRoute(
+0264:   route
+0265: ) {
+0266:   const staticRoute =
+0267:     route === '/'
+0268:       ? '/'
+0269:       : `${route.replace(/\/+$/, '')}/`;
+0270: 
+0271:   const requestUrl =
+0272:     `${serverOrigin}${staticRoute}`;
+0273: 
+0274:   console.log(
+0275:     `Prerendering ${requestUrl}`
+0276:   );
+0277: 
+0278:   const response =
+0279:     await fetch(
+0280:       requestUrl,
+0281:       {
+0282:         redirect: 'follow',
+0283:         headers: {
+0284:           'User-Agent':
+0285:             'GitHub-Pages-Prerender/1.0',
+0286:         },
+0287:       }
+0288:     );
+0289: 
+0290:   if (
+0291:     !response.ok
+0292:   ) {
+0293:     throw new Error(
+0294:       `Prerender failed for ${staticRoute}: ${response.status} ${response.statusText}`
+0295:     );
+0296:   }
+0297: 
+0298:   const contentType =
+0299:     response.headers.get(
+0300:       'content-type'
+0301:     ) ?? '';
+0302: 
+0303:   if (
+0304:     !contentType.includes(
+0305:       'text/html'
+0306:     )
+0307:   ) {
+0308:     throw new Error(
+0309:       `Expected HTML for ${staticRoute}, but received "${contentType}".`
+0310:     );
+0311:   }
+0312: 
+0313:   const responseHtml =
+0314:     await response.text();
+0315: 
+0316:   const html =
+0317:     makeGitHubPagesHtml(
+0318:       responseHtml
+0319:     );
+0320: 
+0321:   const outputFile =
+0322:     getOutputFile(
+0323:       route
+0324:     );
+0325: 
+0326:   await mkdir(
+0327:     path.dirname(
+0328:       outputFile
+0329:     ),
+0330:     {
+0331:       recursive: true,
+0332:     }
+0333:   );
+0334: 
+0335:   await writeFile(
+0336:     outputFile,
+0337:     html,
+0338:     'utf8'
+0339:   );
+0340: 
+0341:   console.log(
+0342:     `Created ${path.relative(projectRoot, outputFile)}`
+0343:   );
+0344: }
+0345: 
+0346: async function main() {
+0347:   await rm(
+0348:     outputDirectory,
+0349:     {
+0350:       recursive: true,
+0351:       force: true,
+0352:     }
+0353:   );
+0354: 
+0355:   await mkdir(
+0356:     outputDirectory,
+0357:     {
+0358:       recursive: true,
+0359:     }
+0360:   );
+0361: 
+0362:   await cp(
+0363:     clientDirectory,
+0364:     outputDirectory,
+0365:     {
+0366:       recursive: true,
+0367:     }
+0368:   );
+0369: 
+0370:   const wranglerCommand =
+0371:     process.platform === 'win32'
+0372:       ? path.join(
+0373:           projectRoot,
+0374:           'node_modules',
+0375:           '.bin',
+0376:           'wrangler.cmd'
+0377:         )
+0378:       : path.join(
+0379:           projectRoot,
+0380:           'node_modules',
+0381:           '.bin',
+0382:           'wrangler'
+0383:         );
+0384: 
+0385:   const wrangler =
+0386:     spawn(
+0387:       wranglerCommand,
+0388:       [
+0389:         'pages',
+0390:         'dev',
+0391:         './build/client',
+0392:         '--ip',
+0393:         '127.0.0.1',
+0394:         '--port',
+0395:         '8788',
+0396:       ],
+0397:       {
+0398:         cwd:
+0399:           projectRoot,
+0400:         env: {
+0401:           ...process.env,
+0402:           SESSION_SECRET:
+0403:             process.env.SESSION_SECRET ??
+0404:             'github-pages-prerender-build-only-secret',
+0405:         },
+0406:         stdio: [
+0407:           'ignore',
+0408:           'pipe',
+0409:           'pipe',
+0410:         ],
+0411:         shell:
+0412:           process.platform === 'win32',
+0413:       }
+0414:     );
+0415: 
+0416:   wrangler.stdout.on(
+0417:     'data',
+0418:     data => {
+0419:       process.stdout.write(
+0420:         `[wrangler] ${data}`
+0421:       );
+0422:     }
+0423:   );
+0424: 
+0425:   wrangler.stderr.on(
+0426:     'data',
+0427:     data => {
+0428:       process.stderr.write(
+0429:         `[wrangler] ${data}`
+0430:       );
+0431:     }
+0432:   );
+0433: 
+0434:   let wranglerExited =
+0435:     false;
+0436: 
+0437:   wrangler.on(
+0438:     'exit',
+0439:     code => {
+0440:       wranglerExited =
+0441:         true;
+0442: 
+0443:       if (
+0444:         code !== 0 &&
+0445:         code !== null
+0446:       ) {
+0447:         console.error(
+0448:           `Wrangler exited unexpectedly with code ${code}.`
+0449:         );
+0450:       }
+0451:     }
+0452:   );
+0453: 
+0454:   try {
+0455:     await waitForServer();
+0456: 
+0457:     for (
+0458:       const route of routes
+0459:     ) {
+0460:       if (
+0461:         wranglerExited
+0462:       ) {
+0463:         throw new Error(
+0464:           'Wrangler exited before prerendering completed.'
+0465:         );
+0466:       }
+0467: 
+0468:       await prerenderRoute(
+0469:         route
+0470:       );
+0471:     }
+0472: 
+0473:     const homeResponse =
+0474:       await fetch(
+0475:         serverOrigin
+0476:       );
+0477: 
+0478:     if (
+0479:       !homeResponse.ok
+0480:     ) {
+0481:       throw new Error(
+0482:         `Unable to build GitHub Pages fallback: ${homeResponse.status} ${homeResponse.statusText}`
+0483:       );
+0484:     }
+0485: 
+0486:     const homeHtml =
+0487:       await homeResponse.text();
+0488: 
+0489:     const notFoundHtml =
+0490:       makeGitHubPagesHtml(
+0491:         homeHtml
+0492:       );
+0493: 
+0494:     await writeFile(
+0495:       path.join(
+0496:         outputDirectory,
+0497:         '404.html'
+0498:       ),
+0499:       notFoundHtml,
+0500:       'utf8'
+0501:     );
+0502: 
+0503:     await writeFile(
+0504:       path.join(
+0505:         outputDirectory,
+0506:         '.nojekyll'
+0507:       ),
+0508:       '',
+0509:       'utf8'
+0510:     );
+0511: 
+0512:     console.log('');
+0513:     console.log(
+0514:       'GitHub Pages prerender completed successfully.'
+0515:     );
+0516: 
+0517:     console.log(
+0518:       `Output: ${outputDirectory}`
+0519:     );
+0520: 
+0521:     console.log(
+0522:       `Routes: ${routes.length}`
+0523:     );
+0524:   } finally {
+0525:     if (
+0526:       !wranglerExited
+0527:     ) {
+0528:       wrangler.kill(
+0529:         'SIGTERM'
+0530:       );
+0531:     }
+0532:   }
+0533: }
+0534: 
+0535: main()
+0536:   .catch(
+0537:     error => {
+0538:       console.error('');
+0539:       console.error(
+0540:         'GitHub Pages prerender failed.'
+0541:       );
+0542: 
+0543:       console.error(
+0544:         error
+0545:       );
+0546: 
+0547:       process.exitCode =
+0548:         1;
+0549:     }
+0550:   );
+
+------------------------------------------------------------
+FILE 23: .github\workflows\deploy.yml
+------------------------------------------------------------
+0001: name: Deploy Remix prerender to GitHub Pages
+0002: 
+0003: on:
+0004:   push:
+0005:     branches:
+0006:       - master
+0007:   workflow_dispatch:
+0008: 
+0009: permissions:
+0010:   contents: read
+0011:   pages: write
+0012:   id-token: write
+0013: 
+0014: concurrency:
+0015:   group: github-pages
+0016:   cancel-in-progress: true
+0017: 
+0018: jobs:
+0019:   build:
+0020:     runs-on: ubuntu-latest
+0021: 
+0022:     steps:
+0023:       - name: Checkout repository
+0024:         uses: actions/checkout@v4
+0025: 
+0026:       - name: Configure GitHub Pages
+0027:         uses: actions/configure-pages@v5
+0028: 
+0029:       - name: Set up Node
+0030:         uses: actions/setup-node@v4
+0031:         with:
+0032:           node-version: '26'
+0033:           cache: npm
+0034: 
+0035:       - name: Install dependencies
+0036:         run: npm ci
+0037: 
+0038:       - name: Build Remix for Cloudflare
+0039:         run: npm run build
+0040: 
+0041:       - name: Prerender Remix for GitHub Pages
+0042:         run: node scripts/prerender-github.mjs
+0043:         env:
+0044:           SESSION_SECRET: github-pages-prerender-build-only-secret
+0045: 
+0046:       - name: Verify GitHub Pages output
+0047:         run: |
+0048:           test -f build/github-pages/index.html
+0049:           test -f build/github-pages/404.html
+0050:           test -f build/github-pages/articles/index.html
+0051:           test -f build/github-pages/projects/sangfroid/index.html
+0052: 
+0053:       - name: Upload GitHub Pages artifact
+0054:         uses: actions/upload-pages-artifact@v4
+0055:         with:
+0056:           path: build/github-pages
+0057: 
+0058:   deploy:
+0059:     environment:
+0060:       name: github-pages
+0061:       url: ${{ steps.deployment.outputs.page_url }}
+0062: 
+0063:     runs-on: ubuntu-latest
+0064:     needs: build
+0065: 
+0066:     steps:
+0067:       - name: Deploy GitHub Pages
+0068:         id: deployment
+0069:         uses: actions/deploy-pages@v4
+0070: 
+
+------------------------------------------------------------
+FILE 24: vite.config.js
+------------------------------------------------------------
+0001: import {
+0002:   vitePlugin as remix,
+0003:   cloudflareDevProxyVitePlugin as remixCloudflareDevProxy,
+0004: } from '@remix-run/dev';
+0005: import { defineConfig } from 'vite';
+0006: import jsconfigPaths from 'vite-jsconfig-paths';
+0007: import mdx from '@mdx-js/rollup';
+0008: import remarkFrontmatter from 'remark-frontmatter';
+0009: import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
+0010: import rehypeImgSize from 'rehype-img-size';
+0011: import rehypeSlug from 'rehype-slug';
+0012: import rehypePrism from '@mapbox/rehype-prism';
+0013: 
+0014: export default defineConfig({
+0015:   assetsInclude: ['**/*.glb', '**/*.hdr', '**/*.glsl'],
+0016:   build: {
+0017:     assetsInlineLimit: 1024,
+0018:   },
+0019:   server: {
+0020:     port: 7777,
+0021:   },
+0022:   plugins: [
+0023:     mdx({
+0024:       rehypePlugins: [[rehypeImgSize, { dir: 'public' }], rehypeSlug, rehypePrism],
+0025:       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
+0026:       providerImportSource: '@mdx-js/react',
+0027:     }),
+0028:     remixCloudflareDevProxy(),
+0029:     remix({
+0030:       routes(defineRoutes) {
+0031:         return defineRoutes(route => {
+0032:           route('/', 'routes/home/route.js', { index: true });
+0033:         });
+0034:       },
+0035:     }),
+0036:     jsconfigPaths(),
+0037:   ],
+0038: });
+0039: 
+
+------------------------------------------------------------
+FILE 25: package.json
+------------------------------------------------------------
+0001: {
+0002:   "name": "portfolio",
+0003:   "homepage": "https://julesmeister.pages.dev/",
+0004:   "description": "Portfolio site for Jules Lee",
+0005:   "repository": "https://github.com/julesmeister/julesmeister.github.io.git",
+0006:   "author": "Jules Lee",
+0007:   "license": "MIT",
+0008:   "sideEffects": false,
+0009:   "type": "module",
+0010:   "scripts": {
+0011:     "build": "remix vite:build",
+0012:     "dev": "node ./scripts/dev.cjs && remix vite:dev",
+0013:     "start": "wrangler pages dev ./build/client",
+0014:     "postinstall": "node ./scripts/draco.cjs",
+0015:     "deploy": "npm run build && wrangler pages deploy ./build/client --project-name portfolio",
+0016:     "dev:storybook": "storybook dev -p 6006",
+0017:     "build:storybook": "storybook build",
+0018:     "deploy:storybook": "wrangler pages deploy ./storybook-static --project-name portfolio-storybook --branch main"
+0019:   },
+0020:   "dependencies": {
+0021:     "@aws-sdk/client-ses": "^3.515.0",
+0022:     "@mdx-js/react": "^3.0.1",
+0023:     "@remix-run/cloudflare": "^2.7.1",
+0024:     "@remix-run/cloudflare-pages": "^2.7.1",
+0025:     "@remix-run/react": "^2.7.1",
+0026:     "framer-motion": "11.0.5",
+0027:     "isbot": "^4.1.0",
+0028:     "miniflare": "^3.20231030.4",
+0029:     "react": "^18.2.0",
+0030:     "react-dom": "^18.2.0",
+0031:     "react-syntax-highlighter": "^15.6.1",
+0032:     "rehype-img-size": "^1.0.1",
+0033:     "rehype-slug": "^6.0.0",
+0034:     "simple-icons": "^16.35.0",
+0035:     "three": "^0.161.0",
+0036:     "three-stdlib": "^2.29.4"
+0037:   },
+0038:   "devDependencies": {
+0039:     "@csstools/postcss-global-data": "^2.1.1",
+0040:     "@mapbox/rehype-prism": "^0.9.0",
+0041:     "@mdx-js/rollup": "^3.0.1",
+0042:     "@remix-run/dev": "^2.7.1",
+0043:     "@storybook/addon-a11y": "^7.6.17",
+0044:     "@storybook/addon-essentials": "^7.6.17",
+0045:     "@storybook/addon-interactions": "^7.6.17",
+0046:     "@storybook/addon-links": "^7.6.17",
+0047:     "@storybook/blocks": "^7.6.17",
+0048:     "@storybook/react": "^7.6.17",
+0049:     "@storybook/react-vite": "^7.6.17",
+0050:     "@storybook/test": "^7.6.17",
+0051:     "eslint": "^8.56.0",
+0052:     "eslint-config-prettier": "^9.1.0",
+0053:     "eslint-plugin-import": "^2.29.1",
+0054:     "eslint-plugin-jsx-a11y": "^6.8.0",
+0055:     "eslint-plugin-react": "^7.33.2",
+0056:     "eslint-plugin-react-hooks": "^4.6.0",
+0057:     "eslint-plugin-storybook": "^0.8.0",
+0058:     "node-fetch": "^3.3.2",
+0059:     "postcss": "^8.4.33",
+0060:     "postcss-custom-media": "^10.0.2",
+0061:     "prop-types": "^15.8.1",
+0062:     "remark-frontmatter": "^5.0.0",
+0063:     "remark-mdx-frontmatter": "^4.0.0",
+0064:     "storybook": "^7.6.17",
+0065:     "typescript": "^5.9.3",
+0066:     "vite": "^5.1.0",
+0067:     "vite-jsconfig-paths": "^2.0.1",
+0068:     "wrangler": "^4.160.1"
+0069:   },
+0070:   "engines": {
+0071:     "node": ">=26.0.0 <27.0.0"
+0072:   }
+0073: }
+0074: 
+
+============================================================
+4. RELEVANT BUILD ERROR CONTEXT
+============================================================
+[INFO] No saved build-error log found. No build was run.
+
+============================================================
+5. GIT STATUS --SHORT
+============================================================
+[CLEAN]
+
+============================================================
+6. RECENT COMMITS
+============================================================
+285c329 add Tipid Android screenshots
+76e61d2 Focus android skill
+519a454 change angular to android developer
+354d2c5 Fix routes
+7884719 Add sangfroid privacy
