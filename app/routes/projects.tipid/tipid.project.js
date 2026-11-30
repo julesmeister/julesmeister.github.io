@@ -1,12 +1,15 @@
 // @ts-check
-import calendar from "~/assets/tipid/calendar.jpg";
-import nextGrocery from "~/assets/tipid/next_grocery.jpg";
-import pantry from "~/assets/tipid/pantry_ingredients.jpg";
-import household from "~/assets/tipid/profile_and_household.jpg";
-import recipe from "~/assets/tipid/recipe.jpg";
-import storePrices from "~/assets/tipid/store_prices.jpg";
+import pantry from "~/assets/tipid/pantry_ingredients_mobile.jpg";
+import calendar from "~/assets/tipid/calendar_mobile.jpg";
+import nextGrocery from "~/assets/tipid/next_grocery_mobile.jpg";
+import mealIdeas from "~/assets/tipid/meal_ideas_mobile.jpg";
+import mealPhotos from "~/assets/tipid/recipe_mobile.jpg";
+import switchView from "~/assets/tipid/switch_view_mobile.jpg";
+import tabletPantry from "~/assets/tipid/pantry_ingredients.jpg";
+import tabletCalendar from "~/assets/tipid/calendar.jpg";
 
-const phone = { width: 473, height: 1024 };
+const phone = { width: 462, height: 1000 };
+const tablet = { width: 1000, height: 657 };
 
 /** @type {import("~/components/project-template/project-definition").ProjectDefinition} */
 export const tipidProject = {
@@ -17,7 +20,7 @@ export const tipidProject = {
     "grocery list from those plans, and compares prices recorded from receipts.",
   roles: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "Apollo GraphQL", "Android"],
   backgroundImage: nextGrocery,
-  backgroundOptions: { srcSet: `${nextGrocery} 473w`, width: 473, height: 1024, opacity: 0.8 },
+  backgroundOptions: { srcSet: `${nextGrocery} 462w`, width: 462, height: 1000, opacity: 0.8 },
   theme: { primary: "#8BD17C", secondary: "#2F7D4A" },
   imageViewer: true,
   sections: [
@@ -26,38 +29,38 @@ export const tipidProject = {
       imageOptions: phone, imageSizes: "(max-width: 768px) 90vw, 45vw",
       items: [
         { id: "pantry", stepNumber: 1, image: pantry, title: "Know the Pantry",
-          description: "Ingredients grouped by category with search, All, Expiring and " +
-            "Frozen filters, and expiry tracking. Tablets show a detail panel beside the list.",
-          alt: "Tipid pantry screen listing ingredients by category" },
+          description: "Ingredients grouped by category with search, All, Expiring and Frozen " +
+            "filters, with the days left shown for each item. Edit mode keeps the list current.",
+          alt: "Tipid pantry on a phone listing ingredients by category with days left" },
         { id: "plan", stepNumber: 2, image: calendar, title: "Plan the Meals",
-          description: "Day, Week and Month views with four meal slots per day. Swipe a " +
-            "planned meal to remove it, with undo.",
-          alt: "Tipid calendar showing planned meals across meal slots" },
+          description: "Day, Week and Month views with four meal slots a day: breakfast, lunch, " +
+            "snack and dinner. Swipe a planned meal to remove it, with undo.",
+          alt: "Tipid day calendar on a phone with four meal slots" },
         { id: "shop", stepNumber: 3, image: nextGrocery, title: "Buy Only What Is Missing",
-          description: "Next grocery subtracts the pantry and grocery list from planned " +
-            "meals, then estimates the trip by store for one list or the whole week.",
-          alt: "Tipid Next grocery screen with items to buy and a store estimate" },
+          description: "Pick meals from a photo gallery and set servings. Next grocery subtracts " +
+            "the pantry and grocery list, then estimates the trip by store, for a list or a week.",
+          alt: "Tipid Next grocery on a phone with chosen meals and a trip estimate" },
       ],
     },
     {
-      id: "household-tools", type: "features", layout: "alternating", delays: [0.2, 0.4, 0.6],
+      id: "phone-tools", type: "features", layout: "alternating", delays: [0.2, 0.4, 0.6],
       heading: "Connected Household Tools",
       description: "Recipes drive plans, plans drive the grocery list, and receipts feed " +
-        "the prices used for every estimate.",
+        "the prices behind every estimate. All of it works on a phone, offline.",
       imageOptions: phone, imageSizes: "(max-width: 768px) 85vw, 40vw",
       items: [
-        { id: "meal-ideas", featureNumber: 4, image: recipe, title: "Meal Ideas and Recipes",
-          description: "Recipes stored in Room with favorites, ratings, archive and delete. " +
-            "Missing ingredients can be swiped to mark as available, with quantity and price.",
-          alt: "Tipid recipe screen with ingredients" },
-        { id: "store-prices", featureNumber: 5, image: storePrices, title: "Store Prices",
-          description: "Capture or import receipts, browse purchase history, and compare " +
-            "recorded prices by product and store in Philippine pesos.",
-          alt: "Tipid store prices screen comparing recorded prices" },
-        { id: "household", featureNumber: 6, image: household, title: "Profile and Household",
-          description: "Cooking stats, a weekly food budget, reminders, and a local " +
-            "household saved on the device.",
-          alt: "Tipid profile screen with cooking stats and household" },
+        { id: "meal-ideas", featureNumber: 4, image: mealIdeas, title: "Cook From What You Have",
+          description: "Recommendations use pantry quantity, compatible units, freshness and " +
+            "recorded prices, with an Almost There list for meals one or two items short.",
+          alt: "Tipid Meal ideas on a phone with Ask AI, Paste and New recipe actions" },
+        { id: "meal-photos", featureNumber: 5, image: mealPhotos, title: "Meal Photos, Offline",
+          description: "Long-press a meal to open its gallery. Add photos, paste an image, set a " +
+            "cover, caption and reorder. Photos stay on the device, even offline.",
+          alt: "Tipid meal photo gallery on a phone with a cover photo" },
+        { id: "switch-view", featureNumber: 6, image: switchView, title: "Switch Views Fast",
+          description: "A bottom sheet lists the six Discover views, from Dashboard and Cook " +
+            "today to Meal ideas, Store prices and Next grocery, and marks the current one.",
+          alt: "Tipid Switch view sheet on a phone listing the Discover views" },
       ],
     },
     {
@@ -71,8 +74,8 @@ export const tipidProject = {
       ],
       imageOffsets: [7, -7], imageOptions: phone, imageSizes: "(max-width: 768px) 82vw, 36vw",
       images: [
-        { src: pantry, alt: "Tipid pantry list stored locally" },
-        { src: calendar, alt: "Tipid meal calendar available offline" },
+        { src: mealPhotos, alt: "Tipid meal photo saved on the device, available offline" },
+        { src: pantry, alt: "Tipid pantry list stored locally in Room" },
       ],
     },
     {
@@ -81,6 +84,28 @@ export const tipidProject = {
         "Ask AI copies a prompt built from the pantry and saved meals. The JSON reply from " +
           "any external AI is pasted back and previewed; nothing is saved until confirmed.",
         "Tipid itself does not call an AI service.",
+      ],
+    },
+    {
+      id: "receipts-household", type: "text", heading: "Receipts, Prices and Household",
+      paragraphs: [
+        "Capture or import receipts, browse purchase history, and swipe to remove non-food " +
+          "receipts or single items. Recorded prices are compared by product and store in pesos.",
+        "The profile shows cooking stats, a weekly food budget and reminders, plus a local " +
+          "household saved on the device.",
+      ],
+    },
+    {
+      id: "tablet-layouts", type: "image-text", heading: "Purpose-Built for Landscape Tablets",
+      paragraphs: [
+        "Tablets get their own layouts instead of a stretched phone screen. The pantry " +
+          "spreads categories across columns, the calendar pairs a month grid with the " +
+          "day plan, and a detail panel opens beside the list.",
+      ],
+      imageOffsets: [6, -6], imageOptions: tablet, imageSizes: "(max-width: 696px) 88vw, 41vw",
+      images: [
+        { src: tabletPantry, alt: "Tipid pantry on a landscape tablet in three columns" },
+        { src: tabletCalendar, alt: "Tipid calendar on a landscape tablet with a month grid" },
       ],
     },
     {
