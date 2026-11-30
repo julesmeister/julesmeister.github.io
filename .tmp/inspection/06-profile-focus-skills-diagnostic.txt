@@ -1,0 +1,3614 @@
+PROFILE CURRENT FOCUS AND TECHNOLOGIES DIAGNOSTIC
+Generated: 2026-11-30 16:51:01
+Root: C:\Users\jules.leslie.s.lee\Documents\julesmeister.github.io
+
+=== 1. TARGET FILE INDEX ===
+[01] EXISTS  app\routes\home\profile.jsx
+[02] EXISTS  app\routes\home\profile.module.css
+[03] EXISTS  app\routes\home\tickets-skills.jsx
+[04] EXISTS  app\routes\home\tickets-skills.module.css
+[05] EXISTS  app\routes\home\intro.jsx
+[06] EXISTS  app\routes\home\home.jsx
+[07] EXISTS  app\config.json
+[08] EXISTS  app\components\tech-icon\tech-icons.js
+[09] EXISTS  app\components\tech-icon\tech-icon.jsx
+[10] EXISTS  app\layouts\project\project.jsx
+[11] EXISTS  app\routes\certificates\certificates.jsx
+[12] EXISTS  app\routes\home\project-grid.jsx
+[13] EXISTS  app\routes\home\project-stacking.jsx
+[14] EXISTS  app\routes\projects.orbitandchill\orbitandchill.jsx
+[15] EXISTS  app\routes\uses\uses.jsx
+
+=== 2. WHERE THE FOCUS LABEL AND SKILL LISTS APPEAR (first 80) ===
+app\layouts\project\project.jsx:149: aria-label="Project technologies"
+app\routes\certificates\certificates.jsx:23: description: 'Course certificates in software development and creative tools',
+app\routes\certificates\certificates.jsx:141: description="Course certificates documenting structured learning in software development and creative tools."
+app\routes\certificates\certificates.jsx:149: A selection of learning across software development, data, and creative tools.
+app\routes\certificates\certificates.jsx:179: I focus on technologies and skills that complement my existing
+app\routes\home\home.jsx:223: description={`${certificatesData.length} course entries across software development and creative tools.`}
+app\routes\home\home.jsx:248: eyebrow="[Tools / setup]"
+app\routes\home\home.jsx:250: description="The hardware and everyday tools behind my work."
+app\routes\home\profile.jsx:25: const coreSkills = [
+app\routes\home\profile.jsx:38: const creativeTools = [
+app\routes\home\profile.jsx:111: const renderSkills = clone => (
+app\routes\home\profile.jsx:131: {label === 'Creative and workflow tools'
+app\routes\home\profile.jsx:195: Since high school, I've been tinkering on web tools and discovered how
+app\routes\home\profile.jsx:302: [CORE SKILLS / TOOLS]
+app\routes\home\profile.jsx:310: Technologies and tools
+app\routes\home\profile.jsx:313: <div className={styles.skillGroups}>
+app\routes\home\profile.jsx:321: label="Creative and workflow tools"
+app\routes\home\profile.jsx:322: skills={creativeTools}
+app\routes\home\profile.jsx:337: [CURRENT FOCUS / SOFTWARE ENGINEERING]
+app\routes\home\project-grid.jsx:79: <ul className={styles.cardTech} aria-label="Technologies used">
+app\routes\home\project-grid.jsx:80: {project.technologies.map(technology => (
+app\routes\home\project-stacking.jsx:84: {project.technologies.slice(0, 4).map((tech, i) => (
+app\routes\home\tickets-skills.jsx:60: const skills = [
+app\routes\home\tickets-skills.jsx:78: export const TicketsSkills = () => {
+app\routes\projects.orbitandchill\orbitandchill.jsx:47: createTimelineStep(1, photo7, 'Explore Tools', 'Start with our free natal chart calculator and comprehensive astrology toolkit. Access powerful features designed for both beginners and experienced practitioners.'),
+app\routes\projects.orbitandchill\orbitandchill.jsx:125: Orbit and Chill combines precise astronomical calculations with modern web technologies to deliver a comprehensive astrology platform. The application features free natal chart generation using the astronomy-engine library, providing ±1 arcminute precision for professional-grade accuracy.
+app\routes\uses\uses.jsx:41: description="A somewhat comprehensive list of tools, apps, hardware, and more that I use on a daily basis to design and code things."
+app\routes\uses\uses.jsx:64: projects. I then use AI-powered tools to help me
+
+=== 3. FILE CONTENTS (first 600 lines each) ===
+
+------------------------------------------------------------
+FILE 01: app\routes\home\profile.jsx
+------------------------------------------------------------
+0001: /* eslint-disable react/no-unescaped-entities */
+0002: import { Button } from '~/components/button';
+0003: import { HomeCardGlow } from '~/components/home-card-glow';
+0004: import { DecoderText } from '~/components/decoder-text';
+0005: import { Heading } from '~/components/heading';
+0006: import { Section } from '~/components/section';
+0007: import { Text } from '~/components/text';
+0008: import { Transition } from '~/components/transition';
+0009: import { ProfilePortrait } from './profile-portrait';
+0010: import awsIcon from '~/assets/aws.png';
+0011: import config from '~/config.json';
+0012: import {
+0013:   siAngular,
+0014:   siDavinciresolve,
+0015:   siFlutter,
+0016:   siJetpackcompose,
+0017:   siKotlin,
+0018:   siReact,
+0019:   siRubyonrails,
+0020:   siSpringboot,
+0021:   siSwift,
+0022: } from 'simple-icons';
+0023: import styles from './profile.module.css';
+0024: 
+0025: const coreSkills = [
+0026:   'ReactJS',
+0027:   'Jetpack Compose',
+0028:   'Kotlin',
+0029:   'Flutter',
+0030:   'Angular',
+0031:   'Java Spring Boot',
+0032:   'Basic SQL',
+0033:   'AWS',
+0034:   'Ruby on Rails',
+0035:   'Swift',
+0036: ];
+0037: 
+0038: const creativeTools = [
+0039:   'Adobe Premiere Pro',
+0040:   'Adobe After Effects',
+0041:   'DaVinci Resolve',
+0042:   'Vibe Coding',
+0043: ];
+0044: 
+0045: const skillIcons = {
+0046:   ReactJS: siReact,
+0047:   'Jetpack Compose': siJetpackcompose,
+0048:   Kotlin: siKotlin,
+0049:   Flutter: siFlutter,
+0050:   Angular: siAngular,
+0051:   'Java Spring Boot': siSpringboot,
+0052:   'Ruby on Rails': siRubyonrails,
+0053:   Swift: siSwift,
+0054:   'DaVinci Resolve': siDavinciresolve,
+0055: };
+0056: 
+0057: const skillImages = {
+0058:   AWS: awsIcon,
+0059: };
+0060: 
+0061: const fallbackSkillIcons = {
+0062:   'Basic SQL':
+0063:     'M12 3c-4.4 0-8 1.34-8 3v12c0 1.66 3.6 3 8 3s8-1.34 8-3V6c0-1.66-3.6-3-8-3zm0 2c3.87 0 6 .94 6 1s-2.13 1-6 1-6-.94-6-1 2.13-1 6-1zm-6 4c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1V9zm0 5c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1v-2z',
+0064: 
+0065:   'Adobe Premiere Pro':
+0066:     'M4 3h16v18H4V3zm2 2v4h3.5a2 2 0 0 0 0-4H6zm2 1.5h1.5v1H8v-1zM6 11h12v2H6v-2zm0 4h8v2H6v-2z',
+0067: 
+0068:   'Adobe After Effects':
+0069:     'M4 3h16v18H4V3zm2 2v4h3.5a2 2 0 0 0 0-4H6zm2 1.5h1.5v1H8v-1zM6 11h12v2H6v-2zm0 4h8v2H6v-2z',
+0070: 
+0071:   'Vibe Coding':
+0072:     'M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z',
+0073: };
+0074: 
+0075: const SkillIcon = ({ skill }) => {
+0076:   const image = skillImages[skill];
+0077: 
+0078:   if (image) {
+0079:     return (
+0080:       <img
+0081:         className={styles.skillIcon}
+0082:         src={image}
+0083:         alt=""
+0084:         aria-hidden="true"
+0085:       />
+0086:     );
+0087:   }
+0088: 
+0089:   const icon = skillIcons[skill];
+0090:   const path = icon?.path || fallbackSkillIcons[skill];
+0091: 
+0092:   if (!path) {
+0093:     return null;
+0094:   }
+0095: 
+0096:   return (
+0097:     <svg
+0098:       className={styles.skillIcon}
+0099:       viewBox="0 0 24 24"
+0100:       aria-hidden="true"
+0101:     >
+0102:       <path
+0103:         d={path}
+0104:         fill={icon ? `#${icon.hex}` : 'currentColor'}
+0105:       />
+0106:     </svg>
+0107:   );
+0108: };
+0109: 
+0110: const SkillMarquee = ({ label, skills, direction }) => {
+0111:   const renderSkills = clone => (
+0112:     <ul
+0113:       className={styles.skillMarqueeList}
+0114:       aria-hidden={clone || undefined}
+0115:     >
+0116:       {skills.map((skill, index) => (
+0117:         <li
+0118:           className={styles.skillMarqueeItem}
+0119:           key={`${clone ? 'clone-' : ''}${skill}-${index}`}
+0120:         >
+0121:           <SkillIcon skill={skill} />
+0122:           {skill}
+0123:         </li>
+0124:       ))}
+0125:     </ul>
+0126:   );
+0127: 
+0128:   return (
+0129:     <div className={styles.skillMarqueeGroup}>
+0130:       <p className={styles.skillGroupLabel}>
+0131:         {label === 'Creative and workflow tools'
+0132:           ? `[${label}]`
+0133:           : label}
+0134:       </p>
+0135: 
+0136:       <div
+0137:         className={styles.skillMarqueeViewport}
+0138:         role="group"
+0139:         aria-label={label}
+0140:       >
+0141:         <div
+0142:           className={`${styles.skillMarqueeTrack} ${styles[direction]}`}
+0143:         >
+0144:           {renderSkills(false)}
+0145:           {renderSkills(true)}
+0146:         </div>
+0147:       </div>
+0148:     </div>
+0149:   );
+0150: };
+0151: 
+0152: const ProfileText = ({ visible, titleId }) => (
+0153:   <>
+0154:     <Heading
+0155:       className={styles.title}
+0156:       data-visible={visible}
+0157:       level={3}
+0158:       id={titleId}
+0159:     >
+0160:       <DecoderText
+0161:         text="Why I build"
+0162:         start={visible}
+0163:         delay={500}
+0164:       />
+0165:     </Heading>
+0166: 
+0167:     <dl className={styles.facts}>
+0168:       <div>
+0169:         <dt>Name</dt>
+0170:         <dd>Jules Leslie Lee</dd>
+0171:       </div>
+0172: 
+0173:       <div>
+0174:         <dt>Role</dt>
+0175:         <dd>Android Developer</dd>
+0176:       </div>
+0177: 
+0178:       <div>
+0179:         <dt>Location</dt>
+0180:         <dd>Pasay City, Philippines</dd>
+0181:       </div>
+0182: 
+0183:       <div>
+0184:         <dt>Education</dt>
+0185:         <dd>BS Computer Science</dd>
+0186:       </div>
+0187:     </dl>
+0188: 
+0189:     <Text
+0190:       className={styles.description}
+0191:       data-visible={visible}
+0192:       size="l"
+0193:       as="p"
+0194:     >
+0195:       Since high school, I've been tinkering on web tools and discovered how
+0196:       much I love development. PHP was the only popular language at the time.
+0197:       I've since enjoyed building using other languages and frameworks. Lotel
+0198:       is the project I'm proudest of, and Kotlin mobile development is a
+0199:       favorite.
+0200:     </Text>
+0201: 
+0202:     <Text
+0203:       className={styles.description}
+0204:       data-visible={visible}
+0205:       size="l"
+0206:       as="p"
+0207:     >
+0208:       I'm currently training at Accenture in Angular and Java Spring Boot,
+0209:       strengthening my fundamentals and broadening my perspective through the
+0210:       collaborative, systems-minded reality of corporate software development.
+0211:     </Text>
+0212: 
+0213:     <Text
+0214:       className={styles.description}
+0215:       data-visible={visible}
+0216:       size="l"
+0217:       as="p"
+0218:     >
+0219:       I'm curious about AI and automation, and hope to freelance one day.
+0220:       Outside development, I enjoy skating and exploring astrology.
+0221:     </Text>
+0222:   </>
+0223: );
+0224: 
+0225: export const Profile = ({ id, sectionRef }) => {
+0226:   const titleId = `${id}-title`;
+0227: 
+0228:   return (
+0229:     <Section
+0230:       className={styles.profile}
+0231:       as="section"
+0232:       id={id}
+0233:       ref={sectionRef}
+0234:       aria-labelledby={titleId}
+0235:       tabIndex={-1}
+0236:     >
+0237:       <Transition in={true} timeout={0}>
+0238:         {({ visible, nodeRef }) => (
+0239:           <div className={styles.inner} ref={nodeRef}>
+0240:             <header className={styles.sectionHeading}>
+0241:               <p className={styles.sectionLabel}>
+0242:                 [PROFILE / 01]
+0243:               </p>
+0244: 
+0245:               <Heading level={2} as="h2" id={titleId}>
+0246:                 About
+0247:               </Heading>
+0248:             </header>
+0249: 
+0250:             <div className={styles.content}>
+0251:               <figure
+0252:                 className={styles.portraitCard}
+0253:                 data-home-magic-card
+0254:               >
+0255:                 <ProfilePortrait />
+0256: 
+0257:                 <figcaption>
+0258:                   <span>01 / PROFILE</span>
+0259:                   <span>{config.name}</span>
+0260:                 </figcaption>
+0261: 
+0262:                 <HomeCardGlow />
+0263:               </figure>
+0264: 
+0265:               <article
+0266:                 className={styles.profileCard}
+0267:                 data-cut-corner="top-right"
+0268:                 data-home-magic-card
+0269:               >
+0270:                 <HomeCardGlow />
+0271: 
+0272:                 <p className={styles.cardLabel}>
+0273:                   [ABOUT.LOG]
+0274:                 </p>
+0275: 
+0276:                 <ProfileText
+0277:                   visible={visible}
+0278:                   titleId={`${id}-bio-title`}
+0279:                 />
+0280: 
+0281:                 <Button
+0282:                   secondary
+0283:                   className={styles.button}
+0284:                   data-visible={visible}
+0285:                   href="/contact"
+0286:                   icon="send"
+0287:                 >
+0288:                   Send me a message
+0289:                 </Button>
+0290:               </article>
+0291: 
+0292:               <div className={styles.skillsLayout}>
+0293:                 <section
+0294:                   className={styles.skillsCard}
+0295:                   data-home-magic-card
+0296:                   data-home-magic-border-only
+0297:                   aria-labelledby={`${id}-skills-title`}
+0298:                 >
+0299:                   <HomeCardGlow />
+0300: 
+0301:                   <p className={styles.cardLabel}>
+0302:                     [CORE SKILLS / TOOLS]
+0303:                   </p>
+0304: 
+0305:                   <Heading
+0306:                     level={4}
+0307:                     as="h3"
+0308:                     id={`${id}-skills-title`}
+0309:                   >
+0310:                     Technologies and tools
+0311:                   </Heading>
+0312: 
+0313:                   <div className={styles.skillGroups}>
+0314:                     <SkillMarquee
+0315:                       label="Programming"
+0316:                       skills={coreSkills}
+0317:                       direction="skillMarqueeTrackReverse"
+0318:                     />
+0319: 
+0320:                     <SkillMarquee
+0321:                       label="Creative and workflow tools"
+0322:                       skills={creativeTools}
+0323:                       direction="skillMarqueeTrackForward"
+0324:                     />
+0325:                   </div>
+0326:                 </section>
+0327: 
+0328:                 <aside
+0329:                   className={styles.focusCard}
+0330:                   data-home-magic-card
+0331:                   data-home-magic-border-only
+0332:                   aria-labelledby={`${id}-focus-title`}
+0333:                 >
+0334:                   <HomeCardGlow />
+0335: 
+0336:                   <p className={styles.cardLabel}>
+0337:                     [CURRENT FOCUS / SOFTWARE ENGINEERING]
+0338:                   </p>
+0339: 
+0340:                   <Heading
+0341:                     level={4}
+0342:                     as="h3"
+0343:                     id={`${id}-focus-title`}
+0344:                   >
+0345:                     Building practical applications
+0346:                   </Heading>
+0347: 
+0348:                   <ul className={styles.focusList}>
+0349:                     <li>Angular and TypeScript</li>
+0350:                     <li>Java Spring Boot</li>
+0351:                     <li>Kotlin and Jetpack Compose</li>
+0352:                     <li>Room and offline-first architecture</li>
+0353:                     <li>WorkManager background synchronization</li>
+0354:                     <li>AWS Lambda and DynamoDB</li>
+0355:                     <li>Amazon Cognito authentication</li>
+0356:                     <li>AI-backed application architecture</li>
+0357:                   </ul>
+0358:                 </aside>
+0359:               </div>
+0360:             </div>
+0361:           </div>
+0362:         )}
+0363:       </Transition>
+0364:     </Section>
+0365:   );
+0366: };
+
+------------------------------------------------------------
+FILE 02: app\routes\home\profile.module.css
+------------------------------------------------------------
+0001: .profile {
+0002:   width: 100%;
+0003:   margin: 0;
+0004:   padding: clamp(4rem, 8vw, 7rem) var(--spaceOuter);
+0005:   display: flex;
+0006:   justify-content: center;
+0007:   border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0008: }
+0009: 
+0010: .inner {
+0011:   width: 100%;
+0012:   max-width: 1160px;
+0013:   margin: 0 auto;
+0014: }
+0015: 
+0016: .sectionHeading {
+0017:   margin-bottom: var(--spaceL);
+0018:   display: block;
+0019: 
+0020:   & h2 {
+0021:     margin: 0;
+0022:     color: var(--textTitle);
+0023:     font-family: var(--monoFontStack);
+0024:     font-size: var(--fontSizeH3);
+0025:   }
+0026: }
+0027: 
+0028: .sectionLabel,
+0029: .cardLabel {
+0030:   margin: 0 0 var(--spaceS);
+0031:   color: var(--textLight);
+0032:   font-size: var(--fontSizeBodyXS);
+0033: }
+0034: 
+0035: .content {
+0036:   display: grid;
+0037:   grid-template-columns: minmax(13.5rem, 0.7fr) minmax(0, 1.55fr);
+0038:   grid-template-areas: 'portrait profile' 'skills skills';
+0039:   align-items: stretch;
+0040:   gap: 10px;
+0041: }
+0042: 
+0043: .portraitCard,
+0044: .profileCard,
+0045: .skillsCard,
+0046: .focusCard {
+0047:   min-width: 0;
+0048:   border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0049:   background: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0050: }
+0051: 
+0052: .portraitCard {
+0053:   grid-area: portrait;
+0054:   overflow: hidden;
+0055:   margin: 0;
+0056:   display: flex;
+0057:   flex-direction: column;
+0058: }
+0059: 
+0060: .image {
+0061:   width: 100%;
+0062:   aspect-ratio: 4 / 5;
+0063:   position: relative;
+0064:   overflow: hidden;
+0065:   background: var(--backgroundLight);
+0066: 
+0067:   & :global(img) {
+0068:     width: 100%;
+0069:     height: 100%;
+0070:     object-fit: cover;
+0071:   }
+0072: 
+0073:   & > div,
+0074:   & > div > div {
+0075:     height: 100%;
+0076:   }
+0077: }
+0078: 
+0079: .portraitCard figcaption {
+0080:   min-height: 42px;
+0081:   padding: 0 var(--spaceM);
+0082:   display: flex;
+0083:   align-items: center;
+0084:   justify-content: space-between;
+0085:   gap: var(--spaceS);
+0086:   border-top: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0087:   color: var(--textLight);
+0088:   font-size: var(--fontSizeBodyXS);
+0089: }
+0090: 
+0091: .image > .portraitCanvas {
+0092:   position: absolute;
+0093:   top: 50%;
+0094:   left: 50%;
+0095:   width: var(--portrait-side, 100%);
+0096:   height: var(--portrait-side, 100%);
+0097:   transform: translate(-50%, -50%);
+0098: }
+0099: 
+0100: .image .portraitPose {
+0101:   position: absolute;
+0102:   inset: 0;
+0103:   z-index: 1;
+0104:   display: block;
+0105:   object-fit: fill;
+0106:   opacity: 0;
+0107:   pointer-events: none;
+0108:   transition: opacity 140ms ease-out;
+0109: 
+0110:   &[data-base='true'] {
+0111:     z-index: 0;
+0112:     opacity: 1;
+0113:   }
+0114: 
+0115:   &[data-active='true'] {
+0116:     opacity: 1;
+0117:   }
+0118: }
+0119: 
+0120: @media (--mediaReduceMotion) {
+0121:   .portraitPose {
+0122:     transition: none;
+0123:   }
+0124: }
+0125: 
+0126: .profileCard {
+0127:   --cut-border-color: color-mix(in lab, var(--text) 20%, transparent);
+0128:   --cut-fill-color: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0129: 
+0130:   grid-area: profile;
+0131:   padding: clamp(1rem, 2.5vw, 1.75rem);
+0132:   background: transparent;
+0133:   border: 0;
+0134: }
+0135: 
+0136: .title {
+0137:   margin: 0 0 var(--spaceM);
+0138:   color: var(--textTitle);
+0139:   font-family: var(--monoFontStack);
+0140:   font-size: var(--fontSizeH5);
+0141:   line-height: var(--lineHeightTitle);
+0142:   opacity: 0;
+0143:   transition: opacity var(--durationM) ease;
+0144: 
+0145:   &[data-visible='true'] {
+0146:     opacity: 1;
+0147:   }
+0148: }
+0149: 
+0150: .facts {
+0151:   display: grid;
+0152:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0153:   gap: var(--spaceS) var(--spaceL);
+0154:   margin: 0 0 var(--spaceL);
+0155:   padding: var(--spaceM) 0;
+0156:   border-block: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0157: 
+0158:   & div {
+0159:     min-width: 0;
+0160:     display: grid;
+0161:     grid-template-columns: max-content minmax(0, 1fr);
+0162:     align-items: baseline;
+0163:     gap: 0 var(--spaceS);
+0164:   }
+0165: 
+0166:   & dt {
+0167:     color: var(--textLight);
+0168:     font-size: var(--fontSizeBodyXS);
+0169:   }
+0170: 
+0171:   & dd {
+0172:     min-width: 0;
+0173:     color: var(--textTitle);
+0174:     font-size: var(--fontSizeBodyXS);
+0175:     overflow-wrap: anywhere;
+0176:   }
+0177: 
+0178:   @media (--mediaMobile) {
+0179:     grid-template-columns: minmax(0, 1fr);
+0180:   }
+0181: }
+0182: 
+0183: .description {
+0184:   margin: 0 0 var(--spaceM);
+0185:   color: var(--textBody);
+0186:   font-size: var(--fontSizeBodyS);
+0187:   line-height: var(--lineHeightBody);
+0188:   opacity: 0;
+0189:   transition: opacity var(--durationM) ease var(--durationXS);
+0190: 
+0191:   &[data-visible='true'] {
+0192:     opacity: 1;
+0193:   }
+0194: }
+0195: 
+0196: .button {
+0197:   margin-top: var(--spaceM);
+0198: }
+0199: 
+0200: .skillsLayout {
+0201:   grid-area: skills;
+0202:   display: grid;
+0203:   grid-template-columns: minmax(0, 2fr) minmax(12rem, 0.72fr);
+0204:   gap: 10px;
+0205: }
+0206: 
+0207: .skillsCard,
+0208: .focusCard {
+0209:   padding: clamp(1rem, 2.5vw, 1.5rem);
+0210: 
+0211:   & h3 {
+0212:     margin: 0 0 var(--spaceM);
+0213:     color: var(--textTitle);
+0214:     font-family: var(--monoFontStack);
+0215:     font-size: var(--fontSizeBodyM);
+0216:   }
+0217: }
+0218: 
+0219: .skillGroups {
+0220:   --skillMarqueeGap: 0.35rem;
+0221: 
+0222:   display: grid;
+0223:   grid-template-columns: minmax(0, 1fr);
+0224:   gap: 0.3rem;
+0225: 
+0226:   @media (--mediaTablet) {
+0227:     gap: 0.3rem;
+0228:   }
+0229: }
+0230: 
+0231: .skillGroupLabel {
+0232:   margin: 0 0 0.65rem;
+0233:   color: var(--textLight);
+0234:   font-size: var(--fontSizeBodyXS);
+0235:   letter-spacing: 0.08em;
+0236:   text-transform: uppercase;
+0237: }
+0238: 
+0239: .skillMarqueeGroup {
+0240:   min-width: 0;
+0241: }
+0242: 
+0243: .skillMarqueeViewport {
+0244:   position: relative;
+0245:   width: 100%;
+0246:   min-width: 0;
+0247:   overflow: hidden;
+0248:   border-block: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0249:   background: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0250:   contain: layout paint;
+0251: }
+0252: 
+0253: .skillMarqueeTrack {
+0254:   width: max-content;
+0255:   min-width: max-content;
+0256:   display: flex;
+0257:   flex-wrap: nowrap;
+0258:   align-items: stretch;
+0259:   gap: 0;
+0260:   margin: 0;
+0261:   animation-fill-mode: both;
+0262:   will-change: transform;
+0263: }
+0264: 
+0265: .skillMarqueeTrackReverse {
+0266:   animation: 88s linear infinite skillMarqueeLoop;
+0267: }
+0268: 
+0269: .skillMarqueeTrackForward {
+0270:   animation: 112s linear infinite reverse skillMarqueeLoop;
+0271: }
+0272: 
+0273: .skillMarqueeList {
+0274:   width: max-content;
+0275:   min-width: max-content;
+0276:   flex: none;
+0277:   display: flex;
+0278:   flex-wrap: nowrap;
+0279:   gap: var(--skillMarqueeGap);
+0280:   margin: 0;
+0281:   padding: 0.25rem 0;
+0282:   list-style: none;
+0283: 
+0284:   & li {
+0285:     min-height: 2.35rem;
+0286:     flex: none;
+0287:     display: inline-flex;
+0288:     align-items: center;
+0289:     gap: 0.45rem;
+0290:     padding: 0.35rem 0.55rem;
+0291:     border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0292:     border-radius: 4px;
+0293:     background: var(--backgroundLight);
+0294:     color: var(--textTitle);
+0295:     font-size: var(--fontSizeBodyXS);
+0296:     white-space: nowrap;
+0297:   }
+0298: }
+0299: 
+0300: .skillIcon {
+0301:   width: 16px;
+0302:   height: 16px;
+0303:   flex: 0 0 16px;
+0304: }
+0305: 
+0306: @keyframes skillMarqueeLoop {
+0307:   from {
+0308:     transform: translateX(0);
+0309:   }
+0310: 
+0311:   to {
+0312:     transform: translateX(-50%);
+0313:   }
+0314: }
+0315: 
+0316: @media (--mediaReduceMotion) {
+0317:   .skillMarqueeViewport {
+0318:     overflow-x: auto;
+0319:   }
+0320: 
+0321:   .skillMarqueeTrack {
+0322:     animation: none;
+0323:     transform: none;
+0324:     will-change: auto;
+0325:   }
+0326: }
+0327: 
+0328: .focusList {
+0329:   display: flex;
+0330:   flex-wrap: wrap;
+0331:   gap: 5px;
+0332:   margin: 0;
+0333:   padding: 0;
+0334:   list-style: none;
+0335: 
+0336:   & li {
+0337:     padding: 5px 7px;
+0338:     border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0339:     color: var(--textBody);
+0340:     font-size: var(--fontSizeBodyXS);
+0341:   }
+0342: }
+0343: 
+0344: @media (--mediaTablet) {
+0345:   .content {
+0346:     grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.35fr);
+0347:   }
+0348: 
+0349:   .skillsLayout {
+0350:     grid-template-columns: minmax(0, 1.6fr) minmax(11rem, 0.8fr);
+0351:   }
+0352: 
+0353: }
+0354: 
+0355: @media (--mediaMobile) {
+0356:   .profile {
+0357:     padding-block: var(--space4XL);
+0358:   }
+0359: 
+0360:   .content {
+0361:     grid-template-columns: minmax(0, 1fr);
+0362:     grid-template-areas: 'portrait' 'profile' 'skills';
+0363:   }
+0364: 
+0365:   .portraitCard {
+0366:     max-width: 420px;
+0367:   }
+0368: 
+0369:   .image {
+0370:     aspect-ratio: 4 / 3;
+0371:   }
+0372: 
+0373:   .skillsLayout {
+0374:     grid-template-columns: minmax(0, 1fr);
+0375:   }
+0376: 
+0377:   .skillList {
+0378:     grid-template-columns: repeat(2, minmax(0, 1fr));
+0379:   }
+0380: }
+0381: 
+
+------------------------------------------------------------
+FILE 03: app\routes\home\tickets-skills.jsx
+------------------------------------------------------------
+0001: import React, { useRef, useEffect } from 'react';
+0002: import { useTheme } from '~/components/theme-provider';
+0003: import { Transition } from '~/components/transition';
+0004: import { useReducedMotion, useSpring } from 'framer-motion';
+0005: import { useInViewport, useWindowSize } from '~/hooks';
+0006: import { throttle } from '~/utils/throttle';
+0007: import { media } from '~/utils/style';
+0008: import styles from './tickets-skills.module.css';
+0009: 
+0010: const springConfig = {
+0011:   stiffness: 30,
+0012:   damping: 20,
+0013:   mass: 2,
+0014: };
+0015: 
+0016: const PARTICLE_COUNT = 150; // Significantly increased particle count
+0017: const PARTICLE_SPEED = 0.2; // Slowed down for smoother movement
+0018: const CONNECTION_DISTANCE = 200; // Increased connection distance
+0019: const TICKET_CONNECTION_DISTANCE = 250; // Increased ticket connection distance
+0020: 
+0021: class Particle {
+0022:   constructor(x, y, radius, color, isTicketParticle = false) {
+0023:     this.x = x;
+0024:     this.y = y;
+0025:     this.radius = radius;
+0026:     this.color = color;
+0027:     this.baseX = x;
+0028:     this.baseY = y;
+0029:     this.density = (Math.random() * 30) + 1;
+0030:     this.angle = Math.random() * 360;
+0031:     this.speed = PARTICLE_SPEED;
+0032:     this.isTicketParticle = isTicketParticle;
+0033:   }
+0034: 
+0035:   draw(context) {
+0036:     context.beginPath();
+0037:     context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+0038:     context.fillStyle = this.color;
+0039:     context.fill();
+0040:   }
+0041: 
+0042:   update(time, rotationX = 0, rotationY = 0) {
+0043:     this.angle += this.speed;
+0044:     const radian = (this.angle * Math.PI) / 180;
+0045:     
+0046:     // Base orbital movement
+0047:     const orbitX = Math.cos(radian + time) * 30;
+0048:     const orbitY = Math.sin(radian + time) * 30;
+0049:     
+0050:     // Add rotation influence
+0051:     const rotationInfluenceX = rotationY * 50; // Using rotationY for X movement
+0052:     const rotationInfluenceY = rotationX * 50; // Using rotationX for Y movement
+0053:     
+0054:     // Combine movements
+0055:     this.x = this.baseX + orbitX + rotationInfluenceX;
+0056:     this.y = this.baseY + orbitY + rotationInfluenceY;
+0057:   }
+0058: }
+0059: 
+0060: const skills = [
+0061:   'React',
+0062:   'LWC',
+0063:   'Supabase',
+0064:   'Salesforce',
+0065:   'Next.js',
+0066:   'Flutterflow',
+0067: ];
+0068: 
+0069: const colors = [
+0070:   '#dc143c', // Crimson
+0071:   '#4169e1', // Royal Blue
+0072:   '#32cd32', // Lime Green
+0073:   '#ffa500', // Orange
+0074:   '#9370db', // Medium Purple
+0075:   '#20b2aa', // Light Sea Green
+0076: ];
+0077: 
+0078: export const TicketsSkills = () => {
+0079:   const { theme } = useTheme();
+0080:   const start = useRef(Date.now());
+0081:   const canvasRef = useRef();
+0082:   const containerRef = useRef();
+0083:   const particlesRef = useRef([]);
+0084:   const reduceMotion = useReducedMotion();
+0085:   const isInViewport = useInViewport(containerRef);
+0086:   const windowSize = useWindowSize();
+0087:   const rotationX = useSpring(0, springConfig);
+0088:   const rotationY = useSpring(0, springConfig);
+0089: 
+0090:   useEffect(() => {
+0091:     const { width, height } = windowSize;
+0092:     const centerX = width * 0.7;
+0093:     const centerY = height * 0.3;
+0094:     const particles = [];
+0095: 
+0096:     // Create more background particles
+0097:     for (let i = 0; i < PARTICLE_COUNT * 0.7; i++) {
+0098:       const x = Math.random() * width;
+0099:       const y = Math.random() * height;
+0100:       const radius = Math.random() * 1.5 + 0.5; // Smaller particles
+0101:       const color = theme === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)';
+0102:       particles.push(new Particle(x, y, radius, color, false));
+0103:     }
+0104: 
+0105:     // Create more particles concentrated around the center
+0106:     for (let i = 0; i < PARTICLE_COUNT * 0.3; i++) {
+0107:       const angle = Math.random() * Math.PI * 2;
+0108:       const distance = Math.random() * 300 + 50; // Wider spread
+0109:       const x = centerX + Math.cos(angle) * distance;
+0110:       const y = centerY + Math.sin(angle) * distance;
+0111:       const radius = Math.random() * 1.5 + 1;
+0112:       const color = theme === 'light' ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.15)';
+0113:       particles.push(new Particle(x, y, radius, color, true));
+0114:     }
+0115: 
+0116:     particlesRef.current = particles;
+0117:   }, [windowSize, theme]);
+0118: 
+0119:   const drawParticles = (context, time, ticketPositions) => {
+0120:     const particles = particlesRef.current;
+0121: 
+0122:     // Update and draw particles with rotation values
+0123:     particles.forEach(particle => {
+0124:       particle.update(time, rotationX.get(), rotationY.get());
+0125:       particle.draw(context);
+0126:     });
+0127: 
+0128:     // Create a gradient for connections
+0129:     const createGradient = (x1, y1, x2, y2, opacity) => {
+0130:       const gradient = context.createLinearGradient(x1, y1, x2, y2);
+0131:       const color = theme === 'light' ? '0,0,0' : '255,255,255';
+0132:       gradient.addColorStop(0, `rgba(${color},${opacity})`);
+0133:       gradient.addColorStop(1, `rgba(${color},${opacity * 0.5})`);
+0134:       return gradient;
+0135:     };
+0136: 
+0137:     // Draw connections between particles with gradient
+0138:     particles.forEach((particle1, i) => {
+0139:       particles.slice(i + 1).forEach(particle2 => {
+0140:         const dx = particle1.x - particle2.x;
+0141:         const dy = particle1.y - particle2.y;
+0142:         const distance = Math.sqrt(dx * dx + dy * dy);
+0143: 
+0144:         if (distance < CONNECTION_DISTANCE) {
+0145:           const opacity = particle1.isTicketParticle || particle2.isTicketParticle
+0146:             ? 0.2 * (1 - distance/CONNECTION_DISTANCE)
+0147:             : 0.08 * (1 - distance/CONNECTION_DISTANCE);
+0148: 
+0149:           context.beginPath();
+0150:           context.strokeStyle = createGradient(
+0151:             particle1.x, particle1.y,
+0152:             particle2.x, particle2.y,
+0153:             opacity
+0154:           );
+0155:           context.lineWidth = particle1.isTicketParticle || particle2.isTicketParticle ? 1.2 : 0.8;
+0156:           context.moveTo(particle1.x, particle1.y);
+0157:           context.lineTo(particle2.x, particle2.y);
+0158:           context.stroke();
+0159:         }
+0160:       });
+0161: 
+0162:       // Connect particles to ticket positions with stronger connections
+0163:       ticketPositions.forEach(ticketPos => {
+0164:         const dx = particle1.x - ticketPos.x;
+0165:         const dy = particle1.y - ticketPos.y;
+0166:         const distance = Math.sqrt(dx * dx + dy * dy);
+0167: 
+0168:         if (distance < TICKET_CONNECTION_DISTANCE) {
+0169:           const opacity = 0.25 * (1 - distance/TICKET_CONNECTION_DISTANCE);
+0170:           
+0171:           context.beginPath();
+0172:           context.strokeStyle = createGradient(
+0173:             particle1.x, particle1.y,
+0174:             ticketPos.x, ticketPos.y,
+0175:             opacity
+0176:           );
+0177:           context.lineWidth = 1;
+0178:           context.moveTo(particle1.x, particle1.y);
+0179:           context.lineTo(ticketPos.x, ticketPos.y);
+0180:           context.stroke();
+0181:         }
+0182:       });
+0183:     });
+0184:   };
+0185: 
+0186:   const drawTicket = (x, y, text, color, rotation, scale = 1, zIndex = 0, ticketIndex) => {
+0187:     const context = canvasRef.current.getContext('2d');
+0188:     context.save();
+0189:     context.translate(x, y);
+0190:     context.rotate(rotation);
+0191:     context.scale(scale, scale);
+0192: 
+0193:     const ticketWidth = 200;
+0194:     const ticketHeight = 80;
+0195:     const stubWidth = 40;
+0196:     const cornerRadius = 10;
+0197:     const perforationOffset = 5;
+0198: 
+0199:     context.beginPath();
+0200:     context.moveTo(cornerRadius, 0);
+0201:     context.lineTo(ticketWidth - stubWidth - cornerRadius, 0);
+0202:     context.quadraticCurveTo(ticketWidth - stubWidth, 0, ticketWidth - stubWidth, cornerRadius);
+0203:     context.lineTo(ticketWidth - stubWidth, ticketHeight - cornerRadius);
+0204:     context.quadraticCurveTo(ticketWidth - stubWidth, ticketHeight, ticketWidth - stubWidth - cornerRadius, ticketHeight);
+0205:     context.lineTo(cornerRadius, ticketHeight);
+0206:     context.quadraticCurveTo(0, ticketHeight, 0, ticketHeight - cornerRadius);
+0207:     context.lineTo(0, cornerRadius);
+0208:     context.quadraticCurveTo(0, 0, cornerRadius, 0);
+0209:     context.fillStyle = color;
+0210:     context.globalAlpha = theme === 'light' ? 0.9 : 0.7;
+0211:     context.fill();
+0212: 
+0213:     context.setLineDash([5, 5]);
+0214:     context.beginPath();
+0215:     context.moveTo(cornerRadius + perforationOffset, perforationOffset);
+0216:     context.lineTo(ticketWidth - stubWidth - cornerRadius - perforationOffset, perforationOffset);
+0217:     context.quadraticCurveTo(ticketWidth - stubWidth - perforationOffset, perforationOffset, ticketWidth - stubWidth - perforationOffset, cornerRadius + perforationOffset);
+0218:     context.lineTo(ticketWidth - stubWidth - perforationOffset, ticketHeight - cornerRadius - perforationOffset);
+0219:     context.quadraticCurveTo(ticketWidth - stubWidth - perforationOffset, ticketHeight - perforationOffset, ticketWidth - stubWidth - cornerRadius - perforationOffset, ticketHeight - perforationOffset);
+0220:     context.lineTo(cornerRadius + perforationOffset, ticketHeight - perforationOffset);
+0221:     context.quadraticCurveTo(perforationOffset, ticketHeight - perforationOffset, perforationOffset, ticketHeight - cornerRadius - perforationOffset);
+0222:     context.lineTo(perforationOffset, cornerRadius + perforationOffset);
+0223:     context.quadraticCurveTo(perforationOffset, perforationOffset, cornerRadius + perforationOffset, perforationOffset);
+0224:     context.strokeStyle = theme === 'light' ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.3)';
+0225:     context.lineWidth = 2;
+0226:     context.stroke();
+0227:     context.setLineDash([]);
+0228: 
+0229:     context.beginPath();
+0230:     context.setLineDash([4, 4]);
+0231:     context.moveTo(ticketWidth - stubWidth, 0);
+0232:     context.lineTo(ticketWidth - stubWidth, ticketHeight);
+0233:     context.strokeStyle = theme === 'light' ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.3)';
+0234:     context.stroke();
+0235:     context.setLineDash([]);
+0236: 
+0237:     context.beginPath();
+0238:     context.moveTo(ticketWidth - stubWidth, 0);
+0239:     context.lineTo(ticketWidth - cornerRadius, 0);
+0240:     context.quadraticCurveTo(ticketWidth, 0, ticketWidth, cornerRadius);
+0241:     context.lineTo(ticketWidth, ticketHeight - cornerRadius);
+0242:     context.quadraticCurveTo(ticketWidth, ticketHeight, ticketWidth - cornerRadius, ticketHeight);
+0243:     context.lineTo(ticketWidth - stubWidth, ticketHeight);
+0244:     context.fillStyle = color;
+0245:     context.globalAlpha = theme === 'light' ? 0.9 : 0.7;
+0246:     context.fill();
+0247: 
+0248:     context.globalAlpha = 0.3;
+0249:     context.fillStyle = theme === 'light' ? '#000' : '#fff';
+0250:     context.font = 'bold 16px "SF Pro Display", system-ui';
+0251:     context.textAlign = 'center';
+0252:     context.textBaseline = 'middle';
+0253:     context.save();
+0254:     context.translate(ticketWidth - stubWidth / 2, ticketHeight / 2);
+0255:     context.rotate(-Math.PI / 2);
+0256:     context.fillText((ticketIndex + 1).toString().padStart(3, '0'), 0, 0);
+0257:     context.restore();
+0258: 
+0259:     context.setLineDash([5, 5]);
+0260:     context.beginPath();
+0261:     context.moveTo(ticketWidth - stubWidth + perforationOffset, perforationOffset);
+0262:     context.lineTo(ticketWidth - cornerRadius - perforationOffset, perforationOffset);
+0263:     context.quadraticCurveTo(ticketWidth - perforationOffset, perforationOffset, ticketWidth - perforationOffset, cornerRadius + perforationOffset);
+0264:     context.lineTo(ticketWidth - perforationOffset, ticketHeight - cornerRadius - perforationOffset);
+0265:     context.quadraticCurveTo(ticketWidth - perforationOffset, ticketHeight - perforationOffset, ticketWidth - cornerRadius - perforationOffset, ticketHeight - perforationOffset);
+0266:     context.lineTo(ticketWidth - stubWidth + perforationOffset, ticketHeight - perforationOffset);
+0267:     context.strokeStyle = theme === 'light' ? 'rgba(0,0,0,0.9)' : 'rgba(255,255,255,0.9)';
+0268:     context.lineWidth = 2;
+0269:     context.stroke();
+0270:     context.setLineDash([]);
+0271: 
+0272:     context.globalAlpha = 1;
+0273:     const maxWidth = ticketWidth - stubWidth - 20;
+0274:     let fontSize = 24;
+0275:     context.font = `bold ${fontSize}px "SF Pro Display", system-ui`;
+0276:     let textWidth = context.measureText(text).width;
+0277: 
+0278:     while (textWidth > maxWidth && fontSize > 10) {
+0279:       fontSize -= 1;
+0280:       context.font = `bold ${fontSize}px "SF Pro Display", system-ui`;
+0281:       textWidth = context.measureText(text).width;
+0282:     }
+0283: 
+0284:     const darkerColor = color.replace(/^#/, '');
+0285:     const r = parseInt(darkerColor.substr(0, 2), 16);
+0286:     const g = parseInt(darkerColor.substr(2, 2), 16);
+0287:     const b = parseInt(darkerColor.substr(4, 2), 16);
+0288:     const darkenFactor = 0.4;
+0289:     const darkR = Math.floor(r * darkenFactor);
+0290:     const darkG = Math.floor(g * darkenFactor);
+0291:     const darkB = Math.floor(b * darkenFactor);
+0292:     context.fillStyle = `rgb(${darkR}, ${darkG}, ${darkB})`;
+0293:     context.textAlign = 'center';
+0294:     context.textBaseline = 'middle';
+0295:     context.fillText(text, (ticketWidth - stubWidth) / 2, ticketHeight / 2);
+0296: 
+0297:     context.restore();
+0298:   };
+0299: 
+0300:   useEffect(() => {
+0301:     const canvas = canvasRef.current;
+0302:     const context = canvas.getContext('2d');
+0303:     const { width, height } = windowSize;
+0304:     const dpr = window.devicePixelRatio || 1;
+0305: 
+0306:     canvas.width = width * dpr;
+0307:     canvas.height = height * dpr;
+0308:     canvas.style.width = `${width}px`;
+0309:     canvas.style.height = `${height}px`;
+0310:     context.scale(dpr, dpr);
+0311: 
+0312:     return () => {
+0313:       context.clearRect(0, 0, width, height);
+0314:     };
+0315:   }, [windowSize]);
+0316: 
+0317:   useEffect(() => {
+0318:     const onMouseMove = throttle(event => {
+0319:       const position = {
+0320:         x: event.clientX / window.innerWidth,
+0321:         y: event.clientY / window.innerHeight,
+0322:       };
+0323: 
+0324:       rotationX.set(position.y / 2);
+0325:       rotationY.set(position.x / 2);
+0326:     }, 100);
+0327: 
+0328:     if (!reduceMotion && isInViewport) {
+0329:       window.addEventListener('mousemove', onMouseMove);
+0330:     }
+0331: 
+0332:     return () => {
+0333:       window.removeEventListener('mousemove', onMouseMove);
+0334:     };
+0335:   }, [isInViewport, reduceMotion, rotationX, rotationY]);
+0336: 
+0337:   let animation;
+0338: 
+0339:   const animate = () => {
+0340:     animation = requestAnimationFrame(animate);
+0341:     const context = canvasRef.current.getContext('2d');
+0342:     const { width, height } = canvasRef.current;
+0343: 
+0344:     context.clearRect(0, 0, width, height);
+0345: 
+0346:     const time = 0.00005 * (Date.now() - start.current);
+0347:     const ticketWidth = 200;
+0348:     const radius = (ticketWidth * skills.length) / (2 * Math.PI);
+0349:     const centerOffsetX = width * 0.7;
+0350:     const centerOffsetY = height * 0.3;
+0351: 
+0352:     const ticketPositions = [];
+0353: 
+0354:     // skills.forEach((skill, index) => {
+0355:     //   const baseAngle = (index / skills.length) * Math.PI * 2 + time;
+0356:     //   const x = centerOffsetX + Math.cos(baseAngle) * radius;
+0357:     //   const y = centerOffsetY + Math.sin(baseAngle) * radius;
+0358:       
+0359:     //   ticketPositions.push({ x, y });
+0360: 
+0361:     //   const tangentRotation = baseAngle + Math.PI / 2;
+0362:     //   const wobble = Math.sin(time * 2 + index * 0.5) * 0.1;
+0363:     //   const mouseRotation = Math.atan2(
+0364:     //     rotationY.get() * Math.PI,
+0365:     //     rotationX.get() * Math.PI
+0366:     //   ) * 0.1;
+0367:       
+0368:     //   const finalRotation = tangentRotation + wobble + mouseRotation;
+0369:     //   const scale = 0.8;
+0370: 
+0371:     //   drawTicket(
+0372:     //     x,
+0373:     //     y,
+0374:     //     skill,
+0375:     //     colors[index],
+0376:     //     finalRotation,
+0377:     //     scale,
+0378:     //     index,
+0379:     //     index
+0380:     //   );
+0381:     // });
+0382: 
+0383:     drawParticles(context, time, ticketPositions);
+0384:   };
+0385: 
+0386:   useEffect(() => {
+0387:     if (!reduceMotion && isInViewport) {
+0388:       animate();
+0389:     } else {
+0390:       const context = canvasRef.current.getContext('2d');
+0391:       const { width, height } = canvasRef.current;
+0392:       const baseX = width / 2;
+0393:       const baseY = height / 2;
+0394:       const clusterRadius = 100;
+0395: 
+0396:       // skills.forEach((skill, index) => {
+0397:       //   const randomAngle = Math.random() * Math.PI * 2;
+0398:       //   const randomDistance = Math.random() * (clusterRadius - 20) + 20;
+0399:       //   const randomRotation = (Math.random() - 0.5) * Math.PI;
+0400:         
+0401:       //   const x = baseX + Math.cos(randomAngle) * randomDistance;
+0402:       //   const y = baseY + Math.sin(randomAngle) * randomDistance;
+0403:         
+0404:       //   const randomScale = 0.6 + Math.random() * 0.4;
+0405:         
+0406:       //   drawTicket(x, y, skill, colors[index], randomRotation, randomScale, index, index);
+0407:       // });
+0408:     }
+0409: 
+0410:     return () => {
+0411:       cancelAnimationFrame(animation);
+0412:     };
+0413:   }, [isInViewport, reduceMotion, rotationX, rotationY, theme]);
+0414: 
+0415:   return (
+0416:     <Transition in timeout={3000} nodeRef={containerRef}>
+0417:       {({ visible, nodeRef }) => (
+0418:         <div ref={nodeRef} className={styles.container}>
+0419:           <canvas
+0420:             ref={canvasRef}
+0421:             className={styles.canvas}
+0422:             data-visible={visible}
+0423:             aria-hidden
+0424:           />
+0425:         </div>
+0426:       )}
+0427:     </Transition>
+0428:   );
+0429: };
+0430: 
+
+------------------------------------------------------------
+FILE 04: app\routes\home\tickets-skills.module.css
+------------------------------------------------------------
+0001: .canvas {
+0002:   position: absolute;
+0003:   width: 100vw;
+0004:   inset: 0;
+0005:   opacity: 0;
+0006:   transition-property: opacity;
+0007:   transition-duration: 3s;
+0008:   transition-timing-function: var(--bezierFastoutSlowin);
+0009: 
+0010:   &[data-visible='true'] {
+0011:     opacity: 1;
+0012:   }
+0013: }
+0014: 
+
+------------------------------------------------------------
+FILE 05: app\routes\home\intro.jsx
+------------------------------------------------------------
+0001: import TechText from '~/components/tech-text/TechText';
+0002: import { Heading } from '~/components/heading';
+0003: import { Section } from '~/components/section';
+0004: import { Link as RouterLink } from '@remix-run/react';
+0005: import { useReducedMotion } from 'framer-motion';
+0006: import config from '~/config.json';
+0007: import { SolarSystemBackground } from './solar-system-background';
+0008: import styles from './intro.module.css';
+0009: 
+0010: export function Intro({ id, sectionRef, ...rest }) {
+0011:   const titleId = `${id}-title`;
+0012:   const reduceMotion = useReducedMotion();
+0013: 
+0014:   const handleExploreProjects = event => {
+0015:     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+0016:       return;
+0017:     }
+0018: 
+0019:     const target = document.getElementById('projects') || document.getElementById('project-1');
+0020:     if (!target) return;
+0021: 
+0022:     event.preventDefault();
+0023:     target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+0024:   };
+0025: 
+0026:   return (
+0027:     <Section
+0028:       className={styles.intro}
+0029:       as="section"
+0030:       ref={sectionRef}
+0031:       id={id}
+0032:       aria-labelledby={titleId}
+0033:       tabIndex={-1}
+0034:       {...rest}
+0035:     >
+0036:       <SolarSystemBackground />
+0037:       <header className={styles.text}>
+0038:         <a
+0039:           className={styles.availability}
+0040:           href={`https://www.linkedin.com/in/${config.linkedin}`}
+0041:           target="_blank"
+0042:           rel="noopener noreferrer"
+0043:           aria-label={`Open ${config.name}'s LinkedIn profile`}
+0044:         >
+0045:           <span className={styles.availabilityBorder} aria-hidden="true">
+0046:             <span className={styles.availabilitySpinner} />
+0047:           </span>
+0048:           <span className={styles.availabilityContent}>
+0049:             <span className={styles.availabilityDot} aria-hidden="true" />
+0050:             <span>Available for Work</span>
+0051:           </span>
+0052:         </a>
+0053:         <h1 className={styles.name} id={titleId}>
+0054:   <TechText
+0055:     className={styles.techName}
+0056:     text={config.name}
+0057:     fontWeight={700}
+0058:     fontSize={120}
+0059:     letterSpacing={0.04}
+0060:     reveal="letter"
+0061:     dashLength={4}
+0062:     dashGap={2}
+0063:     specks={15}
+0064:     intro="none"
+0065:     clickKick
+0066:     guides={false}
+0067:     accentColor="currentColor"
+0068:     reach={160}
+0069:     softness={0.7}
+0070:     lineStyle="dashed"
+0071:     strokeWidth={1.5}
+0072:     speed={1}
+0073:     bounce={0.4}
+0074:     selection
+0075:     labels={false}
+0076:     color="currentColor"
+0077:     align="center"
+0078:     draggable
+0079:     sweep
+0080:   />
+0081: </h1>
+0082:         <Heading level={0} as="h2" className={styles.title}>
+0083:           {config.role}
+0084:         </Heading>
+0085:         <p className={styles.description}>
+0086:           I build Android products that turn complex ideas into useful experiences.
+0087:         </p>
+0088:         <div className={styles.actions}>
+0089:           <a
+0090:             className={styles.primaryAction}
+0091:             data-cut-corner="bottom-right"
+0092:             href="#projects"
+0093:             onClick={handleExploreProjects}
+0094:           >
+0095:             Explore projects <span aria-hidden="true">&#8595;</span>
+0096:           </a>
+0097:           <RouterLink className={styles.secondaryAction} to="/contact">
+0098:             Get in touch <span aria-hidden="true">&#8599;</span>
+0099:           </RouterLink>
+0100:         </div>
+0101:       </header>
+0102:     </Section>
+0103:   );
+0104: }
+0105: 
+
+------------------------------------------------------------
+FILE 06: app\routes\home\home.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { Icon } from '~/components/icon';
+0004: import { baseMeta } from '~/utils/meta';
+0005: import { Intro } from './intro';
+0006: import { Profile } from './profile';
+0007: import { ProjectSummary } from './project-summary';
+0008: import { ProjectGrid } from './project-grid';
+0009: import { ProjectStacking } from './project-stacking';
+0010: import { projectsData } from './projects-data';
+0011: import { useViewMode } from '~/contexts/view-context';
+0012: import { useHomePage } from '~/hooks/use-home-page';
+0013: import { Link as RouterLink } from '@remix-run/react';
+0014: import { useEffect, useRef, useState } from 'react';
+0015: import config from '~/config.json';
+0016: import { gearItems } from '~/utils/gear';
+0017: import { certificatesData } from '~/routes/certificates/certificates-data';
+0018: import styles from './home.module.css';
+0019: import projectCounterStyles from './project-counter.module.css';
+0020: 
+0021: // Prefetch draco decoader wasm
+0022: export const links = () => {
+0023:   return [
+0024:     {
+0025:       rel: 'prefetch',
+0026:       href: '/draco/draco_wasm_wrapper.js',
+0027:       as: 'script',
+0028:       type: 'text/javascript',
+0029:       importance: 'low',
+0030:     },
+0031:     {
+0032:       rel: 'prefetch',
+0033:       href: '/draco/draco_decoder.wasm',
+0034:       as: 'fetch',
+0035:       type: 'application/wasm',
+0036:       importance: 'low',
+0037:     },
+0038:   ];
+0039: };
+0040: 
+0041: export const meta = () => {
+0042:   return baseMeta({
+0043:     title: 'Developer + React',
+0044:     description: `${config.name} — Full-stack developer specializing in React, Flutter, React Native, and Salesforce. Explore my portfolio featuring modern web & mobile applications including Orbit and Chill (Next.js 15 astrology platform), Blueprint.js Flutter, and enterprise solutions. Expert in TypeScript, responsive design, and 3D web experiences.`,
+0045:   });
+0046: };
+0047: 
+0048: const ProjectCounter = ({ current, total, visible }) => (
+0049:   <div className={projectCounterStyles.counter} data-visible={visible}>
+0050:     Project {current}/{total}
+0051:   </div>
+0052: );
+0053: 
+0054: const SectionHeading = ({ id, eyebrow, title, description }) => (
+0055:   <header className={styles.sectionHeader}>
+0056:     <p className={styles.eyebrow}>{eyebrow}</p>
+0057:     <h2 id={id}>{title}</h2>
+0058:     {description && <p className={styles.sectionDescription}>{description}</p>}
+0059:   </header>
+0060: );
+0061: 
+0062: const experienceItems = [
+0063:   {
+0064:     title: 'Android Developer',
+0065:     organization: 'Accenture, Mandaluyong City',
+0066:     dates: 'July 2026 - Present',
+0067:     details: [
+0068:       'Completed hands-on Angular training through coding exercises, assessments, and application projects.',
+0069:       'Built Contact Management and Inventory Manager applications with Angular, TypeScript, Angular Material, RxJS, Signals, Reactive Forms, Routing, and JSON Server.',
+0070:       'Applied CRUD, validation, responsive layouts, route guards, lazy loading, dependency injection, and service-based architecture.',
+0071:     ],
+0072:   },
+0073:   {
+0074:     title: 'Software Developer & General Manager',
+0075:     organization: 'Serenity Pension Inn, Zamboanga City',
+0076:     dates: 'January 2019 - June 2026',
+0077:     details: [
+0078:       'Developed and maintained an internal business system with Kotlin, Firebase, and Firestore.',
+0079:       'Implemented authentication, role-based access, CRUD, PDF reporting, and sales-trend monitoring.',
+0080:       'Managed staff coordination, procurement, inventory, financial reconciliation, payroll, and sales audits.',
+0081:     ],
+0082:   },
+0083:   {
+0084:     title: 'Temporary German Language Instructor',
+0085:     organization: 'Volant Academy, Silang, Cavite',
+0086:     dates: 'September 2022 - October 2022',
+0087:     details: ['Taught German at the A1 proficiency level.'],
+0088:   },
+0089:   {
+0090:     title: 'iOS Developer Intern',
+0091:     organization: '4k Software under UKLWD LTD., Baguio City',
+0092:     dates: 'January 2016 - July 2016',
+0093:     details: [
+0094:       'Contributed to an MVP for iOS after the team shifted focus from a Laravel backend.',
+0095:     ],
+0096:   },
+0097: ];
+0098: 
+0099: const educationItems = [
+0100:   {
+0101:     title: 'Bachelor of Science in Computer Science',
+0102:     organization: 'University of the Cordilleras',
+0103:     dates: '2014 - 2016',
+0104:     details: [
+0105:       'GPA: 83.05% (2.5).',
+0106:       'Vice President, UC CITCS College Student Council (2016).',
+0107:       'Auditor, UC CITCS College Student Council (2015).',
+0108:     ],
+0109:   },
+0110: ];
+0111: 
+0112: const ResumeTimeline = ({ items }) => (
+0113:   <ol className={styles.resumeTimeline}>
+0114:     {items.map(item => (
+0115:       <li className={styles.resumeTimelineItem} key={item.title}>
+0116:         <span className={styles.resumeNode} aria-hidden="true" />
+0117:         <div>
+0118:           <p className={styles.resumeTimelineTitle}>{item.title}</p>
+0119:           <p className={styles.resumeTimelineMeta}>{item.organization}</p>
+0120:           <p className={styles.resumeTimelineMeta}>{item.dates}</p>
+0121:           <ul>
+0122:             {item.details.map(detail => <li key={detail}>{detail}</li>)}
+0123:           </ul>
+0124:         </div>
+0125:       </li>
+0126:     ))}
+0127:   </ol>
+0128: );
+0129: 
+0130: const CareerSnapshot = () => {
+0131:   const [activeTab, setActiveTab] = useState('experience');
+0132:   const mobileItems = activeTab === 'experience' ? experienceItems : educationItems;
+0133: 
+0134:   return (
+0135:     <section className={styles.section} id="career" aria-labelledby="career-title">
+0136:       <div className={styles.sectionInner}>
+0137:         <SectionHeading
+0138:           id="career-title"
+0139:           eyebrow="[ resume.log ]"
+0140:           title="Résumé snapshot"
+0141:           description="Experience and education, distilled into one concise view."
+0142:         />
+0143:         <div className={styles.resumeDesktop} data-home-magic-card>
+0144:           <HomeCardGlow />
+0145:           <div className={styles.resumeHeader}>
+0146:             <span className={styles.resumeCommandTitle}>[RESUME.LOG]</span>
+0147:             <span className={styles.resumeCommandStatus}>PROFILE / 01</span>
+0148:           </div>
+0149:           <div className={styles.resumeCommandBody}>
+0150:             <article className={`${styles.resumePanel} ${styles.resumeExperiencePanel}`}>
+0151:               <p className={styles.resumeKicker}>[experience]</p>
+0152:               <h3>Professional experience</h3>
+0153:               <ResumeTimeline items={experienceItems} />
+0154:             </article>
+0155:             <article className={`${styles.resumePanel} ${styles.resumeEducationPanel}`}>
+0156:               <p className={styles.resumeKicker}>[education]</p>
+0157:               <h3>Bachelor of Science in Computer Science</h3>
+0158:               <p className={styles.resumeEducationMeta}>
+0159:                 University of the Cordilleras<br />
+0160:                 2014 - 2016
+0161:               </p>
+0162:               <p className={styles.resumeKicker}>[academic record]</p>
+0163:               <ul className={styles.resumeEducationFocus}>
+0164:                 {educationItems[0].details.map(detail => <li key={detail}>{detail}</li>)}
+0165:               </ul>
+0166:             </article>
+0167:           </div>
+0168:         </div>
+0169:         <div className={styles.resumeMobile} data-home-magic-card>
+0170:           <HomeCardGlow />
+0171:           <div className={styles.resumeHeader}>
+0172:             <span className={styles.resumeCommandTitle}>[resume.log]</span>
+0173:             <span className={styles.resumeCommandStatus} aria-live="polite">
+0174:               {activeTab === 'experience' ? '01' : '02'} / 02
+0175:             </span>
+0176:           </div>
+0177:           <div className={styles.resumeMobileTabs} role="tablist" aria-label="Résumé sections">
+0178:             <button
+0179:               className={styles.resumeMobileTab}
+0180:               id="experience-tab"
+0181:               type="button"
+0182:               role="tab"
+0183:               aria-selected={activeTab === 'experience'}
+0184:               aria-controls="experience-panel"
+0185:               onClick={() => setActiveTab('experience')}
+0186:             >
+0187:               <span className={styles.resumeMobileTabNumber}>01</span> Experience
+0188:             </button>
+0189:             <button
+0190:               className={styles.resumeMobileTab}
+0191:               id="education-tab"
+0192:               type="button"
+0193:               role="tab"
+0194:               aria-selected={activeTab === 'education'}
+0195:               aria-controls="education-panel"
+0196:               onClick={() => setActiveTab('education')}
+0197:             >
+0198:               <span className={styles.resumeMobileTabNumber}>02</span> Education
+0199:             </button>
+0200:           </div>
+0201:           <div
+0202:             className={styles.resumeMobileContent}
+0203:             id={`${activeTab}-panel`}
+0204:             role="tabpanel"
+0205:             aria-labelledby={`${activeTab}-tab`}
+0206:             tabIndex={0}
+0207:           >
+0208:             <ResumeTimeline items={mobileItems} />
+0209:           </div>
+0210:         </div>
+0211:       </div>
+0212:     </section>
+0213:   );
+0214: };
+0215: 
+0216: const CertificationsSnapshot = () => (
+0217:   <section className={styles.section} id="certificates" aria-labelledby="certificates-title">
+0218:     <div className={styles.sectionInner}>
+0219:       <SectionHeading
+0220:         id="certificates-title"
+0221:         eyebrow="[Learning / credentials]"
+0222:         title="Certificates"
+0223:         description={`${certificatesData.length} course entries across software development and creative tools.`}
+0224:       />
+0225:       <div className={styles.credentialList}>
+0226:         {certificatesData.map(({ title, issuer, date, documents }) => (
+0227:           <article className={styles.credential} key={title}>
+0228:             <p className={styles.entryLabel}>
+0229:               {issuer ? [issuer, date].filter(Boolean).join(' / ') : `${documents.length} module certificates`}
+0230:             </p>
+0231:             <h3>{title}</h3>
+0232:           </article>
+0233:         ))}
+0234:       </div>
+0235:       <RouterLink className={styles.textLink} to="/certificates">
+0236:         View all {certificatesData.length} certificate entries <span aria-hidden="true">&#8599;</span>
+0237:       </RouterLink>
+0238:     </div>
+0239:   </section>
+0240: );
+0241: 
+0242: const GearSnapshot = () => {
+0243:   return (
+0244:     <section className={styles.section} id="gear" aria-labelledby="gear-title">
+0245:       <div className={styles.sectionInner}>
+0246:         <SectionHeading
+0247:           id="gear-title"
+0248:           eyebrow="[Tools / setup]"
+0249:           title="Gear"
+0250:           description="The hardware and everyday tools behind my work."
+0251:         />
+0252:         <dl className={styles.gearGrid}>
+0253:           {gearItems.map(({ label, value }) => (
+0254:             <div key={label}>
+0255:               <dt>{label}</dt>
+0256:               <dd>{value}</dd>
+0257:             </div>
+0258:           ))}
+0259:         </dl>
+0260:         <RouterLink className={styles.textLink} to="/uses">
+0261:           View the full setup <span aria-hidden="true">&#8599;</span>
+0262:         </RouterLink>
+0263:       </div>
+0264:     </section>
+0265:   );
+0266: };
+0267: 
+0268: const ActivitySnapshot = () => (
+0269:   <section className={styles.section} id="activity" aria-labelledby="activity-title">
+0270:     <div className={styles.sectionInner}>
+0271:       <SectionHeading
+0272:         id="activity-title"
+0273:           eyebrow="[Notes / open source]"
+0274:         title="Writing and code"
+0275:         description="Thoughts from the build process and the projects behind it."
+0276:       />
+0277:       <div className={styles.activityGrid}>
+0278:         <RouterLink
+0279:           className={styles.activityLink}
+0280:           data-cut-corner="top-right"
+0281:           data-home-magic-card
+0282:           to="/articles"
+0283:         >
+0284:           <span className={styles.entryLabel}>Articles</span>
+0285:           <span className={styles.activityTitle}>Read notes on learning, work, and building</span>
+0286:           <span aria-hidden="true" className={styles.activityArrow}>&#8599;</span>
+0287:           <HomeCardGlow />
+0288:         </RouterLink>
+0289:         <a
+0290:           className={styles.activityLink}
+0291:           data-cut-corner="top-right"
+0292:           data-home-magic-card
+0293:           href={`https://github.com/${config.github}`}
+0294:           target="_blank"
+0295:           rel="noopener noreferrer"
+0296:         >
+0297:           <span className={styles.entryLabel}>GitHub</span>
+0298:           <span className={styles.activityTitle}>Explore my public repositories</span>
+0299:           <span aria-hidden="true" className={styles.activityArrow}>&#8599;</span>
+0300:           <HomeCardGlow />
+0301:         </a>
+0302:       </div>
+0303:     </div>
+0304:   </section>
+0305: );
+0306: 
+0307: const ContactSnapshot = () => (
+0308:   <section className={styles.contact} id="contact" aria-labelledby="contact-title">
+0309:     <div className={styles.contactInner}>
+0310:       <h2 id="contact-title">Let&apos;s connect</h2>
+0311:       <p className={styles.contactDescription}>
+0312:         For project opportunities, collaboration, or a conversation about my work, reach me here.
+0313:       </p>
+0314:       <ul className={styles.socialLinks} aria-label="Social profiles">
+0315:         <li className={styles.socialItem}>
+0316:           <a
+0317:             className={styles.socialLink}
+0318:             data-social="github"
+0319:             href={`https://github.com/${config.github}`}
+0320:             target="_blank"
+0321:             rel="noopener noreferrer"
+0322:             aria-label="Open GitHub profile"
+0323:           >
+0324:             <Icon icon="github" size={20} />
+0325:           </a>
+0326:           <span className={styles.socialTooltip} aria-hidden="true">GitHub</span>
+0327:         </li>
+0328:         <li className={styles.socialItem}>
+0329:           <a
+0330:             className={styles.socialLink}
+0331:             data-social="linkedin"
+0332:             href={`https://www.linkedin.com/in/${config.linkedin}`}
+0333:             target="_blank"
+0334:             rel="noopener noreferrer"
+0335:             aria-label="Open LinkedIn profile"
+0336:           >
+0337:             <Icon icon="linkedin" size={20} />
+0338:           </a>
+0339:           <span className={styles.socialTooltip} aria-hidden="true">LinkedIn</span>
+0340:         </li>
+0341:       </ul>
+0342:     </div>
+0343:   </section>
+0344: );
+0345: 
+0346: export const Home = () => {
+0347:   const { viewMode } = useViewMode();
+0348:   const homeRef = useRef(null);
+0349: 
+0350:   console.log('VIEW MODE:', viewMode);
+0351:   console.log('PROJECT COUNT:', projectsData.length);
+0352:   console.log(
+0353:     'PROJECTS:',
+0354:     projectsData.map(project => project.id)
+0355:   );
+0356: 
+0357:   useEffect(() => {
+0358:     const home = homeRef.current;
+0359:     if (!home) return undefined;
+0360: 
+0361:     let activeCard = null;
+0362: 
+0363:     const findCard = target =>
+0364:       target instanceof Element ? target.closest('[data-home-magic-card]') : null;
+0365: 
+0366:     const clearCard = card => {
+0367:       card.style.setProperty('--home-card-glow-opacity', '0');
+0368:       if (activeCard === card) activeCard = null;
+0369:     };
+0370: 
+0371:     const handlePointerMove = event => {
+0372:       if (event.pointerType === 'touch') return;
+0373: 
+0374:       const card = findCard(event.target);
+0375:       if (!card || !home.contains(card)) {
+0376:         if (activeCard) clearCard(activeCard);
+0377:         return;
+0378:       }
+0379: 
+0380:       if (activeCard && activeCard !== card) clearCard(activeCard);
+0381: 
+0382:       const bounds = card.getBoundingClientRect();
+0383:       card.style.setProperty('--home-card-glow-x', `${event.clientX - bounds.left}px`);
+0384:       card.style.setProperty('--home-card-glow-y', `${event.clientY - bounds.top}px`);
+0385:       card.style.setProperty('--home-card-glow-opacity', '1');
+0386:       activeCard = card;
+0387:     };
+0388: 
+0389:     const handlePointerOut = event => {
+0390:       const card = findCard(event.target);
+0391:       if (card && !card.contains(event.relatedTarget)) clearCard(card);
+0392:     };
+0393: 
+0394:     home.addEventListener('pointermove', handlePointerMove, { passive: true });
+0395:     home.addEventListener('pointerout', handlePointerOut, { passive: true });
+0396: 
+0397:     return () => {
+0398:       home.removeEventListener('pointermove', handlePointerMove);
+0399:       home.removeEventListener('pointerout', handlePointerOut);
+0400:     };
+0401:   }, []);
+0402:   
+0403:   const {
+0404:     visibleSections,
+0405:     currentProject,
+0406:     intro,
+0407:     details,
+0408:     projectRefs
+0409:   } = useHomePage(projectsData.length);
+0410: 
+0411:   return (
+0412:     <div className={styles.home} ref={homeRef}>
+0413:       <ProjectCounter current={currentProject} total={projectsData.length} visible={currentProject > 0} />
+0414:       <Intro id="intro" index={0} sectionRef={intro} />
+0415: 
+0416:       {viewMode === 'stacking' && (
+0417:         <ProjectStacking projects={projectsData} />
+0418:       )}
+0419:       {viewMode === 'scroll' &&
+0420:         projectsData.map((project, index) => (
+0421:           <ProjectSummary
+0422:             key={project.id}
+0423:             id={`project-${index + 1}`}
+0424:             sectionRef={projectRefs[index]}
+0425:             visible={visibleSections.includes(projectRefs[index].current)}
+0426:             index={index + 1}
+0427:             title={project.title}
+0428:             description={project.description}
+0429:             buttonText="View project"
+0430:             buttonLink={project.link}
+0431:             model={{
+0432:               type: project.scrollView.modelType,
+0433:               alt: project.scrollView.alt,
+0434:               textures: project.scrollView.textures,
+0435:             }}
+0436:           />
+0437:         ))}
+0438:       {viewMode === 'grid' && <ProjectGrid projects={projectsData} />}
+0439: 
+0440:       <Profile
+0441:         sectionRef={details}
+0442:         visible={visibleSections.includes(details.current)}
+0443:         id="details"
+0444:       />
+0445:       <CareerSnapshot />
+0446:       <CertificationsSnapshot />
+0447:       <GearSnapshot />
+0448:       <ActivitySnapshot />
+0449:       <ContactSnapshot />
+0450:       <Footer />
+0451:     </div>
+0452:   );
+0453: };
+
+------------------------------------------------------------
+FILE 07: app\config.json
+------------------------------------------------------------
+0001: {
+0002:   "name": "Jules Lee",
+0003:   "role": "Developer",
+0004:   "disciplines": [
+0005:     "Jetpack Compose",
+0006:     "Kotlin",
+0007:     "Flutterflow",
+0008:     "Salesforce",
+0009:     "Video Editor",
+0010:     "React",
+0011:     "Next.js",
+0012:     "Flutter"],
+0013:   "url": "https://julesmeister.github.io",
+0014: 
+0015:   "github": "julesmeister",
+0016:   "linkedin": "julesmeister",
+0017:   "repo": "https://github.com/julesmeister/julesmeister.github.io",
+0018:   "ascii": "__  __  __\n\u005C \u005C \u005C \u005C \u005C\u2215\n \u005C \u005C\u2215\u005C \u005C\n  \u005C\u2215  \u005C\u2215\n"
+0019: }
+0020: 
+
+------------------------------------------------------------
+FILE 08: app\components\tech-icon\tech-icons.js
+------------------------------------------------------------
+0001: // Shared technology icons for the home views and the project pages.
+0002: // Brand marks come from simple-icons; other names use a small built-in glyph.
+0003: // How to add an icon: see "Technology Icons" in README.md.
+0004: import {
+0005:   siAndroid,
+0006:   siAngular,
+0007:   siApollographql,
+0008:   siDart,
+0009:   siDocker,
+0010:   siDotnet,
+0011:   siElectron,
+0012:   siExpo,
+0013:   siFirebase,
+0014:   siFlutter,
+0015:   siFramer,
+0016:   siGraphql,
+0017:   siJavascript,
+0018:   siJetpackcompose,
+0019:   siKotlin,
+0020:   siLightning,
+0021:   siNextdotjs,
+0022:   siOpenrouter,
+0023:   siOpensourceinitiative,
+0024:   siQwen,
+0025:   siReact,
+0026:   siReactivex,
+0027:   siShadcnui,
+0028:   siSpringboot,
+0029:   siSupabase,
+0030:   siTailwindcss,
+0031:   siTurso,
+0032:   siTypescript,
+0033:   siVercel,
+0034: } from "simple-icons";
+0035: 
+0036: const glyphs = {
+0037:   code: { path: "M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16", stroke: true },
+0038:   components: { path: "M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z" },
+0039:   server: { path: "M3 4h18v6H3zM3 14h18v6H3z" },
+0040:   sparkles: { path: "M12 2 9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z" },
+0041:   chart: { path: "M3 3v18h18v-2H5V3H3zm4 13 4-4 3 2 6-7-1.5-1.3-4.8 5.6-3.2-2.1L5.6 14.6 7 16z" },
+0042:   stack: { path: "M5 3h14v3H5zM5 8h14v3H5zM5 13h14v3H5zM7 18h10v3H7z" },
+0043:   plugin: { path: "M9 3h6v4h4v4h-4v6h4v4h-4v-4H9v4H5v-4h4V3z" },
+0044:   grid: { path: "M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" },
+0045:   file: {
+0046:     path: "M5 2h10l4 4v16H5V2zm9 1.5V7h3.5L14 3.5zM8 11h8v1.5H8V11zm0 4h8v1.5H8V15zm0 4h8v1.5H8V19z",
+0047:   },
+0048:   cloud: {
+0049:     path:
+0050:       "M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14" +
+0051:       "c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z",
+0052:   },
+0053:   database: {
+0054:     path:
+0055:       "M12 3c-4.4 0-8 1.34-8 3v12c0 1.66 3.6 3 8 3s8-1.34 8-3V6c0-1.66-3.6-3-8-3z" +
+0056:       "m0 2c3.87 0 6 .94 6 1s-2.13 1-6 1-6-.94-6-1 2.13-1 6-1z" +
+0057:       "m-6 4c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1V9z" +
+0058:       "m0 5c1.43.68 3.61 1 6 1s4.57-.32 6-1v2c0 .06-2.13 1-6 1s-6-.94-6-1v-2z",
+0059:   },
+0060: };
+0061: 
+0062: // Keys are lowercase; lookups are case-insensitive.
+0063: const byName = {
+0064:   "kotlin": siKotlin,
+0065:   "jetpack compose": siJetpackcompose,
+0066:   "android": siAndroid,
+0067:   "apollo graphql": siApollographql,
+0068:   "graphql": siGraphql,
+0069:   "spring boot": siSpringboot,
+0070:   "qwen": siQwen,
+0071:   "docker": siDocker,
+0072:   "angular": siAngular,
+0073:   "angular material": siAngular,
+0074:   "rxjs": siReactivex,
+0075:   "typescript": siTypescript,
+0076:   "javascript": siJavascript,
+0077:   "next.js": siNextdotjs,
+0078:   "react": siReact,
+0079:   "react native": siReact,
+0080:   "expo": siExpo,
+0081:   "flutter": siFlutter,
+0082:   "flutterflow": siFlutter,
+0083:   "dart": siDart,
+0084:   "electron": siElectron,
+0085:   "nextron": siElectron,
+0086:   "firebase": siFirebase,
+0087:   "supabase": siSupabase,
+0088:   "tailwind css": siTailwindcss,
+0089:   "tailwind": siTailwindcss,
+0090:   "salesforce": siLightning,
+0091:   "lwc": siLightning,
+0092:   "lightning web components": siLightning,
+0093:   "apex classes": siLightning,
+0094:   "apex triggers": siLightning,
+0095:   "c#": siDotnet,
+0096:   "framer motion": siFramer,
+0097:   "open source": siOpensourceinitiative,
+0098:   "shadcn/ui": siShadcnui,
+0099:   "openrouter ai": siOpenrouter,
+0100:   "vercel": siVercel,
+0101:   "turso": siTurso,
+0102: };
+0103: 
+0104: const glyphByName = {
+0105:   "room": "database",
+0106:   "hilt": "components",
+0107:   "aws": "cloud",
+0108:   "json server": "database",
+0109:   "custom components": "components",
+0110:   "turbodb": "database",
+0111:   "ai": "sparkles",
+0112:   "ctrader": "chart",
+0113:   "trading": "chart",
+0114:   "java": "stack",
+0115:   "plugin": "plugin",
+0116:   "no-code": "grid",
+0117:   "astrology": "sparkles",
+0118:   "csv": "file",
+0119: };
+0120: 
+0121: const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+0122: 
+0123: // Very dark brand colors (Vercel, Apollo, Next.js) use the text color instead.
+0124: function isTooDark(hex) {
+0125:   const value = parseInt(hex, 16);
+0126:   const red = (value >> 16) & 255;
+0127:   const green = (value >> 8) & 255;
+0128:   const blue = value & 255;
+0129: 
+0130:   return (red * 299 + green * 587 + blue * 114) / 1000 < 60;
+0131: }
+0132: 
+0133: export function getTechIcon(name) {
+0134:   const key = String(name || "").trim().toLowerCase();
+0135: 
+0136:   if (has(byName, key)) {
+0137:     const { path, hex } = byName[key];
+0138:     return { path, hex: isTooDark(hex) ? null : hex };
+0139:   }
+0140: 
+0141:   if (has(glyphByName, key)) return glyphs[glyphByName[key]];
+0142:   return glyphs.code;
+0143: }
+0144: 
+
+------------------------------------------------------------
+FILE 09: app\components\tech-icon\tech-icon.jsx
+------------------------------------------------------------
+0001: import { getTechIcon } from "./tech-icons";
+0002: 
+0003: export const TechIcon = ({ name, className }) => {
+0004:   const icon = getTechIcon(name);
+0005: 
+0006:   return (
+0007:     <svg className={className} viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
+0008:       {icon.stroke ? (
+0009:         <path d={icon.path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+0010:       ) : (
+0011:         <path d={icon.path} fill={icon.hex ? "#" + icon.hex : "currentColor"} />
+0012:       )}
+0013:     </svg>
+0014:   );
+0015: };
+0016: 
+
+------------------------------------------------------------
+FILE 10: app\layouts\project\project.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Heading } from '~/components/heading';
+0003: import { Image } from '~/components/image';
+0004: import { Icon } from '~/components/icon';
+0005: import { Section } from '~/components/section';
+0006: import { Text } from '~/components/text';
+0007: import { tokens } from '~/components/theme-provider/theme';
+0008: import { Transition } from '~/components/transition';
+0009: import { useParallax } from '~/hooks';
+0010: import { forwardRef, useRef, useState } from 'react';
+0011: import { classes, cssProps, msToNum, numToMs } from '~/utils/style';
+0012: import { TechIcon } from '~/components/tech-icon';
+0013: import styles from './project.module.css';
+0014: import { Modal } from '~/components/Modal/Modal';
+0015: import { Link as RouterLink } from '@remix-run/react';
+0016: 
+0017: const initDelay = 300;
+0018: 
+0019: export const ProjectHeader = forwardRef(
+0020:   (
+0021:     {
+0022:       title,
+0023:       description,
+0024:       linkLabel = 'Visit website',
+0025:       url,
+0026:       secondaryLinkLabel,
+0027:       secondaryUrl,
+0028:       pdfLinkLabel,
+0029:       pdfUrl,
+0030:       roles,
+0031:       className,
+0032:     },
+0033:     ref
+0034:   ) => {
+0035:     const [isModalOpen, setIsModalOpen] = useState(false);
+0036: 
+0037:     return (
+0038:       <Section
+0039:         className={classes(styles.header, className)}
+0040:         as="section"
+0041:         ref={ref}
+0042:       >
+0043:         <div className={styles.headerShell}>
+0044:           <div className={styles.systemLine}>
+0045:             <RouterLink
+0046:               className={styles.backLink}
+0047:               to="/#projects"
+0048:               aria-label="Back to projects"
+0049:             >
+0050:               <Icon icon="arrow-left-line" size={12} />
+0051:               <span>Projects</span>
+0052:             </RouterLink>
+0053: 
+0054:             <span className={styles.systemName}>
+0055:               <b aria-hidden="true">&gt;_</b> PROJECT.SYSTEM
+0056:             </span>
+0057: 
+0058:             <span className={styles.systemMeta}>
+0059:               CASE FILE / 2026
+0060:             </span>
+0061:           </div>
+0062: 
+0063:           <div
+0064:             className={styles.headerContent}
+0065:             style={cssProps({
+0066:               initDelay: numToMs(initDelay),
+0067:             })}
+0068:           >
+0069:             <div className={styles.details}>
+0070:               <p className={styles.headerEyebrow}>
+0071:                 PROJECT / CASE STUDY
+0072:               </p>
+0073: 
+0074:               <Heading
+0075:                 className={styles.title}
+0076:                 level={2}
+0077:                 as="h1"
+0078:               >
+0079:                 {title}
+0080:               </Heading>
+0081: 
+0082:               <Text
+0083:                 className={styles.description}
+0084:                 size="xl"
+0085:                 as="p"
+0086:               >
+0087:                 {description}
+0088:               </Text>
+0089: 
+0090:               <div className={styles.headerActions}>
+0091:                 {!!url && (
+0092:                   <Button
+0093:                     secondary
+0094:                     iconHoverShift
+0095:                     className={styles.linkButton}
+0096:                     icon="chevron-right"
+0097:                     href={url}
+0098:                   >
+0099:                     {linkLabel}
+0100:                   </Button>
+0101:                 )}
+0102: 
+0103:                 {!!secondaryUrl && (
+0104:                   <Button
+0105:                     secondary
+0106:                     iconHoverShift
+0107:                     className={styles.linkButton}
+0108:                     icon="chevron-right"
+0109:                     href={secondaryUrl}
+0110:                   >
+0111:                     {secondaryLinkLabel}
+0112:                   </Button>
+0113:                 )}
+0114: 
+0115:                 {!!pdfUrl && (
+0116:                   <>
+0117:                     <Button
+0118:                       secondary
+0119:                       iconHoverShift
+0120:                       className={styles.linkButton}
+0121:                       icon="chevron-right"
+0122:                       onClick={() => setIsModalOpen(true)}
+0123:                     >
+0124:                       {pdfLinkLabel}
+0125:                     </Button>
+0126: 
+0127:                     <Modal
+0128:                       isOpen={isModalOpen}
+0129:                       onClose={() => setIsModalOpen(false)}
+0130:                     >
+0131:                       <iframe
+0132:                         src={pdfUrl}
+0133:                         style={{
+0134:                           width: '100vh',
+0135:                           height: '80vh',
+0136:                           border: 'none',
+0137:                         }}
+0138:                         title="PDF"
+0139:                       />
+0140:                     </Modal>
+0141:                   </>
+0142:                 )}
+0143:               </div>
+0144:             </div>
+0145: 
+0146:             {!!roles?.length && (
+0147:               <aside
+0148:                 className={styles.metaPanel}
+0149:                 aria-label="Project technologies"
+0150:               >
+0151:                 <p className={styles.metaLabel}>
+0152:                   TECH STACK / INDEX
+0153:                 </p>
+0154: 
+0155:                 <ul className={styles.meta}>
+0156:                   {roles.map((role, index) => (
+0157:                     <li
+0158:                       className={styles.metaItem}
+0159:                       style={cssProps({
+0160:                         delay: numToMs(
+0161:                           initDelay +
+0162:                             300 +
+0163:                             index * 140
+0164:                         ),
+0165:                       })}
+0166:                       key={role}
+0167:                     >
+0168:                       <span className={styles.metaIndex}>
+0169:                         {String(index + 1).padStart(2, '0')}
+0170:                       </span>
+0171: 
+0172:                       <TechIcon name={role} className={styles.metaIcon} />
+0173: 
+0174:                       <Text secondary>
+0175:                         {role}
+0176:                       </Text>
+0177:                     </li>
+0178:                   ))}
+0179:                 </ul>
+0180:               </aside>
+0181:             )}
+0182:           </div>
+0183:         </div>
+0184:       </Section>
+0185:     );
+0186:   }
+0187: );
+0188: 
+0189: export const ProjectContainer = ({
+0190:   className,
+0191:   ...rest
+0192: }) => (
+0193:   <article
+0194:     className={classes(styles.project, className)}
+0195:     {...rest}
+0196:   />
+0197: );
+0198: 
+0199: export const ProjectSection = forwardRef(
+0200:   (
+0201:     {
+0202:       className,
+0203:       light,
+0204:       padding = 'both',
+0205:       fullHeight,
+0206:       backgroundOverlayOpacity = 0.9,
+0207:       backgroundElement,
+0208:       children,
+0209:       ...rest
+0210:     },
+0211:     ref
+0212:   ) => (
+0213:     <section
+0214:       className={classes(styles.section, className)}
+0215:       data-light={light}
+0216:       data-full-height={fullHeight}
+0217:       ref={ref}
+0218:       {...rest}
+0219:     >
+0220:       <span
+0221:         className={styles.sectionIndex}
+0222:         aria-hidden="true"
+0223:       />
+0224: 
+0225:       {!!backgroundElement && (
+0226:         <div
+0227:           className={styles.sectionBackground}
+0228:           style={cssProps({
+0229:             opacity: backgroundOverlayOpacity,
+0230:           })}
+0231:         >
+0232:           {backgroundElement}
+0233:         </div>
+0234:       )}
+0235: 
+0236:       <Section
+0237:         className={styles.sectionInner}
+0238:         data-padding={padding}
+0239:       >
+0240:         {children}
+0241:       </Section>
+0242:     </section>
+0243:   )
+0244: );
+0245: 
+0246: export const ProjectBackground = ({
+0247:   opacity = 0.7,
+0248:   className,
+0249:   ...rest
+0250: }) => {
+0251:   const imageRef = useRef();
+0252: 
+0253:   useParallax(0.6, value => {
+0254:     if (!imageRef.current) {
+0255:       return;
+0256:     }
+0257: 
+0258:     imageRef.current.style.setProperty(
+0259:       '--offset',
+0260:       `${value}px`
+0261:     );
+0262:   });
+0263: 
+0264:   return (
+0265:     <Transition
+0266:       in
+0267:       timeout={msToNum(tokens.base.durationM)}
+0268:     >
+0269:       {({ visible, nodeRef }) => (
+0270:         <div
+0271:           className={classes(
+0272:             styles.backgroundImage,
+0273:             className
+0274:           )}
+0275:           data-visible={visible}
+0276:           ref={nodeRef}
+0277:         >
+0278:           <div
+0279:             className={styles.backgroundImageElement}
+0280:             ref={imageRef}
+0281:           >
+0282:             <Image
+0283:               cover
+0284:               alt=""
+0285:               role="presentation"
+0286:               {...rest}
+0287:             />
+0288:           </div>
+0289: 
+0290:           <div
+0291:             className={styles.backgroundScrim}
+0292:             style={cssProps({
+0293:               opacity,
+0294:             })}
+0295:           />
+0296:         </div>
+0297:       )}
+0298:     </Transition>
+0299:   );
+0300: };
+0301: 
+0302: export const ProjectImage = ({
+0303:   className,
+0304:   alt,
+0305:   ...rest
+0306: }) => (
+0307:   <div
+0308:     className={classes(styles.image, className)}
+0309:   >
+0310:     <Image
+0311:       reveal
+0312:       alt={alt}
+0313:       delay={300}
+0314:       {...rest}
+0315:     />
+0316:   </div>
+0317: );
+0318: 
+0319: export const ProjectImageColumns = ({
+0320:   images,
+0321: }) => (
+0322:   <div className={styles.imageColumns}>
+0323:     {images.map((image, index) => (
+0324:       <div
+0325:         key={index}
+0326:         className={styles.imageColumn}
+0327:       >
+0328:         <Image
+0329:           reveal
+0330:           alt={image.alt}
+0331:           delay={300}
+0332:           {...image}
+0333:         />
+0334:       </div>
+0335:     ))}
+0336:   </div>
+0337: );
+0338: 
+0339: export const ProjectSectionContent = ({
+0340:   className,
+0341:   width = 'l',
+0342:   ...rest
+0343: }) => (
+0344:   <div
+0345:     className={classes(
+0346:       styles.sectionContent,
+0347:       className
+0348:     )}
+0349:     data-width={width}
+0350:     {...rest}
+0351:   />
+0352: );
+0353: 
+0354: export const ProjectSectionHeading = ({
+0355:   className,
+0356:   level = 3,
+0357:   as = 'h2',
+0358:   ...rest
+0359: }) => (
+0360:   <Heading
+0361:     className={classes(
+0362:       styles.sectionHeading,
+0363:       className
+0364:     )}
+0365:     as={as}
+0366:     level={level}
+0367:     align="auto"
+0368:     {...rest}
+0369:   />
+0370: );
+0371: 
+0372: export const ProjectSectionText = ({
+0373:   className,
+0374:   ...rest
+0375: }) => (
+0376:   <Text
+0377:     className={classes(
+0378:       styles.sectionText,
+0379:       className
+0380:     )}
+0381:     size="l"
+0382:     as="p"
+0383:     {...rest}
+0384:   />
+0385: );
+0386: 
+0387: export const ProjectTextRow = ({
+0388:   center,
+0389:   stretch,
+0390:   justify = 'center',
+0391:   width = 'm',
+0392:   noMargin,
+0393:   className,
+0394:   centerMobile,
+0395:   ...rest
+0396: }) => (
+0397:   <div
+0398:     className={classes(
+0399:       styles.textRow,
+0400:       className
+0401:     )}
+0402:     data-center={center}
+0403:     data-stretch={stretch}
+0404:     data-center-mobile={centerMobile}
+0405:     data-no-margin={noMargin}
+0406:     data-width={width}
+0407:     data-justify={justify}
+0408:     {...rest}
+0409:   />
+0410: );
+0411: 
+0412: export const ProjectSectionColumns = ({
+0413:   className,
+0414:   centered,
+0415:   ...rest
+0416: }) => (
+0417:   <ProjectSectionContent
+0418:     className={classes(
+0419:       styles.sectionColumns,
+0420:       className
+0421:     )}
+0422:     data-centered={centered}
+0423:     {...rest}
+0424:   />
+0425: );
+
+------------------------------------------------------------
+FILE 11: app\routes\certificates\certificates.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { Image } from '~/components/image';
+0003: import { List, ListItem } from '~/components/list';
+0004: import {
+0005:   ProjectContainer,
+0006:   ProjectHeader,
+0007:   ProjectSection,
+0008:   ProjectSectionContent,
+0009:   ProjectSectionHeading,
+0010:   ProjectSectionText,
+0011:   ProjectTextRow,
+0012: } from '~/layouts/project';
+0013: import { baseMeta } from '~/utils/meta';
+0014: import { media } from '~/utils/style';
+0015: import { Fragment, useState } from 'react';
+0016: import { Modal } from '~/components/Modal/Modal';
+0017: import { certificatesData } from './certificates-data';
+0018: import styles from './certificates.module.css';
+0019: 
+0020: export const meta = () => {
+0021:   return baseMeta({
+0022:     title: 'Certificates',
+0023:     description: 'Course certificates in software development and creative tools',
+0024:   });
+0025: };
+0026: 
+0027: const CertificateImageButton = ({ image, title, className, imageClassName, sizes, onImageClick, children }) => (
+0028:   <button
+0029:     className={className}
+0030:     type="button"
+0031:     onClick={() => onImageClick(image, title)}
+0032:     aria-label={`View ${title} certificate`}
+0033:   >
+0034:     <Image
+0035:       src={image}
+0036:       alt=""
+0037:       className={imageClassName}
+0038:       width={600}
+0039:       height={400}
+0040:       sizes={sizes}
+0041:     />
+0042:     {children}
+0043:   </button>
+0044: );
+0045: 
+0046: const PdfDocumentPreview = ({ documents }) => (
+0047:   <div
+0048:     className={`${styles.certificateImageWrapper} ${styles.documentPreview}`}
+0049:     role="img"
+0050:     aria-label={`${documents.length} PDF certificate${documents.length === 1 ? '' : 's'}`}
+0051:   >
+0052:     <div className={styles.documentPreviewStack}>
+0053:       {documents.slice(0, 3).map((document, index) => (
+0054:         <div className={styles.documentSheet} key={document.title}>
+0055:           <span className={styles.pdfBadge}>PDF</span>
+0056:           <span className={styles.documentPreviewTitle}>{document.title}</span>
+0057:           <span className={styles.documentPreviewIndex}>
+0058:             {String(index + 1).padStart(2, '0')} / {String(documents.length).padStart(2, '0')}
+0059:           </span>
+0060:         </div>
+0061:       ))}
+0062:     </div>
+0063:     <span className={styles.documentCount}>{documents.length} PDF FILES</span>
+0064:   </div>
+0065: );
+0066: 
+0067: const CertificateCard = ({ image, gallery, title, issuer, date, description, documents, onImageClick }) => (
+0068:   <article className={`${styles.certificateCard} ${gallery ? styles.mergedCertificateCard : ''}`}>
+0069:     {gallery ? (
+0070:       <div className={`${styles.certificateImageWrapper} ${styles.mergedCertificateImages}`}>
+0071:         <span className={styles.projectIndex}>FLUTTER / DART</span>
+0072:         {gallery.map((certificate) => (
+0073:           <CertificateImageButton
+0074:             className={styles.mergedCertificateImage}
+0075:             imageClassName={styles.certificateImage}
+0076:             image={certificate.image}
+0077:             title={certificate.title}
+0078:             sizes={`(max-width: ${media.mobile}px) 42vw, 360px`}
+0079:             onImageClick={onImageClick}
+0080:             key={certificate.title}
+0081:           >
+0082:             <span className={styles.mergedCertificateLabel}>
+0083:               {certificate.label}
+0084:               <small>{certificate.date}</small>
+0085:             </span>
+0086:           </CertificateImageButton>
+0087:         ))}
+0088:       </div>
+0089:     ) : image ? (
+0090:       <CertificateImageButton
+0091:         className={styles.certificateImageWrapper}
+0092:         imageClassName={styles.certificateImage}
+0093:         image={image}
+0094:         title={title}
+0095:         sizes={`(max-width: ${media.mobile}px) 90vw, 400px`}
+0096:         onImageClick={onImageClick}
+0097:       >
+0098:         <span className={styles.certificateOverlay}>
+0099:           <span className={styles.viewIcon}>View</span>
+0100:         </span>
+0101:       </CertificateImageButton>
+0102:     ) : documents ? (
+0103:       <PdfDocumentPreview documents={documents} />
+0104:     ) : null}
+0105:     <div className={styles.certificateContent}>
+0106:       <h3 className={styles.certificateTitle}>{title}</h3>
+0107:       {(issuer || date) && (
+0108:         <p className={styles.certificateMeta}>
+0109:           {issuer && <span className={styles.certificateIssuer}>{issuer}</span>}
+0110:           {date && <span className={styles.certificateDate}>{date}</span>}
+0111:         </p>
+0112:       )}
+0113:       {description && <p className={styles.certificateDescription}>{description}</p>}
+0114:       {documents && (
+0115:         <ul className={styles.certificateDocuments}>
+0116:           {documents.map((document) => (
+0117:             <li key={document.title}>
+0118:               <a href={document.file} target="_blank" rel="noreferrer">
+0119:                 {document.title}
+0120:               </a>
+0121:             </li>
+0122:           ))}
+0123:         </ul>
+0124:       )}
+0125:     </div>
+0126:   </article>
+0127: );
+0128: 
+0129: export const Certificates = () => {
+0130:   const [selectedImage, setSelectedImage] = useState(null);
+0131: 
+0132:   const handleImageClick = (imageSrc, title) => {
+0133:     setSelectedImage({ src: imageSrc, alt: title });
+0134:   };
+0135: 
+0136:   return (
+0137:     <Fragment>
+0138:       <ProjectContainer className={styles.certificates}>
+0139:         <ProjectHeader
+0140:           title="Certificates"
+0141:           description="Course certificates documenting structured learning in software development and creative tools."
+0142:         />
+0143:         
+0144:         <ProjectSection padding="top" className={styles.section}>
+0145:           <ProjectSectionContent>
+0146:             <ProjectTextRow width="m">
+0147:               <ProjectSectionHeading>Course Certificates</ProjectSectionHeading>
+0148:               <ProjectSectionText>
+0149:                 A selection of learning across software development, data, and creative tools.
+0150:               </ProjectSectionText>
+0151:             </ProjectTextRow>
+0152:             
+0153:             <div className={styles.certificatesGrid}>
+0154:               {certificatesData.map((certificate) => (
+0155:                 <CertificateCard
+0156:                   key={certificate.title}
+0157:                   {...certificate}
+0158:                   onImageClick={handleImageClick}
+0159:                 />
+0160:               ))}
+0161:             </div>
+0162:           </ProjectSectionContent>
+0163:         </ProjectSection>
+0164: 
+0165:         <ProjectSection padding="none" className={styles.section}>
+0166:           <ProjectSectionContent>
+0167:             <ProjectTextRow width="m">
+0168:               <ProjectSectionHeading>Learning Approach</ProjectSectionHeading>
+0169:               <ProjectSectionText as="div">
+0170:                 <List>
+0171:                   <ListItem>
+0172:                     I prioritize hands-on, project-based learning to ensure skills are 
+0173:                     immediately applicable to real-world scenarios.
+0174:                   </ListItem>
+0175:                   <ListItem>
+0176:                     I apply what I learn through hands-on projects and practical work.
+0177:                   </ListItem>
+0178:                   <ListItem>
+0179:                     I focus on technologies and skills that complement my existing 
+0180:                     expertise while opening new creative and technical possibilities.
+0181:                   </ListItem>
+0182:                 </List>
+0183:               </ProjectSectionText>
+0184:             </ProjectTextRow>
+0185:           </ProjectSectionContent>
+0186:         </ProjectSection>
+0187:       </ProjectContainer>
+0188:       
+0189:       {selectedImage && (
+0190:         <Modal isOpen={!!selectedImage} onClose={() => setSelectedImage(null)}>
+0191:           <div className={styles.modalContent}>
+0192:             <Image
+0193:               src={selectedImage.src}
+0194:               alt={selectedImage.alt}
+0195:               className={styles.modalImage}
+0196:             />
+0197:             <p className={styles.modalCaption}>{selectedImage.alt}</p>
+0198:           </div>
+0199:         </Modal>
+0200:       )}
+0201:       
+0202:       <Footer />
+0203:     </Fragment>
+0204:   );
+0205: };
+0206: 
+
+------------------------------------------------------------
+FILE 12: app\routes\home\project-grid.jsx
+------------------------------------------------------------
+0001: import { useState } from 'react';
+0002: import { HomeCardGlow } from '~/components/home-card-glow';
+0003: import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+0004: import { TechIcon } from "~/components/tech-icon";
+0005: import styles from './project-grid.module.css';
+0006: 
+0007: const cardVariants = {
+0008:   enter: direction => ({ opacity: 0, x: direction * 48 }),
+0009:   visible: { opacity: 1, x: 0 },
+0010:   exit: direction => ({ opacity: 0, x: direction * -48 }),
+0011: };
+0012: 
+0013: const phoneGradients = [
+0014:   { base: '#123745', middle: '#087f8c', highlight: '#20aaa4', end: '#17618a', glow: '#51f2da', plane: '#39b8eb' },
+0015:   { base: '#4a2830', middle: '#a9434a', highlight: '#ef7954', end: '#c44b59', glow: '#ffd078', plane: '#fa966d' },
+0016:   { base: '#102f5b', middle: '#1266aa', highlight: '#19b3ca', end: '#16477d', glow: '#58ddeb', plane: '#5c9cff' },
+0017:   { base: '#1c3b32', middle: '#5b881e', highlight: '#a6bd2f', end: '#177c80', glow: '#d2ef58', plane: '#6bd4c1' },
+0018:   { base: '#573622', middle: '#b85d26', highlight: '#e4a53c', end: '#247c83', glow: '#ffa87a', plane: '#75d7c7' },
+0019:   { base: '#283445', middle: '#337e87', highlight: '#d65a4d', end: '#3c5863', glow: '#fc8769', plane: '#83dbcd' },
+0020: ];
+0021: 
+0022: const ProjectCardContent = ({ project, index, preview = false }) => {
+0023:   const phoneScreens = project.scrollView?.modelType === 'phone'
+0024:     ? project.scrollView.textures
+0025:         .slice(0, 2)
+0026:         .map(texture => texture.placeholder || texture.srcSet?.split(' ')[0])
+0027:         .filter(Boolean)
+0028:     : [];
+0029:   const phoneGradient = phoneGradients[index % phoneGradients.length];
+0030: 
+0031:   return (
+0032:     <>
+0033:       <div
+0034:         className={`${styles.cardImage} ${phoneScreens.length ? styles.phoneCardImage : ''}`}
+0035:         style={phoneScreens.length ? {
+0036:           '--phone-base': phoneGradient.base,
+0037:           '--phone-middle': phoneGradient.middle,
+0038:           '--phone-highlight': phoneGradient.highlight,
+0039:           '--phone-end': phoneGradient.end,
+0040:           '--phone-glow': phoneGradient.glow,
+0041:           '--phone-plane': phoneGradient.plane,
+0042:         } : undefined}
+0043:       >
+0044:         {phoneScreens.length ? (
+0045:           <>
+0046:             <img
+0047:               className={styles.phoneBackdrop}
+0048:               src={project.image}
+0049:               alt=""
+0050:               aria-hidden="true"
+0051:               loading={preview ? 'lazy' : undefined}
+0052:             />
+0053:             <div className={styles.phoneScreens}>
+0054:               {phoneScreens.map((screen, screenIndex) => (
+0055:                 <img
+0056:                   className={styles.phoneScreenshot}
+0057:                   src={screen}
+0058:                   alt={preview ? '' : `${project.title} app screen ${screenIndex + 1}`}
+0059:                   aria-hidden={preview ? 'true' : undefined}
+0060:                   loading={preview ? 'lazy' : undefined}
+0061:                   key={screen}
+0062:                 />
+0063:               ))}
+0064:             </div>
+0065:           </>
+0066:         ) : (
+0067:           <img src={project.image} alt={preview ? '' : project.title} loading={preview ? 'lazy' : undefined} />
+0068:         )}
+0069:         <span className={styles.projectIndex}>PROJECT / {String(index + 1).padStart(2, '0')}</span>
+0070:       </div>
+0071:       <div className={styles.cardContent}>
+0072:         <p className={styles.projectCategory}>
+0073:           {project.featured ? 'Featured project' : 'Selected project'}
+0074:         </p>
+0075:         <h3 className={styles.cardTitle}>{project.title}</h3>
+0076:         <p className={`${styles.cardDescription} ${preview ? styles.previewDescription : ''}`}>
+0077:           {project.description}
+0078:         </p>
+0079:         <ul className={styles.cardTech} aria-label="Technologies used">
+0080:           {project.technologies.map(technology => (
+0081:             <li key={technology} className={styles.techTag}>
+0082:               <TechIcon name={technology} className={styles.techIcon} />
+0083:               <span>{technology}</span>
+0084:             </li>
+0085:           ))}
+0086:         </ul>
+0087:         {!preview && (
+0088:           <a href={project.link} className={styles.cardButton} data-cut-corner="bottom-right">
+0089:             View project <span aria-hidden="true">&#8599;</span>
+0090:           </a>
+0091:         )}
+0092:       </div>
+0093:     </>
+0094:   );
+0095: };
+0096: 
+0097: export const ProjectGrid = ({ projects }) => {
+0098:   const [{ activeIndex, direction }, setSelection] = useState({ activeIndex: 0, direction: 1 });
+0099:   const reduceMotion = useReducedMotion();
+0100:   const activeProject = projects[activeIndex];
+0101:   const previousProject = projects[(activeIndex - 1 + projects.length) % projects.length];
+0102:   const nextProject = projects[(activeIndex + 1) % projects.length];
+0103:   const progress = ((activeIndex + 1) / projects.length) * 100;
+0104: 
+0105:   const changeProject = offset => {
+0106:     setSelection(selection => ({
+0107:       activeIndex: (selection.activeIndex + offset + projects.length) % projects.length,
+0108:       direction: Math.sign(offset),
+0109:     }));
+0110:   };
+0111: 
+0112:   return (
+0113:     <section className={styles.projects} id="projects" aria-labelledby="projects-title">
+0114:       <div className={styles.sectionHeading}>
+0115:         <h2 id="projects-title">Selected projects</h2>
+0116:         <p className={styles.sectionDescription}>
+0117:           A selection of software projects, experiments, and things I have built.
+0118:         </p>
+0119:       </div>
+0120:       <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label="Selected projects">
+0121:         <div className={styles.stage}>
+0122:           <div
+0123:             className={styles.preview}
+0124:             data-cut-corner="top-right"
+0125:             data-home-magic-card
+0126:             data-side="previous"
+0127:           >
+0128:             <motion.div
+0129:               key={previousProject.link}
+0130:               className={styles.previewContent}
+0131:               data-cut-inner
+0132:               aria-hidden="true"
+0133:               initial={{ opacity: reduceMotion ? 1 : 0.35 }}
+0134:               animate={{ opacity: 1 }}
+0135:               transition={{ duration: reduceMotion ? 0 : 0.3 }}
+0136:             >
+0137:               <ProjectCardContent
+0138:                 project={previousProject}
+0139:                 index={(activeIndex - 1 + projects.length) % projects.length}
+0140:                 preview
+0141:               />
+0142:             </motion.div>
+0143:             <button
+0144:               className={styles.previewAction}
+0145:               type="button"
+0146:               onClick={() => changeProject(-1)}
+0147:               aria-label={`Show previous project: ${previousProject.title}`}
+0148:             />
+0149:             <HomeCardGlow />
+0150:           </div>
+0151:           <div
+0152:             className={styles.preview}
+0153:             data-cut-corner="top-right"
+0154:             data-home-magic-card
+0155:             data-side="next"
+0156:           >
+0157:             <motion.div
+0158:               key={nextProject.link}
+0159:               className={styles.previewContent}
+0160:               data-cut-inner
+0161:               aria-hidden="true"
+0162:               initial={{ opacity: reduceMotion ? 1 : 0.35 }}
+0163:               animate={{ opacity: 1 }}
+0164:               transition={{ duration: reduceMotion ? 0 : 0.3 }}
+0165:             >
+0166:               <ProjectCardContent
+0167:                 project={nextProject}
+0168:                 index={(activeIndex + 1) % projects.length}
+0169:                 preview
+0170:               />
+0171:             </motion.div>
+0172:             <button
+0173:               className={styles.previewAction}
+0174:               type="button"
+0175:               onClick={() => changeProject(1)}
+0176:               aria-label={`Show next project: ${nextProject.title}`}
+0177:             />
+0178:             <HomeCardGlow />
+0179:           </div>
+0180:           <AnimatePresence initial={false} custom={direction}>
+0181:             <motion.article
+0182:               key={activeIndex}
+0183:               className={styles.projectCard}
+0184:               data-cut-corner="top-right"
+0185:               data-home-magic-card
+0186:               custom={direction}
+0187:               variants={cardVariants}
+0188:               initial={reduceMotion ? false : 'enter'}
+0189:               animate="visible"
+0190:               exit={reduceMotion ? undefined : 'exit'}
+0191:               transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+0192:               aria-label={`Project ${activeIndex + 1} of ${projects.length}: ${activeProject.title}`}
+0193:               aria-live="polite"
+0194:             >
+0195:               <div className={styles.projectCardContent} data-cut-inner>
+0196:                 <ProjectCardContent project={activeProject} index={activeIndex} />
+0197:               </div>
+0198:               <HomeCardGlow />
+0199:             </motion.article>
+0200:           </AnimatePresence>
+0201:         </div>
+0202:         <div className={styles.carouselControls}>
+0203:           <button
+0204:             className={styles.carouselButton}
+0205:             type="button"
+0206:             onClick={() => changeProject(-1)}
+0207:             aria-label="Previous project"
+0208:           >
+0209:             <span aria-hidden="true">&#8592;</span>
+0210:           </button>
+0211:           <div className={styles.carouselProgress} aria-live="polite">
+0212:             <span>{String(activeIndex + 1).padStart(2, '0')}</span>
+0213:             <div className={styles.progressTrack} aria-hidden="true">
+0214:               <span style={{ width: `${progress}%` }} />
+0215:             </div>
+0216:             <span>{String(projects.length).padStart(2, '0')}</span>
+0217:           </div>
+0218:           <button
+0219:             className={styles.carouselButton}
+0220:             type="button"
+0221:             onClick={() => changeProject(1)}
+0222:             aria-label="Next project"
+0223:           >
+0224:             <span aria-hidden="true">&#8594;</span>
+0225:           </button>
+0226:         </div>
+0227:       </div>
+0228:     </section>
+0229:   );
+0230: };
+
+------------------------------------------------------------
+FILE 13: app\routes\home\project-stacking.jsx
+------------------------------------------------------------
+0001: import { useEffect, useState, Suspense, lazy, useRef } from 'react';
+0002: import { Loader } from '~/components/loader';
+0003: import { HomeCardGlow } from '~/components/home-card-glow';
+0004: import { deviceModels } from '~/components/model/device-models';
+0005: import { useHydrated } from '~/hooks/useHydrated';
+0006: import { media } from '~/utils/style';
+0007: import { TechIcon } from "~/components/tech-icon";
+0008: import styles from './project-stacking.module.css';
+0009: 
+0010: // Lazy load the Model component
+0011: const LazyModel = lazy(() =>
+0012:   import('~/components/model').then(module => ({ default: module.Model }))
+0013: );
+0014: 
+0015: const StackingCard = ({ project, index, totalProjects }) => {
+0016:   const [modelLoaded, setModelLoaded] = useState(false);
+0017:   const isHydrated = useHydrated();
+0018: 
+0019:   const phoneSizes = `(max-width: ${media.tablet}px) 30vw, 20vw`;
+0020:   const laptopSizes = `(max-width: ${media.tablet}px) 80vw, 40vw`;
+0021: 
+0022:   // Fallback: hide loader after timeout
+0023:   useEffect(() => {
+0024:     const timer = setTimeout(() => {
+0025:       if (!modelLoaded) {
+0026:         setModelLoaded(true);
+0027:       }
+0028:     }, 5000);
+0029:     return () => clearTimeout(timer);
+0030:   }, [modelLoaded]);
+0031:   const indexText = index < 10 ? `0${index}` : index;
+0032: 
+0033:   const model = project.scrollView;
+0034:   const modelConfig = model?.modelType === 'laptop'
+0035:     ? {
+0036:         cameraPosition: { x: 0, y: 0, z: 8 },
+0037:         showDelay: 300,
+0038:         models: [
+0039:           {
+0040:             ...deviceModels.laptop,
+0041:             texture: {
+0042:               ...model.textures[0],
+0043:               sizes: laptopSizes,
+0044:             },
+0045:           },
+0046:         ],
+0047:       }
+0048:     : model?.modelType === 'phone'
+0049:       ? {
+0050:           cameraPosition: { x: 0, y: 0, z: 11.5 },
+0051:           showDelay: 200,
+0052:           models: [
+0053:             {
+0054:               ...deviceModels.phone,
+0055:               position: { x: -0.6, y: 1.1, z: 0 },
+0056:               texture: {
+0057:                 ...model.textures[0],
+0058:                 sizes: phoneSizes,
+0059:               },
+0060:             },
+0061:             {
+0062:               ...deviceModels.phone,
+0063:               position: { x: 0.6, y: -0.5, z: 0.3 },
+0064:               texture: {
+0065:                 ...model.textures[1],
+0066:                 sizes: phoneSizes,
+0067:               },
+0068:             },
+0069:           ],
+0070:         }
+0071:       : null;
+0072: 
+0073:   // Katakana removed - was showing instead of 3D model
+0074: 
+0075:   return (
+0076:     <div className={styles.stackingCardInner} data-home-magic-card>
+0077:       <HomeCardGlow />
+0078:       <div className={styles.cardContent}>
+0079:         <div className={styles.cardText}>
+0080:           <span className={styles.cardIndex}>{indexText} / {totalProjects}</span>
+0081:           <h2 className={styles.cardTitle}>{project.title}</h2>
+0082:           <p className={styles.cardDescription}>{project.description}</p>
+0083:           <div className={styles.cardTech}>
+0084:             {project.technologies.slice(0, 4).map((tech, i) => (
+0085:               <span key={i} className={styles.techBadge}>
+0086:                 <TechIcon name={tech} className={styles.techBadgeIcon} />
+0087:                 {tech}
+0088:               </span>
+0089:             ))}
+0090:           </div>
+0091:           <a href={project.link} className={styles.cardButton}>
+0092:             View Project
+0093:             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+0094:               <path
+0095:                 d="M3 8H13M13 8L9 4M13 8L9 12"
+0096:                 stroke="currentColor"
+0097:                 strokeWidth="2"
+0098:                 strokeLinecap="round"
+0099:                 strokeLinejoin="round"
+0100:               />
+0101:             </svg>
+0102:           </a>
+0103:         </div>
+0104:         <div className={styles.cardVisual}>
+0105:         {modelConfig && (
+0106:           <div className={styles.deviceFrame} data-device={model.modelType}>
+0107:             {!modelLoaded && (
+0108:               <Loader center className={styles.loader} data-visible={true} />
+0109:             )}
+0110:             <img
+0111:               src={model.textures[0].placeholder}
+0112:               alt={model.alt}
+0113:               className={styles.deviceScreen}
+0114:             />
+0115:             {isHydrated && (
+0116:               <Suspense fallback={null}>
+0117:                 <LazyModel
+0118:                   alt={model.alt}
+0119:                   cameraPosition={modelConfig.cameraPosition}
+0120:                   showDelay={modelConfig.showDelay}
+0121:                   onLoad={() => setModelLoaded(true)}
+0122:                   show={true}
+0123:                   models={modelConfig.models}
+0124:                 />
+0125:               </Suspense>
+0126:             )}
+0127:           </div>
+0128:         )}
+0129:         {!model?.modelType && (
+0130:           <img
+0131:             src={project.image}
+0132:             alt={project.title}
+0133:             className={styles.fallbackImage}
+0134:             loading="lazy"
+0135:           />
+0136:         )}
+0137:         </div>
+0138:       </div>
+0139:     </div>
+0140:   );
+0141: };
+0142: 
+0143: export const ProjectStacking = ({ projects }) => {
+0144:   // Scale progression: each card in the visible stack gets a scale
+0145:   // Index 0 = back (smallest), Index 6 = front (largest, near 1.0)
+0146:   const scaleProgression = [0.83, 0.87, 0.90, 0.93, 0.96, 0.985, 1.0];
+0147:   const [frontIndex, setFrontIndex] = useState(0);
+0148:   const frontIndexRef = useRef(0);
+0149:   const cardRefs = useRef([]);
+0150: 
+0151:   // Keep ref in sync with state
+0152:   useEffect(() => {
+0153:     frontIndexRef.current = frontIndex;
+0154:   }, [frontIndex]);
+0155: 
+0156:   useEffect(() => {
+0157:     const handleScroll = () => {
+0158:       // Check if all cards are stuck at top (sticky phase complete)
+0159:       let allStuckAtTop = true;
+0160:       let firstVisibleIndex = -1;
+0161:       
+0162:       cardRefs.current.forEach((ref, index) => {
+0163:         if (!ref) return;
+0164:         const rect = ref.getBoundingClientRect();
+0165:         
+0166:         // If any card is below top edge, we're still in stacking phase
+0167:         if (rect.top > 0) {
+0168:           allStuckAtTop = false;
+0169:           if (firstVisibleIndex === -1) {
+0170:             firstVisibleIndex = index;
+0171:           }
+0172:         }
+0173:       });
+0174:       
+0175:       if (allStuckAtTop) {
+0176:         // All cards stuck at top - use scroll position to determine front
+0177:         // Find the last card that should be visible based on scroll
+0178:         const scrollY = window.scrollY;
+0179:         const viewportHeight = window.innerHeight;
+0180:         const lastCardIndex = cardRefs.current.length - 1;
+0181:         
+0182:         // When all stuck, front is the last card
+0183:         setFrontIndex(lastCardIndex);
+0184:       } else if (firstVisibleIndex !== -1) {
+0185:         // In stacking phase - find front card among visible ones
+0186:         let maxIndex = firstVisibleIndex;
+0187:         let maxY = -Infinity;
+0188:         
+0189:         cardRefs.current.forEach((ref, index) => {
+0190:           if (!ref || index < firstVisibleIndex) return;
+0191:           const rect = ref.getBoundingClientRect();
+0192:           const y = rect.top + rect.height / 2;
+0193:           
+0194:           if (y < window.innerHeight && y > maxY) {
+0195:             maxY = y;
+0196:             maxIndex = index;
+0197:           }
+0198:         });
+0199:         
+0200:         setFrontIndex(maxIndex);
+0201:       }
+0202:     };
+0203: 
+0204:     window.addEventListener('scroll', handleScroll, { passive: true });
+0205:     handleScroll();
+0206:     
+0207:     return () => window.removeEventListener('scroll', handleScroll);
+0208:   }, []);
+0209: 
+0210:   // Handle navigation button clicks - calculate directly from DOM
+0211:   useEffect(() => {
+0212:     const handleNavClick = (event) => {
+0213:       const direction = event.detail;
+0214:       
+0215:       // Find which card is currently at front
+0216:       // With sticky cards, the one with highest index that has top near 0 is the front
+0217:       let currentCardIndex = 0;
+0218:       let bestScore = -Infinity;
+0219:       
+0220:       cardRefs.current.forEach((ref, index) => {
+0221:         if (!ref) return;
+0222:         const rect = ref.getBoundingClientRect();
+0223:         
+0224:         // Score: higher index = more front, but must be visible
+0225:         // If top is 0 (stuck), add bonus to prefer higher index
+0226:         const isStuck = rect.top <= 1; // Allow small tolerance
+0227:         const visibility = rect.bottom > 0 && rect.top < window.innerHeight ? 1 : 0;
+0228:         const stuckBonus = isStuck ? index * 100 : 0;
+0229:         const score = index + stuckBonus;
+0230:         
+0231:         if (visibility && score > bestScore) {
+0232:           bestScore = score;
+0233:           currentCardIndex = index;
+0234:         }
+0235:       });
+0236:       
+0237:       // Calculate scroll amount
+0238:       // Each card is ~100vh, so scroll one viewport height in the direction
+0239:       const scrollAmount = direction === 'up' ? -window.innerHeight * 0.8 : window.innerHeight * 0.8;
+0240:       
+0241:       // Check if at first card and going up
+0242:       if (direction === 'up' && currentCardIndex === 0) {
+0243:         window.dispatchEvent(new CustomEvent('navigate-to-intro'));
+0244:         return;
+0245:       }
+0246:       
+0247:       window.scrollBy({
+0248:         top: scrollAmount,
+0249:         behavior: 'smooth',
+0250:       });
+0251:     };
+0252: 
+0253:     window.addEventListener('navigate-section', handleNavClick);
+0254:     return () => window.removeEventListener('navigate-section', handleNavClick);
+0255:   }, [projects.length]);
+0256: 
+0257:   // Determine visible range: front card and 6 cards behind it
+0258:   const visibleStart = Math.max(0, frontIndex - 6);
+0259: 
+0260:   return (
+0261:     <div className={styles.stackingContainer} id="projects">
+0262:       {projects.map((project, index) => {
+0263:         // Calculate offset relative to visible start to maintain consistent
+0264:         // spacing from top when cards are hidden from the back
+0265:         const adjustedIndex = index - visibleStart;
+0266:         const topOffset = Math.max(0, adjustedIndex * 25);
+0267:         
+0268:         // Card is hidden if it's before the visible window
+0269:         const isHidden = index < visibleStart;
+0270:         
+0271:         // If visible, determine its position in the stack (0 = back, 6 = front)
+0272:         // Hidden cards keep a fixed small scale to prevent expansion glitch
+0273:         const positionInStack = index - visibleStart;
+0274:         const scale = isHidden ? 0.8 : (scaleProgression[positionInStack] || 1);
+0275:         
+0276:         return (
+0277:           <div
+0278:             key={project.id}
+0279:             ref={(el) => { cardRefs.current[index] = el; }}
+0280:             className={styles.stackingCard}
+0281:             data-hidden={isHidden}
+0282:             style={{ 
+0283:               zIndex: isHidden ? -1 : index + 1,
+0284:               opacity: isHidden ? 0 : 1,
+0285:               visibility: isHidden ? 'hidden' : 'visible',
+0286:               transition: 'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
+0287:               pointerEvents: isHidden ? 'none' : 'auto',
+0288:               willChange: isHidden ? 'opacity, visibility' : 'auto',
+0289:             }}
+0290:           >
+0291:             <div 
+0292:               className={styles.stackingCardInner}
+0293:               style={{
+0294:                 transform: `scale(${scale})`,
+0295:                 transition: isHidden ? 'none' : 'transform 0.2s ease-out',
+0296:                 top: `calc(-5% + ${topOffset}px)`,
+0297:                 zIndex: index + 1,
+0298:               }}
+0299:             >
+0300:               <StackingCard
+0301:                 project={project}
+0302:                 index={index + 1}
+0303:                 totalProjects={projects.length}
+0304:               />
+0305:             </div>
+0306:           </div>
+0307:         );
+0308:       })}
+0309:     </div>
+0310:   );
+0311: };
+0312: 
+
+------------------------------------------------------------
+FILE 14: app\routes\projects.orbitandchill\orbitandchill.jsx
+------------------------------------------------------------
+0001: /* eslint-disable jsx-a11y/click-events-have-key-events */
+0002: /* eslint-disable jsx-a11y/no-static-element-interactions */
+0003: import electionalImg from '~/assets/orbitandchill/electional.png';
+0004: import natalChartImg from '~/assets/orbitandchill/Screenshot 2025-08-18 195310.png';
+0005: import photo1 from '~/assets/orbitandchill/photo_1_2025-08-18_18-13-46.jpg';
+0006: import photo3 from '~/assets/orbitandchill/photo_3_2025-08-18_18-13-46.jpg';
+0007: import photo4 from '~/assets/orbitandchill/photo_4_2025-08-18_18-13-46.jpg';
+0008: import photo5 from '~/assets/orbitandchill/photo_5_2025-08-18_18-13-46.jpg';
+0009: import photo6 from '~/assets/orbitandchill/photo_6_2025-08-18_18-13-46.jpg';
+0010: import photo7 from '~/assets/orbitandchill/photo_7_2025-08-18_18-13-46.jpg';
+0011: 
+0012: import { Fragment } from 'react';
+0013: import { Image } from '~/components/image';
+0014: import { Footer } from '~/components/footer';
+0015: import { ProjectImageViewer, createProjectMeta } from '~/components/project-template';
+0016: import {
+0017:   ProjectBackground,
+0018:   ProjectContainer,
+0019:   ProjectHeader,
+0020:   ProjectSection,
+0021:   ProjectSectionColumns,
+0022:   ProjectSectionContent,
+0023:   ProjectSectionHeading,
+0024:   ProjectSectionText,
+0025: } from '~/layouts/project';
+0026: import { useProjectPage } from '~/hooks/use-project-page';
+0027: import { useProjectImageViewer } from '~/hooks/use-project-image-viewer';
+0028: import { createImageVariants, createTimelineStep, createFeatureCard } from '~/utils/project-helpers';
+0029: import { media } from '~/utils/style';
+0030: import styles from './orbitandchill.module.css';
+0031: 
+0032: // Project configuration
+0033: const projectConfig = {
+0034:   title: 'Orbit and Chill',
+0035:   description: 'A modern astrology platform combining precise natal chart generation with community engagement. Built with Next.js 15, TypeScript, and Tailwind CSS, featuring free natal chart generation, location search, user persistence, and a comprehensive forum system with threaded discussions.',
+0036:   roles: ['Next.js', 'TypeScript', 'TurboDB', 'Astrology'],
+0037:   url: 'https://orbitandchill.com',
+0038:   linkLabel: 'Visit website',
+0039:   secondaryUrl: 'https://github.com/julesmeister/orbit-and-chill',
+0040:   secondaryLinkLabel: 'View on Github',
+0041:   backgroundImage: photo1,
+0042:   sectionNames: ['header', 'intro', 'features', 'natal-chart', 'tech-stack']
+0043: };
+0044: 
+0045: // Timeline steps data
+0046: const timelineSteps = [
+0047:   createTimelineStep(1, photo7, 'Explore Tools', 'Start with our free natal chart calculator and comprehensive astrology toolkit. Access powerful features designed for both beginners and experienced practitioners.'),
+0048:   createTimelineStep(2, photo1, 'Learn & Connect', 'Access featured articles and cosmic wisdom from astrology experts. Join our vibrant community to discuss insights and share your astrological journey.'),
+0049:   createTimelineStep(3, photo5, 'Matrix Destiny', 'Explore matrix destiny charts using numerological calculations based on your birth date. This alternative system reveals life patterns and spiritual insights through sacred number combinations.')
+0050: ];
+0051: 
+0052: // Advanced features data
+0053: const advancedFeatures = [
+0054:   createFeatureCard(4, photo6, 'Chart Interpretation', 'Unlock deep insights with comprehensive personality analysis, stellium details, and astrological meanings'),
+0055:   createFeatureCard(5, photo4, 'Community Discussions', 'Connect with fellow astrology enthusiasts, share insights, and explore cosmic wisdom together'),
+0056:   createFeatureCard(6, photo3, 'Optimal Timing', 'Make decisions with confidence using 24-hour planetary schedules and electional astrology guidance')
+0057: ];
+0058: 
+0059: // Sidebar images for tech stack section
+0060: const sidebarImages = [
+0061:   { src: electionalImg, alt: 'Orbit and Chill: Electional astrology calendar for planning optimal timing of events' },
+0062:   { src: photo5, alt: 'Orbit and Chill: Detailed natal chart with birth information and sharing capabilities' }
+0063: ];
+0064: 
+0065: export const meta = createProjectMeta(projectConfig.title, projectConfig.description);
+0066: 
+0067: export const OrbitAndChill = () => {
+0068:   const imageViewer = useProjectImageViewer();
+0069:   const { getImageHandlers } = imageViewer;
+0070:   const { sectionRefs } = useProjectPage(projectConfig.sectionNames);
+0071: 
+0072:   return (
+0073:     <Fragment>
+0074:       <ProjectContainer className={styles.orbitandchill}>
+0075:         <ProjectBackground
+0076:           src={projectConfig.backgroundImage}
+0077:           srcSet={`${projectConfig.backgroundImage} 1280w, ${projectConfig.backgroundImage} 2560w`}
+0078:           width={1280}
+0079:           height={800}
+0080:           placeholder={projectConfig.backgroundImage}
+0081:           opacity={0.8}
+0082:         />
+0083:         <ProjectHeader
+0084:           title={projectConfig.title}
+0085:           description={projectConfig.description}
+0086:           url={projectConfig.url}
+0087:           linkLabel={projectConfig.linkLabel}
+0088:           secondaryUrl={projectConfig.secondaryUrl}
+0089:           secondaryLinkLabel={projectConfig.secondaryLinkLabel}
+0090:           roles={projectConfig.roles}
+0091:           ref={sectionRefs.header}
+0092:         />
+0093:         
+0094:         <ProjectSection padding="top" ref={sectionRefs.intro}>
+0095:           <ProjectSectionContent>
+0096:             <div className={styles.timelineContainer}>
+0097:               <div className={styles.timelineSteps}>
+0098:                 {timelineSteps.map((step, index) => (
+0099:                   <div key={index} className={styles.timelineStep} data-step={step.stepNumber}>
+0100:                     <div 
+0101:                       className={styles.timelineImage}
+0102:                       {...getImageHandlers(step.image, step.title)}
+0103:                     >
+0104:                       <div className={styles.stepNumber}>{step.stepNumber}</div>
+0105:                       <Image
+0106:                         {...createImageVariants(step.image, step.title, { width: 600, height: 400 })}
+0107:                         sizes="(max-width: 768px) 90vw, 45vw"
+0108:                       />
+0109:                     </div>
+0110:                     <div className={styles.timelineContent}>
+0111:                       <h3>{step.title}</h3>
+0112:                       <p>{step.description}</p>
+0113:                     </div>
+0114:                   </div>
+0115:                 ))}
+0116:               </div>
+0117:             </div>
+0118:           </ProjectSectionContent>
+0119:         </ProjectSection>
+0120: 
+0121:         <ProjectSection ref={sectionRefs.features}>
+0122:           <ProjectSectionContent>
+0123:             <ProjectSectionHeading>Advanced Features</ProjectSectionHeading>
+0124:             <ProjectSectionText>
+0125:               Orbit and Chill combines precise astronomical calculations with modern web technologies to deliver a comprehensive astrology platform. The application features free natal chart generation using the astronomy-engine library, providing ±1 arcminute precision for professional-grade accuracy.
+0126:             </ProjectSectionText>
+0127:             <div className={styles.featureFlow}>
+0128:               <div className={styles.featureCard} data-feature="interpretation">
+0129:                 <div className={styles.featureNumber}>4</div>
+0130:                 <div 
+0131:                   className={styles.featureImageWrapper}
+0132:                   {...getImageHandlers(photo6, 'Chart Interpretation')}
+0133:                 >
+0134:                   <Image
+0135:                     {...createImageVariants(photo6, "Chart Interpretation", { width: 500, height: 350 })}
+0136:                     sizes="(max-width: 768px) 85vw, 40vw"
+0137:                   />
+0138:                 </div>
+0139:                 <div className={styles.featureContent}>
+0140:                   <h4>Chart Interpretation</h4>
+0141:                   <p>Unlock deep insights with comprehensive personality analysis, stellium details, and astrological meanings</p>
+0142:                 </div>
+0143:               </div>
+0144:               
+0145:               <div className={styles.featureCard} data-feature="community">
+0146:                 <div className={styles.featureNumber}>5</div>
+0147:                 <div 
+0148:                   className={styles.featureImageWrapper}
+0149:                   {...getImageHandlers(photo4, 'Community Discussions')}
+0150:                 >
+0151:                   <Image
+0152:                     {...createImageVariants(photo4, "Community Discussions", { width: 500, height: 350 })}
+0153:                     sizes="(max-width: 768px) 85vw, 40vw"
+0154:                   />
+0155:                 </div>
+0156:                 <div className={styles.featureContent}>
+0157:                   <h4>Community Discussions</h4>
+0158:                   <p>Connect with fellow astrology enthusiasts, share insights, and explore cosmic wisdom together</p>
+0159:                 </div>
+0160:               </div>
+0161:               
+0162:               <div className={styles.featureCard} data-feature="timing">
+0163:                 <div className={styles.featureNumber}>6</div>
+0164:                 <div 
+0165:                   className={styles.featureImageWrapper}
+0166:                   {...getImageHandlers(photo3, 'Optimal Timing')}
+0167:                 >
+0168:                   <Image
+0169:                     {...createImageVariants(photo3, "Optimal Timing", { width: 500, height: 350 })}
+0170:                     sizes="(max-width: 768px) 85vw, 40vw"
+0171:                   />
+0172:                 </div>
+0173:                 <div className={styles.featureContent}>
+0174:                   <h4>Optimal Timing</h4>
+0175:                   <p>Make decisions with confidence using 24-hour planetary schedules and electional astrology guidance</p>
+0176:                 </div>
+0177:               </div>
+0178:             </div>
+0179:           </ProjectSectionContent>
+0180:         </ProjectSection>
+0181:     
+0182:         <ProjectSection ref={sectionRefs['natal-chart']}>
+0183:           <ProjectSectionContent>
+0184:             <ProjectSectionHeading>Natal Chart Generation</ProjectSectionHeading>
+0185:             <ProjectSectionText>
+0186:               At the heart of Orbit and Chill is our professional-grade natal chart generator. This comprehensive astrological chart maps the exact positions of celestial bodies at the moment of birth, providing deep insights into personality traits, life patterns, and cosmic influences.
+0187:             </ProjectSectionText>
+0188:             <div 
+0189:               className="natalChartContainer"
+0190:               {...getImageHandlers(natalChartImg, 'Professional natal chart showing planetary positions, houses, and astrological aspects')}
+0191:             >
+0192:               <Image
+0193:                 className={styles.natalChart}
+0194:                 {...createImageVariants(natalChartImg, "Professional natal chart showing planetary positions, houses, and astrological aspects", { width: 800, height: 600 })}
+0195:                 sizes="(max-width: 768px) 95vw, 80vw"
+0196:               />
+0197:             </div>
+0198:             <ProjectSectionText>
+0199:               Each natal chart includes detailed planetary placements, house positions, and aspect patterns, calculated with ±1 arcminute precision using advanced astronomical algorithms. The interactive visualization allows users to explore their cosmic blueprint and understand the astrological influences that shape their lives.
+0200:             </ProjectSectionText>
+0201:           </ProjectSectionContent>
+0202:         </ProjectSection>
+0203:         
+0204:         <ProjectSection ref={sectionRefs['tech-stack']}>
+0205:           <ProjectSectionColumns centered className={styles.columns}>
+0206:             <div className={styles.imagesText}>
+0207:               <ProjectSectionHeading>Technology Stack</ProjectSectionHeading>
+0208:               <ProjectSectionText>
+0209:                 Built with Next.js 15 and TypeScript for robust frontend architecture, the platform leverages Tailwind CSS 4.1 for modern styling and Zustand for efficient state management. The backend utilizes TurboDB for fast data operations and the astronomy-engine library for precise chart calculations.
+0210:               </ProjectSectionText>
+0211:               <ProjectSectionText>
+0212:                 Key features include free natal chart generation with ±1 arcminute precision, electional astrology for optimal timing, comprehensive chart interpretation with personality analysis, and a vibrant community forum. The platform offers anonymous user persistence, intelligent location search, and features like 24-hour planetary schedules and detailed stellium analysis.
+0213:               </ProjectSectionText>
+0214:             </div>
+0215:             <div className={styles.sidebarImages}>
+0216:               {sidebarImages.map((img, index) => (
+0217:                 <div 
+0218:                   key={index}
+0219:                   className={styles.sidebarImageWrapper}
+0220:                   {...getImageHandlers(img.src, img.alt)}
+0221:                 >
+0222:                   <Image
+0223:                     className={styles.sidebarImage}
+0224:                     {...createImageVariants(img.src, img.alt, { width: 350, height: 750 })}
+0225:                     sizes={`(max-width: ${media.mobile}px) 200px, 343px`}
+0226:                   />
+0227:                 </div>
+0228:               ))}
+0229:             </div>
+0230:           </ProjectSectionColumns>
+0231:         </ProjectSection>
+0232:       </ProjectContainer>
+0233: 
+0234: 
+0235:       <ProjectImageViewer {...imageViewer} />
+0236:       
+0237:       <Footer />
+0238:     </Fragment>
+0239:   );
+0240: };
+
+------------------------------------------------------------
+FILE 15: app\routes\uses\uses.jsx
+------------------------------------------------------------
+0001: /* eslint-disable react/no-unescaped-entities */
+0002: import usesBackgroundPlaceholder from '~/assets/uses-background-placeholder.jpg';
+0003: import usesBackground from '~/assets/uses-background.mp4';
+0004: import { Footer } from '~/components/footer';
+0005: import { Link } from '~/components/link';
+0006: import { List, ListItem } from '~/components/list';
+0007: import {
+0008:   ProjectBackground,
+0009:   ProjectContainer,
+0010:   ProjectHeader,
+0011:   ProjectSection,
+0012:   ProjectSectionContent,
+0013:   ProjectSectionHeading,
+0014:   ProjectSectionText,
+0015:   ProjectTextRow,
+0016: } from '~/layouts/project';
+0017: import { baseMeta } from '~/utils/meta';
+0018: import { gearItems } from '~/utils/gear';
+0019: import styles from './uses.module.css';
+0020: 
+0021: export const meta = () => {
+0022:   return baseMeta({
+0023:     title: 'Uses',
+0024:     description: 'A list of hardware and software I use to do my thing',
+0025:   });
+0026: };
+0027: 
+0028: export const Uses = () => {
+0029:   const browser = gearItems.find(({ label }) => label === 'Browser')?.value;
+0030: 
+0031:   return (
+0032:     <>
+0033:       <ProjectContainer className={styles.uses}>
+0034:         <ProjectBackground
+0035:           src={usesBackground}
+0036:           placeholder={usesBackgroundPlaceholder}
+0037:           opacity={0.7}
+0038:         />
+0039:         <ProjectHeader
+0040:           title="Uses"
+0041:           description="A somewhat comprehensive list of tools, apps, hardware, and more that I use on a daily basis to design and code things."
+0042:         />
+0043:         <ProjectSection padding="none" className={styles.section}>
+0044:           <ProjectSectionContent className={styles.overviewGrid} width="l">
+0045:             <ProjectTextRow width="m">
+0046:               <ProjectSectionHeading>Design</ProjectSectionHeading>
+0047:               <ProjectSectionText as="div">
+0048:                 <List>
+0049:                   <ListItem>
+0050:                     As a non-designer, I don't pretend to have the skills of a seasoned
+0051:                     designer. I actually grabbed this portfolio design from GitHub where
+0052:                     I stumbled upon the work of Hamish Williams, his portfolio.
+0053:                   </ListItem>
+0054:                     <ListItem>I did tweak some things here and there and you'll see the difference once you visit <Link href="https://hamishw.com" target="_blank">his portfolio.</Link></ListItem>
+0055:                     <ListItem>My intention is to have a
+0056:                     presentable portfolio and not market design skills. I do not have the
+0057:                     intention to apply for design positions but if the employer demands it
+0058:                     or needs my assistance on design tasks, I'll do what I can. I'm a
+0059:                     developer and my focus
+0060:                     is on developing software.
+0061:                   </ListItem>
+0062:                   <ListItem>At times, I design a bit but not professionally. I would leverage online resources and design communities like Dribbble to
+0063:                     explore different visual approaches and gather inspiration for my
+0064:                     projects. I then use AI-powered tools to help me
+0065:                     generate ideas and then refining them to fit the needs of the project.</ListItem>
+0066:                 </List>
+0067:               </ProjectSectionText>
+0068:             </ProjectTextRow>
+0069:             <ProjectTextRow width="m">
+0070:               <ProjectSectionHeading>Development</ProjectSectionHeading>
+0071:               <ProjectSectionText as="div">
+0072:                 <List>
+0073:                   <ListItem>
+0074:                     I use <Link href="https://github.com/getwindsurf/windsurf">Windsurf</Link>{' '}
+0075:                     as my text editor, which is a fork of VScode, with the Light+ theme and Consolas as my
+0076:                     typeface of choice.
+0077:                   </ListItem>
+0078:                   <ListItem>
+0079:                     I currently use {browser} for development and general browsing.
+0080:                   </ListItem>
+0081:                   <ListItem>
+0082:                     <Link href="https://reactjs.org/">React</Link> is my front end
+0083:                     Javascript library of choice. I find it to be very intuitive and
+0084:                     effective for building web applications.
+0085:                   </ListItem>
+0086:                   <ListItem>
+0087:                     For CSS I use <Link href="https://tailwindcss.com/">Tailwind CSS</Link>,
+0088:                     it’s great for utility-first CSS and has a really good community and
+0089:                     ecosystem.
+0090:                   </ListItem>
+0091:                   <ListItem>
+0092:                     For Javascript animations I use{' '}
+0093:                     animations that are automatically generated by AI, which allows me to
+0094:                     focus on the function and layout of my components without worrying about
+0095:                     the animation details.
+0096:                   </ListItem>
+0097:                   <ListItem>
+0098:                     For building and testing UI components in isolation I use{' '}
+0099:                     <Link href="https://github.com/shadcn/ui">shadcn/ui</Link>.
+0100:                   </ListItem>
+0101:                 </List>
+0102:               </ProjectSectionText>
+0103:             </ProjectTextRow>
+0104:           </ProjectSectionContent>
+0105:         </ProjectSection>
+0106:         <ProjectSection padding="none" className={styles.section}>
+0107:           <ProjectSectionContent>
+0108:             <ProjectTextRow stretch width="l">
+0109:               <ProjectSectionHeading>System</ProjectSectionHeading>
+0110:               <dl className={styles.systemGrid}>
+0111:                 {gearItems.map(({ label, value }) => (
+0112:                   <div className={styles.systemItem} key={label}>
+0113:                     <dt>{label}</dt>
+0114:                     <dd>{value}</dd>
+0115:                   </div>
+0116:                 ))}
+0117:               </dl>
+0118:             </ProjectTextRow>
+0119:           </ProjectSectionContent>
+0120:         </ProjectSection>
+0121:       </ProjectContainer>
+0122:       <Footer />
+0123:     </>
+0124:   );
+0125: };
+0126: 
+
+=== 4. BUILD ERROR CONTEXT (no build was run) ===
+Latest saved log: project-page-icons-20261130-164612.log
+[2mbuild/server/[22m[36massets/articles.land-in-germany-CnYqEdtP.js                       [39m[1m[2m    3.06 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.finding-my-way-back-to-tech-Bw7MgoSV.js           [39m[1m[2m    3.57 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.from-salesforce-to-personal-projects-CV5ISLXi.js  [39m[1m[2m    3.68 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.teaching-german-tech-DhZaYpVZ.js                  [39m[1m[2m    3.97 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.pivoting-to-salesforce-NzHIWTv6.js                [39m[1m[2m    3.99 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/index-BOxlzcvd.js                                          [39m[1m[2m   18.05 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/server-build-DEfTtw2j.js                                   [39m[1m[33m  577.41 kB[39m[22m
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-Bxtp9_E1.css[22m
+
+[32mΓ£ô built in 1.57s[39m
+
+=== 5. GIT STATUS --SHORT ===
+ M README.md
+ M app/layouts/project/project.jsx
+ M app/routes/home/project-grid.jsx
+ M app/routes/home/project-stacking.jsx
+ M app/routes/home/project-stacking.module.css
+?? .tmp/check-simple-icons.mjs
+?? .tmp/implementation-backup/project-page-icons/
+?? .tmp/implementation-backup/tech-icons-brands/
+?? .tmp/implementation-backup/tech-icons-stacking/
+?? .tmp/implementation-backup/tech-icons/
+?? .tmp/inspection/03-tech-icons-diagnostic.txt
+?? .tmp/inspection/04-project-page-icons-diagnostic.txt
+?? .tmp/inspection/05-apollo-project-icons-diagnostic.txt
+?? .tmp/logs/
+?? .tmp/tech-icons-build.log
+?? .tmp/tp-si-names.mjs
+?? app/components/tech-icon/
