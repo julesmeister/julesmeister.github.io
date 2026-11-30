@@ -1,7 +1,7 @@
 // Tipid assets
-import tipidCalendar from "~/assets/tipid/calendar.jpg";
-import tipidNextGrocery from "~/assets/tipid/next_grocery.jpg";
-import tipidPantry from "~/assets/tipid/pantry_ingredients.jpg";
+import tipidCalendar from "~/assets/tipid/calendar_mobile.jpg";
+import tipidNextGrocery from "~/assets/tipid/next_grocery_mobile.jpg";
+import tipidPantry from "~/assets/tipid/pantry_ingredients_mobile.jpg";
 // Blueprint Flutter assets
 import blueprintFlutterScreenShot from '~/assets/blueprintjs_flutter/home-desktop.png';
 import blueprintFlutterScreenShotCards from '~/assets/blueprintjs_flutter/cards.png';
@@ -83,9 +83,9 @@ export const projectsData = [
       modelType: "phone",
       alt: "Tipid household food budgeting app on Android",
       textures: [
-        { srcSet: `${tipidNextGrocery} 473w`, placeholder: tipidNextGrocery },
-        { srcSet: `${tipidCalendar} 473w`, placeholder: tipidCalendar },
-        { srcSet: `${tipidPantry} 473w`, placeholder: tipidPantry },
+        { srcSet: `${tipidNextGrocery} 462w`, placeholder: tipidNextGrocery },
+        { srcSet: `${tipidCalendar} 462w`, placeholder: tipidCalendar },
+        { srcSet: `${tipidPantry} 462w`, placeholder: tipidPantry },
       ],
     },
   },
