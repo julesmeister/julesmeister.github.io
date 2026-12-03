@@ -7,9 +7,11 @@ import mealPhotos from "~/assets/tipid/recipe_mobile.jpg";
 import switchView from "~/assets/tipid/switch_view_mobile.jpg";
 import tabletPantry from "~/assets/tipid/pantry_ingredients.jpg";
 import tabletCalendar from "~/assets/tipid/calendar.jpg";
+import teamRole from "~/assets/tipid/role.png";
 
 const phone = { width: 462, height: 1000 };
 const tablet = { width: 1000, height: 657 };
+const diagram = { width: 1920, height: 1060 };
 
 /** @type {import("~/components/project-template/project-definition").ProjectDefinition} */
 export const tipidProject = {
@@ -119,6 +121,18 @@ export const tipidProject = {
           "tablet layouts consistent.",
         "A project-local Gradle generator scaffolds new features, from domain model to " +
           "ViewModel and screen, and never overwrites an existing file.",
+      ],
+    },
+    {
+      id: "team-role", type: "features", layout: "grid", delays: [0.2],
+      heading: "My Role on a Full-Stack Team",
+      description: "Tipid is built by a seven-person team across an Android app, a Spring Boot backend and an Angular web app. This is where my part sits.",
+      imageOptions: diagram, imageSizes: "(max-width: 768px) 92vw, 800px",
+      items: [
+        { id: "team-diagram", featureNumber: 7, image: teamRole,
+          title: "Android and Authentication Lead",
+          description: "I own the Android app and its OAuth 2.0 with PKCE sign-in through Amazon Cognito, plus the JWT validation on the Spring Boot API. The Angular web app shares the same sign-in. Every request follows one path: sign in with Cognito, receive an access token, send it as a bearer token to GraphQL, then read and write DynamoDB. Open the diagram to enlarge it.",
+          alt: "Tipid team diagram. Jules Lee, Android developer and authentication lead, owns the Android app (Kotlin, Jetpack Compose, Material 3, Room, Hilt), OAuth 2.0 with PKCE, and JWT validation on the Spring Boot backend. Amazon Cognito sign-in connects the Android app, the Spring Boot, GraphQL and DynamoDB backend, and the Angular web app." },
       ],
     },
     {
