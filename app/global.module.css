@@ -44,6 +44,16 @@
     color: var(--black);
   }
 
+  :global(body[data-theme="light"] ::selection) {
+    background: #285c3a;
+    color: #ffffff;
+  }
+
+  :global(body[data-theme="light"] ::-moz-selection) {
+    background: #285c3a;
+    color: #ffffff;
+  }
+
   :global(:focus) {
     outline: 4px solid var(--text);
     outline-offset: 4px;
