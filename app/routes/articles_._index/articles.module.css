@@ -775,3 +775,39 @@
       font-size: var(--fontSizeH4);
     }
   }
+
+/* Compact articles layout: same design, less wasted space */
+.articles .content { padding: clamp(56px, 8vh, 88px) var(--spaceOuter) var(--spaceXL); }
+.articles .systemLine { min-height: 36px; }
+.articles .header { padding: clamp(1rem, 2.5vw, 1.75rem) 0; }
+.articles .headerEyebrow { margin-bottom: var(--spaceXS); }
+.articles .heading { font-size: clamp(2rem, 3.6vw, 3rem); }
+.articles .headerDescription { margin-top: var(--spaceS); }
+.articles .featuredSection { padding: var(--spaceL) 0 var(--spaceXL); }
+.articles .sectionLabel { margin-bottom: var(--spaceS); }
+.articles [data-featured="true"] .postImage { aspect-ratio: 6.5 / 1; }
+.articles [data-featured="true"] .postDetails { padding: clamp(1rem, 2.2vw, 1.5rem); gap: var(--spaceS); }
+.articles [data-featured="true"] .postDetails h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.articles [data-featured="true"] .postDetails > p { font-size: var(--fontSizeBodyS); }
+.articles .archive { padding-top: var(--spaceXL); }
+.articles .postLink { padding: var(--spaceM) 0; }
+.articles .postDetails { gap: var(--spaceS); padding: var(--spaceS) 0; }
+.articles .postFooter { padding-top: var(--spaceS); }
+@media (min-width: 900px) {
+  .articles .list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spaceXL); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .articles [data-featured="true"] .postImage { aspect-ratio: 4.5 / 1; }
+}
+@media (max-width: 768px) {
+  .articles .content { padding-top: 64px; padding-bottom: var(--spaceL); }
+  .articles .heading { font-size: 1.9rem; }
+  .articles .featuredSection { padding: var(--spaceM) 0 var(--spaceL); }
+  .articles [data-featured="true"] .postImage { aspect-ratio: 3 / 1; }
+  .articles [data-featured="true"] .postDetails h2 { font-size: 1.4rem; }
+  .articles .archive { padding-top: var(--spaceL); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .articles .list .post { transition: transform 0.25s ease; }
+  .articles .list .post:hover { transform: translateY(-2px); }
+}
