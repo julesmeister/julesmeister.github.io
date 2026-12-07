@@ -43,29 +43,47 @@ const CertificateImageButton = ({ image, title, className, imageClassName, sizes
   </button>
 );
 
-const PdfDocumentPreview = ({ documents }) => (
-  <div
-    className={`${styles.certificateImageWrapper} ${styles.documentPreview}`}
-    role="img"
-    aria-label={`${documents.length} PDF certificate${documents.length === 1 ? '' : 's'}`}
-  >
+const PdfDocumentPreview = ({ documents, title }) => {
+  const single = documents.length === 1;
+  const className = [styles.certificateImageWrapper, styles.documentPreview, single ? styles.documentPreviewSingle : ""].join(" ");
+  const sheets = (
     <div className={styles.documentPreviewStack}>
       {documents.slice(0, 3).map((document, index) => (
         <div className={styles.documentSheet} key={document.title}>
           <span className={styles.pdfBadge}>PDF</span>
-          <span className={styles.documentPreviewTitle}>{document.title}</span>
+          <span className={styles.documentPreviewTitle}>{single ? title : document.title}</span>
           <span className={styles.documentPreviewIndex}>
-            {String(index + 1).padStart(2, '0')} / {String(documents.length).padStart(2, '0')}
+            {single
+              ? "Open PDF \u2197"
+              : `${String(index + 1).padStart(2, "0")} / ${String(documents.length).padStart(2, "0")}`}
           </span>
         </div>
       ))}
     </div>
-    <span className={styles.documentCount}>{documents.length} PDF FILES</span>
-  </div>
-);
+  );
 
-const CertificateCard = ({ image, gallery, title, issuer, date, description, documents, onImageClick }) => (
-  <article className={`${styles.certificateCard} ${gallery ? styles.mergedCertificateCard : ''}`}>
+  if (single) {
+    return (
+      <a className={className} href={documents[0].file} target="_blank" rel="noreferrer"
+        aria-label={`Open ${title} certificate PDF`}>
+        {sheets}
+      </a>
+    );
+  }
+
+  return (
+    <div className={className} role="img" aria-label={`${documents.length} PDF certificates`}>
+      {sheets}
+      <span className={styles.documentCount}>{documents.length} PDF FILES</span>
+    </div>
+  );
+};
+
+const CertificateCard = ({ image, gallery, title, issuer, date, description, documents, index = 0, onImageClick }) => (
+  <article
+    className={`${styles.certificateCard} ${gallery ? styles.mergedCertificateCard : ""}`}
+    style={{ "--card-index": index }}
+  >
     {gallery ? (
       <div className={`${styles.certificateImageWrapper} ${styles.mergedCertificateImages}`}>
         <span className={styles.projectIndex}>FLUTTER / DART</span>
@@ -100,7 +118,7 @@ const CertificateCard = ({ image, gallery, title, issuer, date, description, doc
         </span>
       </CertificateImageButton>
     ) : documents ? (
-      <PdfDocumentPreview documents={documents} />
+      <PdfDocumentPreview documents={documents} title={title} />
     ) : null}
     <div className={styles.certificateContent}>
       <h3 className={styles.certificateTitle}>{title}</h3>
@@ -111,16 +129,19 @@ const CertificateCard = ({ image, gallery, title, issuer, date, description, doc
         </p>
       )}
       {description && <p className={styles.certificateDescription}>{description}</p>}
-      {documents && (
+      {documents && documents.length > 1 && (
         <ul className={styles.certificateDocuments}>
           {documents.map((document) => (
             <li key={document.title}>
-              <a href={document.file} target="_blank" rel="noreferrer">
-                {document.title}
-              </a>
+              <a href={document.file} target="_blank" rel="noreferrer">{document.title}</a>
             </li>
           ))}
         </ul>
+      )}
+      {documents && documents.length === 1 && (
+        <a className={styles.pdfLink} href={documents[0].file} target="_blank" rel="noreferrer">
+          Open certificate PDF
+        </a>
       )}
     </div>
   </article>
@@ -137,6 +158,7 @@ export const Certificates = () => {
     <Fragment>
       <ProjectContainer className={styles.certificates}>
         <ProjectHeader
+          className={styles.header}
           title="Certificates"
           description="Course certificates documenting structured learning in software development and creative tools."
         />
@@ -151,11 +173,12 @@ export const Certificates = () => {
             </ProjectTextRow>
             
             <div className={styles.certificatesGrid}>
-              {certificatesData.map((certificate) => (
+              {certificatesData.map((certificate, index) => (
                 <CertificateCard
                   key={certificate.title}
                   {...certificate}
                   onImageClick={handleImageClick}
+                  index={index}
                 />
               ))}
             </div>
