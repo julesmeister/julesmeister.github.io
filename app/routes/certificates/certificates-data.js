@@ -12,8 +12,17 @@ import javaDecisionStatementsCert from '~/assets/certificates/java-foundations-d
 import javaDevelopmentEnvironmentCert from '~/assets/certificates/java-foundations-development-environment.pdf';
 import javaConceptsFeaturesCert from '~/assets/certificates/java-foundations-java-concepts-and-features.pdf';
 import javaOperatorsCert from '~/assets/certificates/java-foundations-java-operators.pdf';
+import harnessEngineeringCapstoneCert from '~/assets/certificates/Harness-Engineering-Capstone-Jules-Lee.pdf';
 
 export const certificatesData = [
+  {
+    title: 'Harness Engineering Capstone',
+    issuer: 'Udacity',
+    description: 'Capstone certificate in Harness Engineering, issued by Udacity.',
+    documents: [
+      { title: 'View certificate PDF', file: harnessEngineeringCapstoneCert },
+    ],
+  },
   {
     title: 'Java Certified Foundations Associate',
     description: 'Six course completion certificates covering Java fundamentals and core language concepts.',

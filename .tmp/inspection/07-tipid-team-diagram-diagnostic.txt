@@ -1,0 +1,2060 @@
+TIPID TEAM ROLE DIAGRAM - PROJECT PAGE DIAGNOSTIC
+Generated: 2026-12-03 16:46:33
+Root: C:\Users\jules.leslie.s.lee\OneDrive - Accenture\Documents\julesmeister.github.io
+
+=== 1. ENVIRONMENT AFTER THE OneDrive MOVE ===
+Root path length: 81
+.git exists: True
+node_modules exists: True
+.wrangler exists: True
+build exists: True
+package-lock.json exists: True
+node v26.7.0
+Branch: master
+Remote:
+  origin	https://github.com/julesmeister/julesmeister.github.io.git (fetch)
+  origin	https://github.com/julesmeister/julesmeister.github.io.git (push)
+Last 3 commits:
+  642be0f Edit about me
+  cf2ad89 add slight movement in mockup
+  05e4410 Update pics
+
+=== 2. SECTION TYPES USED BY ALL *.project.js FILES ===
+  features x13
+  heading x2
+  image-text x18
+  paragraph x5
+  text x22
+  timeline x11
+
+=== 3. HOW THE TEMPLATE SWITCHES ON SECTION TYPE ===
+app\components\project-template\project-sections.jsx:166: block.type === 'heading' ? (
+
+=== 4. IMAGES IN app\assets\tipid (pixel sizes) ===
+  calendar.jpg  1000x657  69.98828125 KB
+  calendar_mobile.jpg  462x1000  53.7236328125 KB
+  meal_ideas_mobile.jpg  462x1000  80.1015625 KB
+  next_grocery.jpg  1000x657  132.1357421875 KB
+  next_grocery_mobile.jpg  462x1000  86.90234375 KB
+  pantry_ingredients.jpg  1000x657  91.3525390625 KB
+  pantry_ingredients_mobile.jpg  462x1000  52.236328125 KB
+  profile_and_household.jpg  1000x657  90.78125 KB
+  recipe.jpg  1000x657  115.2607421875 KB
+  recipe_mobile.jpg  462x1000  104.7158203125 KB
+  role.png  1920x1060  700.849609375 KB
+  store_prices.jpg  1000x657  103.015625 KB
+  switch_view_mobile.jpg  462x1000  68.283203125 KB
+
+=== 5. WHERE IS THE NEW DIAGRAM FILE? (png/jpg/webp, last 3 days) ===
+  [NONE FOUND] Tell me the full path where you saved the diagram.
+
+=== 6. FILE CONTENTS (first 600 lines, each line cut at 240 chars) ===
+
+------------------------------------------------------------
+FILE 01: app\routes\projects.tipid\tipid.project.js
+------------------------------------------------------------
+0001: // @ts-check
+0002: import pantry from "~/assets/tipid/pantry_ingredients_mobile.jpg";
+0003: import calendar from "~/assets/tipid/calendar_mobile.jpg";
+0004: import nextGrocery from "~/assets/tipid/next_grocery_mobile.jpg";
+0005: import mealIdeas from "~/assets/tipid/meal_ideas_mobile.jpg";
+0006: import mealPhotos from "~/assets/tipid/recipe_mobile.jpg";
+0007: import switchView from "~/assets/tipid/switch_view_mobile.jpg";
+0008: import tabletPantry from "~/assets/tipid/pantry_ingredients.jpg";
+0009: import tabletCalendar from "~/assets/tipid/calendar.jpg";
+0010: 
+0011: const phone = { width: 462, height: 1000 };
+0012: const tablet = { width: 1000, height: 657 };
+0013: 
+0014: /** @type {import("~/components/project-template/project-definition").ProjectDefinition} */
+0015: export const tipidProject = {
+0016:   title: "Tipid",
+0017:   description:
+0018:     "Tipid (Filipino for thrifty) is an offline-first Android app that helps a household " +
+0019:     "spend less on food. It tracks the pantry, plans meals on a calendar, builds the next " +
+0020:     "grocery list from those plans, and compares prices recorded from receipts.",
+0021:   roles: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "Apollo GraphQL", "Android"],
+0022:   backgroundImage: nextGrocery,
+0023:   backgroundOptions: { srcSet: `${nextGrocery} 462w`, width: 462, height: 1000, opacity: 0.8 },
+0024:   theme: { primary: "#8BD17C", secondary: "#2F7D4A" },
+0025:   imageViewer: true,
+0026:   sections: [
+0027:     {
+0028:       id: "plan-loop", type: "timeline", layout: "horizontal", offsets: [50, 25, 60],
+0029:       imageOptions: phone, imageSizes: "(max-width: 768px) 90vw, 45vw",
+0030:       items: [
+0031:         { id: "pantry", stepNumber: 1, image: pantry, title: "Know the Pantry",
+0032:           description: "Ingredients grouped by category with search, All, Expiring and Frozen " +
+0033:             "filters, with the days left shown for each item. Edit mode keeps the list current.",
+0034:           alt: "Tipid pantry on a phone listing ingredients by category with days left" },
+0035:         { id: "plan", stepNumber: 2, image: calendar, title: "Plan the Meals",
+0036:           description: "Day, Week and Month views with four meal slots a day: breakfast, lunch, " +
+0037:             "snack and dinner. Swipe a planned meal to remove it, with undo.",
+0038:           alt: "Tipid day calendar on a phone with four meal slots" },
+0039:         { id: "shop", stepNumber: 3, image: nextGrocery, title: "Buy Only What Is Missing",
+0040:           description: "Pick meals from a photo gallery and set servings. Next grocery subtracts " +
+0041:             "the pantry and grocery list, then estimates the trip by store, for a list or a week.",
+0042:           alt: "Tipid Next grocery on a phone with chosen meals and a trip estimate" },
+0043:       ],
+0044:     },
+0045:     {
+0046:       id: "phone-tools", type: "features", layout: "alternating", delays: [0.2, 0.4, 0.6],
+0047:       heading: "Connected Household Tools",
+0048:       description: "Recipes drive plans, plans drive the grocery list, and receipts feed " +
+0049:         "the prices behind every estimate. All of it works on a phone, offline.",
+0050:       imageOptions: phone, imageSizes: "(max-width: 768px) 85vw, 40vw",
+0051:       items: [
+0052:         { id: "meal-ideas", featureNumber: 4, image: mealIdeas, title: "Cook From What You Have",
+0053:           description: "Recommendations use pantry quantity, compatible units, freshness and " +
+0054:             "recorded prices, with an Almost There list for meals one or two items short.",
+0055:           alt: "Tipid Meal ideas on a phone with Ask AI, Paste and New recipe actions" },
+0056:         { id: "meal-photos", featureNumber: 5, image: mealPhotos, title: "Meal Photos, Offline",
+0057:           description: "Long-press a meal to open its gallery. Add photos, paste an image, set a " +
+0058:             "cover, caption and reorder. Photos stay on the device, even offline.",
+0059:           alt: "Tipid meal photo gallery on a phone with a cover photo" },
+0060:         { id: "switch-view", featureNumber: 6, image: switchView, title: "Switch Views Fast",
+0061:           description: "A bottom sheet lists the six Discover views, from Dashboard and Cook " +
+0062:             "today to Meal ideas, Store prices and Next grocery, and marks the current one.",
+0063:           alt: "Tipid Switch view sheet on a phone listing the Discover views" },
+0064:       ],
+0065:     },
+0066:     {
+0067:       id: "offline-first", type: "image-text", heading: "Offline First by Design",
+0068:       paragraphs: [
+0069:         "Pantry, grocery, recipes, meal plans, receipts, prices, ratings and households " +
+0070:           "live in a Room database, so the app is useful without a network.",
+0071:         "Meal photos are compressed JPEG files in app-private storage with one Room row " +
+0072:           "per photo. Plans, recipes and photos already carry household, author, revision " +
+0073:           "and sync-state fields, so sync can be added without reshaping the data.",
+0074:       ],
+0075:       imageOffsets: [7, -7], imageOptions: phone, imageSizes: "(max-width: 768px) 82vw, 36vw",
+0076:       images: [
+0077:         { src: mealPhotos, alt: "Tipid meal photo saved on the device, available offline" },
+0078:         { src: pantry, alt: "Tipid pantry list stored locally in Room" },
+0079:       ],
+0080:     },
+0081:     {
+0082:       id: "ask-ai", type: "text", heading: "Ask AI, Then Confirm",
+0083:       paragraphs: [
+0084:         "Ask AI copies a prompt built from the pantry and saved meals. The JSON reply from " +
+0085:           "any external AI is pasted back and previewed; nothing is saved until confirmed.",
+0086:         "Tipid itself does not call an AI service.",
+0087:       ],
+0088:     },
+0089:     {
+0090:       id: "receipts-household", type: "text", heading: "Receipts, Prices and Household",
+0091:       paragraphs: [
+0092:         "Capture or import receipts, browse purchase history, and swipe to remove non-food " +
+0093:           "receipts or single items. Recorded prices are compared by product and store in pesos.",
+0094:         "The profile shows cooking stats, a weekly food budget and reminders, plus a local " +
+0095:           "household saved on the device.",
+0096:       ],
+0097:     },
+0098:     {
+0099:       id: "tablet-layouts", type: "image-text", heading: "Purpose-Built for Landscape Tablets",
+0100:       paragraphs: [
+0101:         "Tablets get their own layouts instead of a stretched phone screen. The pantry " +
+0102:           "spreads categories across columns, the calendar pairs a month grid with the " +
+0103:           "day plan, and a detail panel opens beside the list.",
+0104:       ],
+0105:       imageOffsets: [6, -6], imageOptions: tablet, imageSizes: "(max-width: 696px) 88vw, 41vw",
+0106:       images: [
+0107:         { src: tabletPantry, alt: "Tipid pantry on a landscape tablet in three columns" },
+0108:         { src: tabletCalendar, alt: "Tipid calendar on a landscape tablet with a month grid" },
+0109:       ],
+0110:     },
+0111:     {
+0112:       id: "architecture", type: "text", heading: "Layered Android Architecture",
+0113:       paragraphs: [
+0114:         "Compose screens talk to ViewModels, ViewModels depend on domain repository " +
+0115:           "interfaces, and Room implementations live in the data layer, with Apollo " +
+0116:           "GraphQL reserved for planned sync.",
+0117:         "Hilt wires the layers and KSP runs the Room and Hilt processors. Shared Tipid " +
+0118:           "sheets, form fields, chips, list rows and buttons keep phone and landscape " +
+0119:           "tablet layouts consistent.",
+0120:         "A project-local Gradle generator scaffolds new features, from domain model to " +
+0121:           "ViewModel and screen, and never overwrites an existing file.",
+0122:       ],
+0123:     },
+0124:     {
+0125:       id: "status", type: "text", heading: "Status and Backend Boundary",
+0126:       paragraphs: [
+0127:         "Working on the device: pantry, calendar planning, Next grocery with pricing, meal " +
+0128:           "ideas with AI import, meal photos, receipts, price comparison and ratings.",
+0129:         "Next: sync through Apollo Kotlin, households shared between accounts, cloud " +
+0130:           "storage for meal photos, and community ratings.",
+0131:         "The app never talks to a database directly. Requests go through Apollo Kotlin to " +
+0132:           "a Spring Boot GraphQL API backed by DynamoDB, and identity always comes from " +
+0133:           "the Amazon Cognito token on the server.",
+0134:       ],
+0135:     },
+0136:   ],
+0137: };
+0138: 
+
+------------------------------------------------------------
+FILE 02: app\routes\projects.tipid\tipid.page.jsx
+------------------------------------------------------------
+0001: import { ProjectTemplate, createProjectMeta } from "~/components/project-template";
+0002: import { tipidProject } from "./tipid.project";
+0003: 
+0004: export const meta = createProjectMeta(tipidProject.title, tipidProject.description);
+0005: 
+0006: export const Tipid = () => <ProjectTemplate {...tipidProject} />;
+0007: 
+
+------------------------------------------------------------
+FILE 03: app\routes\projects.tipid\route.js
+------------------------------------------------------------
+0001: export { Tipid as default, meta } from "./tipid.page";
+0002: 
+
+------------------------------------------------------------
+FILE 04: app\hooks\use-project-page.js
+------------------------------------------------------------
+0001: import { useEffect, useRef, useState, useMemo } from 'react';
+0002: import { 
+0003:   createSectionObserver, 
+0004:   observeSections 
+0005: } from '~/utils/intersection-observers';
+0006: import { 
+0007:   createSectionNavigationHandler, 
+0008:   addSectionNavigationListener 
+0009: } from '~/utils/navigation';
+0010: 
+0011: export const useProjectPage = (sectionNames = []) => {
+0012:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0013:   const [visibleSections, setVisibleSections] = useState([]);
+0014: 
+0015:   // Create refs for each section dynamically
+0016:   const sectionRefs = useMemo(() => 
+0017:     sectionNames.reduce((refs, name) => {
+0018:       refs[name] = { current: null };
+0019:       return refs;
+0020:     }, {}), 
+0021:     [sectionNames]
+0022:   );
+0023: 
+0024:   // Create sections array for navigation
+0025:   const sections = useMemo(() => 
+0026:     sectionNames.map(name => sectionRefs[name]), 
+0027:     [sectionRefs, sectionNames]
+0028:   );
+0029: 
+0030:   // Section intersection observer
+0031:   useEffect(() => {
+0032:     if (!sections.every(section => section.current)) return;
+0033: 
+0034:     const handleSectionChange = (section, entry) => {
+0035:       const sectionIndex = sections.findIndex(s => s.current === section);
+0036:       
+0037:       if (visibleSections.includes(section)) return;
+0038:       
+0039:       setVisibleSections(prevSections => [...prevSections, section]);
+0040:       
+0041:       if (sectionIndex !== -1) {
+0042:         setCurrentSectionIndex(sectionIndex);
+0043:       }
+0044:     };
+0045: 
+0046:     const observer = createSectionObserver(handleSectionChange);
+0047:     observeSections(observer, sections);
+0048:     
+0049:     return () => observer.disconnect();
+0050:   }, [sections, visibleSections]);
+0051: 
+0052:   // Section navigation keyboard handler
+0053:   useEffect(() => {
+0054:     const handler = createSectionNavigationHandler(sections, currentSectionIndex, setCurrentSectionIndex);
+0055:     return addSectionNavigationListener(handler);
+0056:   }, [currentSectionIndex, sections]);
+0057: 
+0058:   return {
+0059:     currentSectionIndex,
+0060:     visibleSections,
+0061:     sectionRefs,
+0062:     sections
+0063:   };
+0064: };
+
+------------------------------------------------------------
+FILE 05: app\hooks\use-project-image-viewer.js
+------------------------------------------------------------
+0001: import { useCallback, useState } from 'react';
+0002: import { useMagnifier } from '~/hooks/use-magnifier';
+0003: 
+0004: const VIEWER_SRC_ATTR = 'data-viewer-src';
+0005: const VIEWER_ALT_ATTR = 'data-viewer-alt';
+0006: 
+0007: // Collect every viewer-enabled image on the page in document order, deduped by src.
+0008: const collectPageImages = () => {
+0009:   if (typeof document === 'undefined') return [];
+0010:   const seen = new Set();
+0011:   const images = [];
+0012:   document.querySelectorAll(`[${VIEWER_SRC_ATTR}]`).forEach(element => {
+0013:     const src = element.getAttribute(VIEWER_SRC_ATTR);
+0014:     if (!src || seen.has(src)) return;
+0015:     seen.add(src);
+0016:     images.push({ src, alt: element.getAttribute(VIEWER_ALT_ATTR) || '' });
+0017:   });
+0018:   return images;
+0019: };
+0020: 
+0021: export const useProjectImageViewer = () => {
+0022:   const [images, setImages] = useState([]);
+0023:   const [currentImageIndex, setCurrentImageIndex] = useState(-1);
+0024:   const { magnifier, showMagnifier, hideMagnifier, updateMagnifier } = useMagnifier();
+0025: 
+0026:   const openImage = useCallback((src, alt) => {
+0027:     const pageImages = collectPageImages();
+0028:     let index = pageImages.findIndex(image => image.src === src);
+0029:     if (index === -1) {
+0030:       pageImages.push({ src, alt });
+0031:       index = pageImages.length - 1;
+0032:     }
+0033:     hideMagnifier();
+0034:     setImages(pageImages);
+0035:     setCurrentImageIndex(index);
+0036:   }, [hideMagnifier]);
+0037: 
+0038:   const getImageHandlers = useCallback((image, alt) => ({
+0039:     [VIEWER_SRC_ATTR]: image,
+0040:     [VIEWER_ALT_ATTR]: alt,
+0041:     onClick: () => openImage(image, alt),
+0042:     onMouseMove: event => updateMagnifier(event, image),
+0043:     onMouseEnter: event => showMagnifier(event, image),
+0044:     onMouseLeave: hideMagnifier,
+0045:   }), [openImage, hideMagnifier, showMagnifier, updateMagnifier]);
+0046: 
+0047:   const closeImage = useCallback(() => setCurrentImageIndex(-1), []);
+0048: 
+0049:   const onPreviousImage = useCallback(() => {
+0050:     setCurrentImageIndex(index => (index > 0 ? index - 1 : index));
+0051:   }, []);
+0052: 
+0053:   const onNextImage = useCallback(() => {
+0054:     setCurrentImageIndex(index => (index >= 0 && index < images.length - 1 ? index + 1 : index));
+0055:   }, [images.length]);
+0056: 
+0057:   const selectedImage = currentImageIndex >= 0 ? images[currentImageIndex] || null : null;
+0058: 
+0059:   return {
+0060:     selectedImage,
+0061:     magnifier,
+0062:     getImageHandlers,
+0063:     closeImage,
+0064:     allImages: images,
+0065:     currentImageIndex,
+0066:     onPreviousImage,
+0067:     onNextImage,
+0068:   };
+0069: };
+0070: 
+
+------------------------------------------------------------
+FILE 06: app\components\image\image.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Icon } from '~/components/icon';
+0003: import { useTheme } from '~/components/theme-provider';
+0004: import { useReducedMotion } from 'framer-motion';
+0005: import { useHasMounted, useInViewport } from '~/hooks';
+0006: import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+0007: import { resolveSrcFromSrcSet } from '~/utils/image';
+0008: import { classes, cssProps, numToMs } from '~/utils/style';
+0009: import styles from './image.module.css';
+0010: 
+0011: export const Image = ({
+0012:   className,
+0013:   style,
+0014:   reveal,
+0015:   delay = 0,
+0016:   raised,
+0017:   src: baseSrc,
+0018:   srcSet,
+0019:   placeholder,
+0020:   ...rest
+0021: }) => {
+0022:   const [loaded, setLoaded] = useState(false);
+0023:   const { theme } = useTheme();
+0024:   const containerRef = useRef();
+0025:   const src = baseSrc || srcSet.split(' ')[0];
+0026:   const inViewport = useInViewport(containerRef, !getIsVideo(src));
+0027: 
+0028:   const onLoad = useCallback(() => {
+0029:     setLoaded(true);
+0030:   }, []);
+0031: 
+0032:   return (
+0033:     <div
+0034:       className={classes(styles.image, className)}
+0035:       data-visible={inViewport || loaded}
+0036:       data-reveal={reveal}
+0037:       data-raised={raised}
+0038:       data-theme={theme}
+0039:       style={cssProps({ delay: numToMs(delay) }, style)}
+0040:       ref={containerRef}
+0041:     >
+0042:       <ImageElements
+0043:         delay={delay}
+0044:         onLoad={onLoad}
+0045:         loaded={loaded}
+0046:         inViewport={inViewport}
+0047:         reveal={reveal}
+0048:         src={src}
+0049:         srcSet={srcSet}
+0050:         placeholder={placeholder}
+0051:         {...rest}
+0052:       />
+0053:     </div>
+0054:   );
+0055: };
+0056: 
+0057: const ImageElements = ({
+0058:   onLoad,
+0059:   loaded,
+0060:   inViewport,
+0061:   srcSet,
+0062:   placeholder,
+0063:   delay,
+0064:   src,
+0065:   alt,
+0066:   play = true,
+0067:   restartOnPause,
+0068:   reveal,
+0069:   sizes,
+0070:   width,
+0071:   height,
+0072:   noPauseButton,
+0073:   cover,
+0074:   ...rest
+0075: }) => {
+0076:   const reduceMotion = useReducedMotion();
+0077:   const [showPlaceholder, setShowPlaceholder] = useState(true);
+0078:   const [playing, setPlaying] = useState(!reduceMotion);
+0079:   const [videoSrc, setVideoSrc] = useState();
+0080:   const [videoInteracted, setVideoInteracted] = useState(false);
+0081:   const placeholderRef = useRef();
+0082:   const videoRef = useRef();
+0083:   const isVideo = getIsVideo(src);
+0084:   const showFullRes = inViewport;
+0085:   const hasMounted = useHasMounted();
+0086: 
+0087:   useEffect(() => {
+0088:     const resolveVideoSrc = async () => {
+0089:       const resolvedVideoSrc = await resolveSrcFromSrcSet({ srcSet, sizes });
+0090:       setVideoSrc(resolvedVideoSrc);
+0091:     };
+0092: 
+0093:     if (isVideo && srcSet) {
+0094:       resolveVideoSrc();
+0095:     } else if (isVideo) {
+0096:       setVideoSrc(src);
+0097:     }
+0098:   }, [isVideo, sizes, src, srcSet]);
+0099: 
+0100:   useEffect(() => {
+0101:     if (!videoRef.current || !videoSrc) return;
+0102: 
+0103:     const playVideo = () => {
+0104:       setPlaying(true);
+0105:       videoRef.current.play();
+0106:     };
+0107: 
+0108:     const pauseVideo = () => {
+0109:       setPlaying(false);
+0110:       videoRef.current.pause();
+0111:     };
+0112: 
+0113:     if (!play) {
+0114:       pauseVideo();
+0115: 
+0116:       if (restartOnPause) {
+0117:         videoRef.current.currentTime = 0;
+0118:       }
+0119:     }
+0120: 
+0121:     if (videoInteracted) return;
+0122: 
+0123:     if (!inViewport) {
+0124:       pauseVideo();
+0125:     } else if (inViewport && !reduceMotion && play) {
+0126:       playVideo();
+0127:     }
+0128:   }, [inViewport, play, reduceMotion, restartOnPause, videoInteracted, videoSrc]);
+0129: 
+0130:   const togglePlaying = event => {
+0131:     event.preventDefault();
+0132: 
+0133:     setVideoInteracted(true);
+0134: 
+0135:     if (videoRef.current.paused) {
+0136:       setPlaying(true);
+0137:       videoRef.current.play();
+0138:     } else {
+0139:       setPlaying(false);
+0140:       videoRef.current.pause();
+0141:     }
+0142:   };
+0143: 
+0144:   return (
+0145:     <div
+0146:       className={styles.elementWrapper}
+0147:       data-reveal={reveal}
+0148:       data-visible={inViewport || loaded}
+0149:       style={cssProps({ delay: numToMs(delay + 1000) })}
+0150:     >
+0151:       {isVideo && hasMounted && (
+0152:         <Fragment>
+0153:           <video
+0154:             muted
+0155:             loop
+0156:             playsInline
+0157:             className={styles.element}
+0158:             data-loaded={loaded}
+0159:             data-cover={cover}
+0160:             autoPlay={!reduceMotion}
+0161:             onLoadStart={onLoad}
+0162:             src={videoSrc}
+0163:             aria-label={alt}
+0164:             ref={videoRef}
+0165:             {...rest}
+0166:           />
+0167:           {!noPauseButton && (
+0168:             <Button className={styles.button} onClick={togglePlaying}>
+0169:               <Icon icon={playing ? 'pause' : 'play'} />
+0170:               {playing ? 'Pause' : 'Play'}
+0171:             </Button>
+0172:           )}
+0173:         </Fragment>
+0174:       )}
+0175:       {!isVideo && (
+0176:         <img
+0177:           className={styles.element}
+0178:           data-loaded={loaded}
+0179:           data-cover={cover}
+0180:           onLoad={onLoad}
+0181:           decoding="async"
+0182:           src={showFullRes ? src : undefined}
+0183:           srcSet={showFullRes ? srcSet : undefined}
+0184:           width={width}
+0185:           height={height}
+0186:           alt={alt}
+0187:           sizes={sizes}
+0188:           {...rest}
+0189:         />
+0190:       )}
+0191:       {showPlaceholder && (
+0192:         <img
+0193:           aria-hidden
+0194:           className={styles.placeholder}
+0195:           data-loaded={loaded}
+0196:           data-cover={cover}
+0197:           style={cssProps({ delay: numToMs(delay) })}
+0198:           ref={placeholderRef}
+0199:           src={placeholder}
+0200:           width={width}
+0201:           height={height}
+0202:           onTransitionEnd={() => setShowPlaceholder(false)}
+0203:           decoding="async"
+0204:           loading="lazy"
+0205:           alt=""
+0206:           role="presentation"
+0207:         />
+0208:       )}
+0209:     </div>
+0210:   );
+0211: };
+0212: 
+0213: function getIsVideo(src) {
+0214:   return typeof src === 'string' && src.includes('.mp4');
+0215: }
+0216: 
+
+------------------------------------------------------------
+FILE 07: scripts\prerender-github.mjs
+------------------------------------------------------------
+0001: import { spawn } from 'node:child_process';
+0002: import {
+0003:   cp,
+0004:   mkdir,
+0005:   rm,
+0006:   writeFile,
+0007: } from 'node:fs/promises';
+0008: import path from 'node:path';
+0009: 
+0010: const projectRoot =
+0011:   process.cwd();
+0012: 
+0013: const clientDirectory =
+0014:   path.join(
+0015:     projectRoot,
+0016:     'build',
+0017:     'client'
+0018:   );
+0019: 
+0020: const outputDirectory =
+0021:   path.join(
+0022:     projectRoot,
+0023:     'build',
+0024:     'github-pages'
+0025:   );
+0026: 
+0027: const serverOrigin =
+0028:   'http://127.0.0.1:8788';
+0029: 
+0030: const routes = [
+0031:   '/',
+0032: 
+0033:   '/home',
+0034:   '/certificates',
+0035:   '/contact',
+0036:   '/uses',
+0037: 
+0038:   '/privacy/sangfroid',
+0039: 
+0040:   '/articles',
+0041:   '/articles/finding-my-way-back-to-tech',
+0042:   '/articles/from-salesforce-to-personal-projects',
+0043:   '/articles/land-in-germany',
+0044:   '/articles/pivoting-to-salesforce',
+0045:   '/articles/shift-focus',
+0046:   '/articles/teaching-german-tech',
+0047: 
+0048:   '/projects/contact-management-app',
+0049:   '/projects/airlineCrewScheduling',
+0050:   '/projects/blueprintjs_flutter',
+0051:   '/projects/orbitandchillmobile',
+0052:   '/projects/deutschcraftchat',
+0053:   '/projects/lotelreactnative',
+0054:   '/projects/testmanshipwebv2',
+0055:   '/projects/orbitandchill',
+0056:   '/projects/rent-a-friend',
+0057:   '/projects/deutschcraft',
+0058:   '/projects/lotelkotlin',
+0059:   '/projects/testmanship',
+0060:   '/projects/sweldo-old',
+0061:   '/projects/tipid',
+0062:   '/projects/sangfroid',
+0063:   '/projects/cTrader',
+0064:   '/projects/sweldo',
+0065:   '/projects/lotel',
+0066: ];
+0067: 
+0068: const sleep =
+0069:   milliseconds =>
+0070:     new Promise(
+0071:       resolve =>
+0072:         setTimeout(
+0073:           resolve,
+0074:           milliseconds
+0075:         )
+0076:     );
+0077: 
+0078: async function waitForServer() {
+0079:   const maximumAttempts =
+0080:     60;
+0081: 
+0082:   for (
+0083:     let attempt = 1;
+0084:     attempt <= maximumAttempts;
+0085:     attempt += 1
+0086:   ) {
+0087:     try {
+0088:       const response =
+0089:         await fetch(
+0090:           serverOrigin,
+0091:           {
+0092:             redirect: 'follow',
+0093:           }
+0094:         );
+0095: 
+0096:       if (
+0097:         response.ok
+0098:       ) {
+0099:         console.log(
+0100:           `Wrangler server is ready after ${attempt} attempt(s).`
+0101:         );
+0102: 
+0103:         return;
+0104:       }
+0105:     } catch {
+0106:       /*
+0107:        * Wrangler is still starting.
+0108:        */
+0109:     }
+0110: 
+0111:     await sleep(
+0112:       1_000
+0113:     );
+0114:   }
+0115: 
+0116:   throw new Error(
+0117:     `Wrangler did not become available at ${serverOrigin} within ${maximumAttempts} seconds.`
+0118:   );
+0119: }
+0120: 
+0121: function getOutputFile(
+0122:   route
+0123: ) {
+0124:   if (
+0125:     route === '/'
+0126:   ) {
+0127:     return path.join(
+0128:       outputDirectory,
+0129:       'index.html'
+0130:     );
+0131:   }
+0132: 
+0133:   const normalizedRoute =
+0134:     route.replace(
+0135:       /^\/+|\/+$/g,
+0136:       ''
+0137:     );
+0138: 
+0139:   return path.join(
+0140:     outputDirectory,
+0141:     normalizedRoute,
+0142:     'index.html'
+0143:   );
+0144: }
+0145: 
+0146: function makeGitHubPagesHtml(
+0147:   html
+0148: ) {
+0149:   const githubPagesNavigationScript =
+0150:     `
+0151: <script>
+0152: (function () {
+0153:   function normalizeInternalUrl(url) {
+0154:     if (url.origin !== window.location.origin) {
+0155:       return null;
+0156:     }
+0157: 
+0158:     const pathname = url.pathname;
+0159: 
+0160:     if (
+0161:       pathname.startsWith('/assets/') ||
+0162:       pathname.startsWith('/api/') ||
+0163:       pathname.includes('.') ||
+0164:       pathname === '/'
+0165:     ) {
+0166:       return url.href;
+0167:     }
+0168: 
+0169:     if (!pathname.endsWith('/')) {
+0170:       url.pathname = pathname + '/';
+0171:     }
+0172: 
+0173:     return url.href;
+0174:   }
+0175: 
+0176:   document.addEventListener(
+0177:     'click',
+0178:     function (event) {
+0179:       const anchor =
+0180:         event.target.closest('a');
+0181: 
+0182:       if (!anchor) return;
+0183:       if (event.defaultPrevented) return;
+0184:       if (event.button !== 0) return;
+0185: 
+0186:       if (
+0187:         event.metaKey ||
+0188:         event.ctrlKey ||
+0189:         event.shiftKey ||
+0190:         event.altKey
+0191:       ) {
+0192:         return;
+0193:       }
+0194: 
+0195:       if (
+0196:         anchor.target &&
+0197:         anchor.target !== '_self'
+0198:       ) {
+0199:         return;
+0200:       }
+0201: 
+0202:       if (
+0203:         anchor.hasAttribute('download')
+0204:       ) {
+0205:         return;
+0206:       }
+0207: 
+0208:       const href =
+0209:         anchor.getAttribute('href');
+0210: 
+0211:       if (!href) return;
+0212:       if (href.startsWith('#')) return;
+0213:       if (href.startsWith('mailto:')) return;
+0214:       if (href.startsWith('tel:')) return;
+0215:       if (href.startsWith('javascript:')) return;
+0216: 
+0217:       const url =
+0218:         new URL(
+0219:           anchor.href,
+0220:           window.location.href
+0221:         );
+0222: 
+0223:       if (
+0224:         url.origin !==
+0225:         window.location.origin
+0226:       ) {
+0227:         return;
+0228:       }
+0229: 
+0230:       const destination =
+0231:         normalizeInternalUrl(
+0232:           url
+0233:         );
+0234: 
+0235:       if (!destination) return;
+0236: 
+0237:       event.preventDefault();
+0238:       event.stopImmediatePropagation();
+0239: 
+0240:       window.location.assign(
+0241:         destination
+0242:       );
+0243:     },
+0244:     true
+0245:   );
+0246: })();
+0247: </script>`;
+0248: 
+0249:   return html
+0250:     .replaceAll(
+0251:       'https://julesmeister.pages.dev',
+0252:       'https://julesmeister.github.io'
+0253:     )
+0254:     .replaceAll(
+0255:       'action="/api/set-theme"',
+0256:       'action="https://julesmeister.pages.dev/api/set-theme"'
+0257:     )
+0258:     .replace(
+0259:       '</body>',
+0260:       `${githubPagesNavigationScript}</body>`
+0261:     );
+0262: }
+0263: 
+0264: async function prerenderRoute(
+0265:   route
+0266: ) {
+0267:   const staticRoute =
+0268:     route === '/'
+0269:       ? '/'
+0270:       : `${route.replace(/\/+$/, '')}/`;
+0271: 
+0272:   const requestUrl =
+0273:     `${serverOrigin}${staticRoute}`;
+0274: 
+0275:   console.log(
+0276:     `Prerendering ${requestUrl}`
+0277:   );
+0278: 
+0279:   const response =
+0280:     await fetch(
+0281:       requestUrl,
+0282:       {
+0283:         redirect: 'follow',
+0284:         headers: {
+0285:           'User-Agent':
+0286:             'GitHub-Pages-Prerender/1.0',
+0287:         },
+0288:       }
+0289:     );
+0290: 
+0291:   if (
+0292:     !response.ok
+0293:   ) {
+0294:     throw new Error(
+0295:       `Prerender failed for ${staticRoute}: ${response.status} ${response.statusText}`
+0296:     );
+0297:   }
+0298: 
+0299:   const contentType =
+0300:     response.headers.get(
+0301:       'content-type'
+0302:     ) ?? '';
+0303: 
+0304:   if (
+0305:     !contentType.includes(
+0306:       'text/html'
+0307:     )
+0308:   ) {
+0309:     throw new Error(
+0310:       `Expected HTML for ${staticRoute}, but received "${contentType}".`
+0311:     );
+0312:   }
+0313: 
+0314:   const responseHtml =
+0315:     await response.text();
+0316: 
+0317:   const html =
+0318:     makeGitHubPagesHtml(
+0319:       responseHtml
+0320:     );
+0321: 
+0322:   const outputFile =
+0323:     getOutputFile(
+0324:       route
+0325:     );
+0326: 
+0327:   await mkdir(
+0328:     path.dirname(
+0329:       outputFile
+0330:     ),
+0331:     {
+0332:       recursive: true,
+0333:     }
+0334:   );
+0335: 
+0336:   await writeFile(
+0337:     outputFile,
+0338:     html,
+0339:     'utf8'
+0340:   );
+0341: 
+0342:   console.log(
+0343:     `Created ${path.relative(projectRoot, outputFile)}`
+0344:   );
+0345: }
+0346: 
+0347: async function main() {
+0348:   await rm(
+0349:     outputDirectory,
+0350:     {
+0351:       recursive: true,
+0352:       force: true,
+0353:     }
+0354:   );
+0355: 
+0356:   await mkdir(
+0357:     outputDirectory,
+0358:     {
+0359:       recursive: true,
+0360:     }
+0361:   );
+0362: 
+0363:   await cp(
+0364:     clientDirectory,
+0365:     outputDirectory,
+0366:     {
+0367:       recursive: true,
+0368:     }
+0369:   );
+0370: 
+0371:   const wranglerCommand =
+0372:     process.platform === 'win32'
+0373:       ? path.join(
+0374:           projectRoot,
+0375:           'node_modules',
+0376:           '.bin',
+0377:           'wrangler.cmd'
+0378:         )
+0379:       : path.join(
+0380:           projectRoot,
+0381:           'node_modules',
+0382:           '.bin',
+0383:           'wrangler'
+0384:         );
+0385: 
+0386:   const wrangler =
+0387:     spawn(
+0388:       wranglerCommand,
+0389:       [
+0390:         'pages',
+0391:         'dev',
+0392:         './build/client',
+0393:         '--ip',
+0394:         '127.0.0.1',
+0395:         '--port',
+0396:         '8788',
+0397:       ],
+0398:       {
+0399:         cwd:
+0400:           projectRoot,
+0401:         env: {
+0402:           ...process.env,
+0403:           SESSION_SECRET:
+0404:             process.env.SESSION_SECRET ??
+0405:             'github-pages-prerender-build-only-secret',
+0406:         },
+0407:         stdio: [
+0408:           'ignore',
+0409:           'pipe',
+0410:           'pipe',
+0411:         ],
+0412:         shell:
+0413:           process.platform === 'win32',
+0414:       }
+0415:     );
+0416: 
+0417:   wrangler.stdout.on(
+0418:     'data',
+0419:     data => {
+0420:       process.stdout.write(
+0421:         `[wrangler] ${data}`
+0422:       );
+0423:     }
+0424:   );
+0425: 
+0426:   wrangler.stderr.on(
+0427:     'data',
+0428:     data => {
+0429:       process.stderr.write(
+0430:         `[wrangler] ${data}`
+0431:       );
+0432:     }
+0433:   );
+0434: 
+0435:   let wranglerExited =
+0436:     false;
+0437: 
+0438:   wrangler.on(
+0439:     'exit',
+0440:     code => {
+0441:       wranglerExited =
+0442:         true;
+0443: 
+0444:       if (
+0445:         code !== 0 &&
+0446:         code !== null
+0447:       ) {
+0448:         console.error(
+0449:           `Wrangler exited unexpectedly with code ${code}.`
+0450:         );
+0451:       }
+0452:     }
+0453:   );
+0454: 
+0455:   try {
+0456:     await waitForServer();
+0457: 
+0458:     for (
+0459:       const route of routes
+0460:     ) {
+0461:       if (
+0462:         wranglerExited
+0463:       ) {
+0464:         throw new Error(
+0465:           'Wrangler exited before prerendering completed.'
+0466:         );
+0467:       }
+0468: 
+0469:       await prerenderRoute(
+0470:         route
+0471:       );
+0472:     }
+0473: 
+0474:     const homeResponse =
+0475:       await fetch(
+0476:         serverOrigin
+0477:       );
+0478: 
+0479:     if (
+0480:       !homeResponse.ok
+0481:     ) {
+0482:       throw new Error(
+0483:         `Unable to build GitHub Pages fallback: ${homeResponse.status} ${homeResponse.statusText}`
+0484:       );
+0485:     }
+0486: 
+0487:     const homeHtml =
+0488:       await homeResponse.text();
+0489: 
+0490:     const notFoundHtml =
+0491:       makeGitHubPagesHtml(
+0492:         homeHtml
+0493:       );
+0494: 
+0495:     await writeFile(
+0496:       path.join(
+0497:         outputDirectory,
+0498:         '404.html'
+0499:       ),
+0500:       notFoundHtml,
+0501:       'utf8'
+0502:     );
+0503: 
+0504:     await writeFile(
+0505:       path.join(
+0506:         outputDirectory,
+0507:         '.nojekyll'
+0508:       ),
+0509:       '',
+0510:       'utf8'
+0511:     );
+0512: 
+0513:     console.log('');
+0514:     console.log(
+0515:       'GitHub Pages prerender completed successfully.'
+0516:     );
+0517: 
+0518:     console.log(
+0519:       `Output: ${outputDirectory}`
+0520:     );
+0521: 
+0522:     console.log(
+0523:       `Routes: ${routes.length}`
+0524:     );
+0525:   } finally {
+0526:     if (
+0527:       !wranglerExited
+0528:     ) {
+0529:       wrangler.kill(
+0530:         'SIGTERM'
+0531:       );
+0532:     }
+0533:   }
+0534: }
+0535: 
+0536: main()
+0537:   .catch(
+0538:     error => {
+0539:       console.error('');
+0540:       console.error(
+0541:         'GitHub Pages prerender failed.'
+0542:       );
+0543: 
+0544:       console.error(
+0545:         error
+0546:       );
+0547: 
+0548:       process.exitCode =
+0549:         1;
+0550:     }
+0551:   );
+
+------------------------------------------------------------
+FILE 08: app\components\project-template\index.js
+------------------------------------------------------------
+0001: export { ProjectTemplate, createProjectMeta } from './project-template';
+0002: export { ProjectImageViewer } from './project-image-viewer';
+
+------------------------------------------------------------
+FILE 09: app\components\project-template\project-definition.d.ts
+------------------------------------------------------------
+0001: export type ProjectImageOptions = {
+0002:   width?: number;
+0003:   height?: number;
+0004: };
+0005: 
+0006: export type TimelineSection = {
+0007:   id: string;
+0008:   type: 'timeline';
+0009:   layout?: 'horizontal' | 'vertical';
+0010:   padding?: 'top' | 'none' | 'both';
+0011:   offsets?: number[];
+0012:   imageOptions?: ProjectImageOptions;
+0013:   imageSizes?: string;
+0014:   items: Array<{
+0015:     id?: string;
+0016:     stepNumber: number;
+0017:     image: string;
+0018:     title: string;
+0019:     description: string;
+0020:     alt?: string;
+0021:   }>;
+0022: };
+0023: 
+0024: export type FeatureSection = {
+0025:   id: string;
+0026:   type: 'features';
+0027:   layout?: 'alternating' | 'grid';
+0028:   heading: string;
+0029:   description?: string;
+0030:   delays?: number[];
+0031:   imageOptions?: ProjectImageOptions;
+0032:   imageSizes?: string;
+0033:   items: Array<{
+0034:     id?: string;
+0035:     featureNumber: number;
+0036:     image: string;
+0037:     title: string;
+0038:     description: string;
+0039:     alt?: string;
+0040:   }>;
+0041: };
+0042: 
+0043: export type ImageTextSection = {
+0044:   id: string;
+0045:   type: 'image-text';
+0046:   heading: string;
+0047:   paragraphs: string[];
+0048:   imageOffsets?: number[];
+0049:   imageOptions?: ProjectImageOptions;
+0050:   imageSizes?: string;
+0051:   images: Array<{ src: string; alt: string }>;
+0052: };
+0053: 
+0054: export type TextSegment = string | { text: string; href: string };
+0055: 
+0056: export type TextBlock =
+0057:   | { type: 'heading'; text: string }
+0058:   | { type: 'paragraph'; content: string | TextSegment[] };
+0059: 
+0060: export type TextSection = {
+0061:   id: string;
+0062:   type: 'text';
+0063:   heading?: string;
+0064:   paragraphs?: string[];
+0065:   blocks?: TextBlock[];
+0066: };
+0067: 
+0068: export type ProjectSection =
+0069:   | TimelineSection
+0070:   | FeatureSection
+0071:   | ImageTextSection
+0072:   | TextSection;
+0073: 
+0074: export type ProjectDefinition = {
+0075:   title: string;
+0076:   description: string;
+0077:   roles?: string[];
+0078:   url?: string;
+0079:   linkLabel?: string;
+0080:   secondaryUrl?: string;
+0081:   secondaryLinkLabel?: string;
+0082:   pdfUrl?: string;
+0083:   pdfLinkLabel?: string;
+0084:   backgroundImage?: string;
+0085:   backgroundOptions?: {
+0086:     srcSet?: string;
+0087:     width?: number;
+0088:     height?: number;
+0089:     opacity?: number;
+0090:   };
+0091:   theme?: {
+0092:     primary?: string;
+0093:     secondary?: string;
+0094:   };
+0095:   imageViewer?: boolean;
+0096:   sections: ProjectSection[];
+0097: };
+
+------------------------------------------------------------
+FILE 10: app\components\project-template\project-image-viewer.jsx
+------------------------------------------------------------
+0001: import { Modal } from '~/components/Modal/Modal';
+0002: import '~/styles/project-interactions.css';
+0003: 
+0004: const ChevronIcon = ({ direction }) => (
+0005:   <svg
+0006:     width="28"
+0007:     height="28"
+0008:     viewBox="0 0 24 24"
+0009:     fill="none"
+0010:     stroke="currentColor"
+0011:     strokeWidth="2.5"
+0012:     strokeLinecap="round"
+0013:     strokeLinejoin="round"
+0014:     aria-hidden="true"
+0015:   >
+0016:     {direction === 'left' ? <path d="M15 18l-6-6 6-6" /> : <path d="M9 18l6-6-6-6" />}
+0017:   </svg>
+0018: );
+0019: 
+0020: const stopPropagation = event => event.stopPropagation();
+0021: 
+0022: export const ProjectImageViewer = ({
+0023:   magnifier,
+0024:   selectedImage,
+0025:   closeImage,
+0026:   allImages = [],
+0027:   currentImageIndex = -1,
+0028:   onPreviousImage,
+0029:   onNextImage,
+0030: }) => {
+0031:   const hasMultipleImages = allImages.length > 1;
+0032:   const canGoPrevious = currentImageIndex > 0;
+0033:   const canGoNext = currentImageIndex >= 0 && currentImageIndex < allImages.length - 1;
+0034: 
+0035:   return (
+0036:     <>
+0037:       {magnifier.isVisible && (
+0038:         <div
+0039:           className="magnifier"
+0040:           style={{
+0041:             left: magnifier.x,
+0042:             top: magnifier.y,
+0043:             backgroundImage: `url(${magnifier.currentImage})`,
+0044:             backgroundPosition: `${magnifier.backgroundX}% ${magnifier.backgroundY}%`,
+0045:           }}
+0046:         />
+0047:       )}
+0048:       {selectedImage && (
+0049:         <Modal
+0050:           isOpen={!!selectedImage}
+0051:           onClose={closeImage}
+0052:           onPrevious={onPreviousImage}
+0053:           onNext={onNextImage}
+0054:           hasPrevious={canGoPrevious}
+0055:           hasNext={canGoNext}
+0056:         >
+0057:           {hasMultipleImages && (
+0058:             <button
+0059:               type="button"
+0060:               className="modalNavButton prev"
+0061:               onClick={event => {
+0062:                 event.stopPropagation();
+0063:                 onPreviousImage?.();
+0064:               }}
+0065:               onKeyDown={stopPropagation}
+0066:               disabled={!canGoPrevious}
+0067:               aria-label="Previous image"
+0068:               title="Previous (←)"
+0069:             >
+0070:               <ChevronIcon direction="left" />
+0071:             </button>
+0072:           )}
+0073:           <div
+0074:             className="modalImageContainer"
+0075:             role="presentation"
+0076:             onClick={stopPropagation}
+0077:             onKeyDown={stopPropagation}
+0078:           >
+0079:             <img
+0080:               key={selectedImage.src}
+0081:               src={selectedImage.src}
+0082:               alt={selectedImage.alt}
+0083:               className="modalImage"
+0084:               decoding="async"
+0085:             />
+0086:             <p className="modalCaption">{selectedImage.alt}</p>
+0087:             {hasMultipleImages && (
+0088:               <span className="modalImageCounter">
+0089:                 {currentImageIndex + 1} / {allImages.length}
+0090:               </span>
+0091:             )}
+0092:           </div>
+0093:           {hasMultipleImages && (
+0094:             <button
+0095:               type="button"
+0096:               className="modalNavButton next"
+0097:               onClick={event => {
+0098:                 event.stopPropagation();
+0099:                 onNextImage?.();
+0100:               }}
+0101:               onKeyDown={stopPropagation}
+0102:               disabled={!canGoNext}
+0103:               aria-label="Next image"
+0104:               title="Next (→)"
+0105:             >
+0106:               <ChevronIcon direction="right" />
+0107:             </button>
+0108:           )}
+0109:         </Modal>
+0110:       )}
+0111:     </>
+0112:   );
+0113: };
+0114: 
+
+------------------------------------------------------------
+FILE 11: app\components\project-template\project-sections.jsx
+------------------------------------------------------------
+0001: import { useEffect, useState } from 'react';
+0002: import { Image } from '~/components/image';
+0003: import { Link } from '~/components/link';
+0004: import {
+0005:   ProjectSection,
+0006:   ProjectSectionColumns,
+0007:   ProjectSectionContent,
+0008:   ProjectSectionHeading,
+0009:   ProjectSectionText,
+0010: } from '~/layouts/project';
+0011: import { createImageVariants } from '~/utils/project-helpers';
+0012: import styles from './project-sections.module.css';
+0013: 
+0014: // Natural width/height ratio, so CSS can shrink the frame to exactly the visible image.
+0015: const useImageRatio = (src) => {
+0016:   const [ratio, setRatio] = useState();
+0017: 
+0018:   useEffect(() => {
+0019:     if (!src) return undefined;
+0020:     const probe = new window.Image();
+0021:     const update = () => {
+0022:       if (probe.naturalHeight) setRatio(probe.naturalWidth / probe.naturalHeight);
+0023:     };
+0024:     probe.onload = update;
+0025:     probe.src = src;
+0026:     if (probe.complete) update();
+0027:     return () => {
+0028:       probe.onload = null;
+0029:     };
+0030:   }, [src]);
+0031: 
+0032:   return ratio;
+0033: };
+0034: 
+0035: const ImageFrame = ({ image, alt, section, className, getImageHandlers, style, children }) => {
+0036:   const ratio = useImageRatio(image);
+0037: 
+0038:   return (
+0039:     <div
+0040:       className={className}
+0041:       style={ratio ? { ...style, '--image-ratio': ratio } : style}
+0042:       {...getImageHandlers?.(image, alt)}
+0043:     >
+0044:       {children}
+0045:       <Image
+0046:         {...createImageVariants(image, alt, {
+0047:           ...section.imageOptions,
+0048:           sizes: section.imageSizes,
+0049:         })}
+0050:       />
+0051:     </div>
+0052:   );
+0053: };
+0054: 
+0055: const TimelineSection = ({ section, sectionRef, getImageHandlers }) => (
+0056:   <ProjectSection padding={section.padding || 'top'} ref={sectionRef}>
+0057:     <ProjectSectionContent>
+0058:       <div className={styles.timelineContainer}>
+0059:         <div className={styles.timelineItems} data-layout={section.layout || 'horizontal'}>
+0060:           {section.items.map((item, index) => (
+0061:             <div
+0062:               className={styles.timelineItem}
+0063:               data-step={item.stepNumber}
+0064:               key={item.id || item.stepNumber}
+0065:               style={{
+0066:                 '--item-offset': `${section.offsets?.[index] || 0}px`,
+0067:                 '--item-delay': `${1 + index * 0.3}s`,
+0068:               }}
+0069:             >
+0070:               <ImageFrame
+0071:                 image={item.image}
+0072:                 alt={item.alt || item.title}
+0073:                 section={section}
+0074:                 className={styles.timelineImage}
+0075:                 getImageHandlers={getImageHandlers}
+0076:               >
+0077:                 <span className={styles.stepNumber}>{item.stepNumber}</span>
+0078:               </ImageFrame>
+0079:               <div className={styles.timelineContent}>
+0080:                 <h3>{item.title}</h3>
+0081:                 <p>{item.description}</p>
+0082:               </div>
+0083:             </div>
+0084:           ))}
+0085:         </div>
+0086:       </div>
+0087:     </ProjectSectionContent>
+0088:   </ProjectSection>
+0089: );
+0090: 
+0091: const FeatureSection = ({ section, sectionRef, getImageHandlers }) => (
+0092:   <ProjectSection ref={sectionRef}>
+0093:     <ProjectSectionContent>
+0094:       <ProjectSectionHeading>{section.heading}</ProjectSectionHeading>
+0095:       {section.description && (
+0096:         <ProjectSectionText>{section.description}</ProjectSectionText>
+0097:       )}
+0098:       <div className={styles.featureItems} data-layout={section.layout || 'alternating'}>
+0099:         {section.items.map((item, index) => (
+0100:           <article
+0101:             className={styles.featureCard}
+0102:             data-feature={item.id || `feature-${item.featureNumber}`}
+0103:             key={item.id || item.featureNumber}
+0104:             style={{ '--item-delay': `${section.delays?.[index] ?? index * 0.2}s` }}
+0105:           >
+0106:             <ImageFrame
+0107:               image={item.image}
+0108:               alt={item.alt || item.title}
+0109:               section={section}
+0110:               className={styles.featureImage}
+0111:               getImageHandlers={getImageHandlers}
+0112:             >
+0113:               <span className={styles.featureNumber}>{item.featureNumber}</span>
+0114:             </ImageFrame>
+0115:             <div className={styles.featureContent}>
+0116:               <h3>{item.title}</h3>
+0117:               <p>{item.description}</p>
+0118:             </div>
+0119:           </article>
+0120:         ))}
+0121:       </div>
+0122:     </ProjectSectionContent>
+0123:   </ProjectSection>
+0124: );
+0125: 
+0126: const ImageTextSection = ({ section, sectionRef, getImageHandlers }) => (
+0127:   <ProjectSection ref={sectionRef}>
+0128:     <ProjectSectionColumns centered className={styles.imageTextColumns}>
+0129:       <div className={styles.imageTextCopy}>
+0130:         <ProjectSectionHeading>{section.heading}</ProjectSectionHeading>
+0131:         {section.paragraphs.map((paragraph) => (
+0132:           <ProjectSectionText key={paragraph}>{paragraph}</ProjectSectionText>
+0133:         ))}
+0134:       </div>
+0135:       <div className={styles.imageStack}>
+0136:         {section.images.map((image, index) => (
+0137:           <ImageFrame
+0138:             image={image.src}
+0139:             alt={image.alt}
+0140:             section={section}
+0141:             className={styles.imageStackItem}
+0142:             getImageHandlers={getImageHandlers}
+0143:             style={{ '--image-offset': `${section.imageOffsets?.[index] ?? (index === 0 ? 5 : -5)}%` }}
+0144:             key={image.alt}
+0145:           />
+0146:         ))}
+0147:       </div>
+0148:     </ProjectSectionColumns>
+0149:   </ProjectSection>
+0150: );
+0151: 
+0152: const renderTextContent = (content) => Array.isArray(content)
+0153:   ? content.map((segment, index) => typeof segment === 'string'
+0154:       ? segment
+0155:       : <Link href={segment.href} key={`${segment.href}-${index}`}>{segment.text}</Link>)
+0156:   : content;
+0157: 
+0158: const TextSection = ({ section, sectionRef }) => (
+0159:   <ProjectSection ref={sectionRef}>
+0160:     <ProjectSectionContent>
+0161:       {section.heading && <ProjectSectionHeading>{section.heading}</ProjectSectionHeading>}
+0162:       {section.paragraphs?.map((paragraph, index) => (
+0163:         <ProjectSectionText key={index}>{paragraph}</ProjectSectionText>
+0164:       ))}
+0165:       {section.blocks?.map((block, index) => (
+0166:         block.type === 'heading' ? (
+0167:           <ProjectSectionHeading key={index}>{block.text}</ProjectSectionHeading>
+0168:         ) : (
+0169:           <ProjectSectionText key={index}>{renderTextContent(block.content)}</ProjectSectionText>
+0170:         )
+0171:       ))}
+0172:     </ProjectSectionContent>
+0173:   </ProjectSection>
+0174: );
+0175: 
+0176: const sectionRenderers = {
+0177:   timeline: TimelineSection,
+0178:   features: FeatureSection,
+0179:   'image-text': ImageTextSection,
+0180:   text: TextSection,
+0181: };
+0182: 
+0183: export const ProjectSections = ({ sections, sectionRefs, getImageHandlers }) => (
+0184:   <>
+0185:     {sections.map((section) => {
+0186:       const SectionRenderer = sectionRenderers[section.type];
+0187: 
+0188:       if (!SectionRenderer) {
+0189:         throw new Error(`Unknown project section type: ${section.type}`);
+0190:       }
+0191: 
+0192:       return (
+0193:         <SectionRenderer
+0194:           key={section.id}
+0195:           section={section}
+0196:           sectionRef={sectionRefs[section.id]}
+0197:           getImageHandlers={getImageHandlers}
+0198:         />
+0199:       );
+0200:     })}
+0201:   </>
+0202: );
+
+------------------------------------------------------------
+FILE 12: app\components\project-template\project-sections.module.css
+------------------------------------------------------------
+0001: .timelineContainer {
+0002:   width: 100%;
+0003:   max-width: 1200px;
+0004:   margin: 60px auto;
+0005:   padding: 0 20px;
+0006: }
+0007: 
+0008: .timelineItems {
+0009:   display: grid;
+0010:   grid-template-columns: repeat(3, minmax(0, 1fr));
+0011:   align-items: start;
+0012:   gap: clamp(1.5rem, 3vw, 2.5rem);
+0013: }
+0014: 
+0015: .timelineItems[data-layout='vertical'] {
+0016:   grid-template-columns: minmax(0, 1fr);
+0017:   gap: var(--space4XL, 80px);
+0018: }
+0019: 
+0020: .timelineItem {
+0021:   width: 100%;
+0022:   max-width: 350px;
+0023:   position: relative;
+0024:   justify-self: center;
+0025:   margin-top: var(--item-offset, 0px);
+0026:   padding: 25px 20px 0;
+0027:   opacity: 0;
+0028:   animation: projectFadeUp 0.8s ease-out var(--item-delay, 1s) forwards;
+0029: }
+0030: 
+0031: .timelineItems[data-layout='vertical'] .timelineItem {
+0032:   max-width: 900px;
+0033:   display: grid;
+0034:   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+0035:   align-items: center;
+0036:   gap: var(--space3XL, 60px);
+0037: }
+0038: 
+0039: .timelineItems[data-layout='vertical'] .timelineItem:nth-child(even) .timelineImage {
+0040:   order: 2;
+0041: }
+0042: 
+0043: .timelineImage {
+0044:   width: 100%;
+0045:   position: relative;
+0046:   overflow: visible;
+0047:   cursor: zoom-in;
+0048:   transition: transform 0.35s ease;
+0049: }
+0050: 
+0051: .timelineImage img {
+0052:   display: block;
+0053:   width: 100%;
+0054:   height: auto;
+0055: }
+0056: 
+0057: .timelineImage:hover {
+0058:   transform: translateY(-8px);
+0059: }
+0060: 
+0061: .stepNumber {
+0062:   width: 48px;
+0063:   height: 48px;
+0064:   position: absolute;
+0065:   top: -22px;
+0066:   left: -22px;
+0067:   z-index: 2;
+0068:   display: grid;
+0069:   place-items: center;
+0070:   border: 0;
+0071:   border-radius: 0;
+0072:   clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+0073:   isolation: isolate;
+0074:   background: var(--background);
+0075:   color: #fff;
+0076:   font-size: 1.1rem;
+0077:   font-weight: 700;
+0078:   animation: projectBadgePop 0.5s ease calc(var(--item-delay, 1s) + 0.4s) both;
+0079: 
+0080:   &::before {
+0081:     position: absolute;
+0082:     z-index: -1;
+0083:     inset: 3px;
+0084:     clip-path: inherit;
+0085:     background: var(--project-primary, var(--accent));
+0086:     content: '';
+0087:   }
+0088: }
+0089: 
+0090: .timelineContent {
+0091:   margin-top: 24px;
+0092:   text-align: center;
+0093: }
+0094: 
+0095: .timelineContent h3 {
+0096:   position: relative;
+0097:   margin: 0 0 12px;
+0098:   color: var(--textTitle);
+0099:   font-size: var(--fontSizeH5);
+0100:   font-weight: var(--fontWeightMedium);
+0101: }
+0102: 
+0103: .timelineContent h3::after {
+0104:   width: 30px;
+0105:   height: 2px;
+0106:   position: absolute;
+0107:   bottom: -6px;
+0108:   left: 50%;
+0109:   background: var(--project-primary, var(--accent));
+0110:   content: '';
+0111:   transform: translateX(-50%);
+0112: }
+0113: 
+0114: .timelineContent p {
+0115:   max-width: 360px;
+0116:   margin: 16px auto 0;
+0117:   color: var(--textLight);
+0118:   font-size: var(--fontSizeBodyS);
+0119:   line-height: 1.6;
+0120: }
+0121: 
+0122: .featureItems {
+0123:   display: flex;
+0124:   flex-direction: column;
+0125:   gap: 60px;
+0126:   margin: 60px 0;
+0127: }
+0128: 
+0129: .featureItems[data-layout='grid'] {
+0130:   display: grid;
+0131:   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+0132:   align-items: stretch;
+0133:   gap: var(--space2XL, 48px);
+0134: }
+0135: 
+0136: .featureCard {
+0137:   min-width: 0;
+0138:   position: relative;
+0139:   display: flex;
+0140:   align-items: center;
+0141:   gap: 40px;
+0142:   opacity: 0;
+0143:   animation: projectSlideIn 0.7s ease var(--item-delay, 0s) forwards;
+0144: }
+0145: 
+0146: .featureCard:nth-child(even) {
+0147:   flex-direction: row-reverse;
+0148: }
+0149: 
+0150: .featureItems[data-layout='grid'] .featureCard {
+0151:   flex-direction: column;
+0152:   align-items: stretch;
+0153: }
+0154: 
+0155: .featureNumber {
+0156:   width: 50px;
+0157:   height: 50px;
+0158:   position: absolute;
+0159:   top: -20px;
+0160:   left: -20px;
+0161:   z-index: 2;
+0162:   display: grid;
+0163:   place-items: center;
+0164:   border: 0;
+0165:   border-radius: 0;
+0166:   clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+0167:   isolation: isolate;
+0168:   background: var(--background);
+0169:   color: #fff;
+0170:   font-size: 1.1rem;
+0171:   font-weight: 700;
+0172:   animation: projectBadgePop 0.5s ease calc(var(--item-delay, 0s) + 0.35s) both;
+0173: 
+0174:   &::before {
+0175:     position: absolute;
+0176:     z-index: -1;
+0177:     inset: 3px;
+0178:     clip-path: inherit;
+0179:     background: var(--project-primary, var(--accent));
+0180:     content: '';
+0181:   }
+0182: }
+0183: 
+0184: /* Badge is pinned to the image's top outer corner (left image -> top-left, right image -> top-right) */
+0185: .featureCard:nth-child(even) .featureNumber {
+0186:   right: -20px;
+0187:   left: auto;
+0188: }
+0189: 
+0190: /*
+0191:  * Side image: the frame is sized from the image's aspect ratio (--image-ratio, set in JS)
+0192:  * so it hugs the visible image. Wide images fill the column; tall ones get narrower
+0193:  * and the text takes the freed space.
+0194:  */
+0195: .featureImage {
+0196:   --feature-max-height: min(60vh, 440px);
+0197:   --feature-column: clamp(220px, 40%, 420px);
+0198: 
+0199:   position: relative;
+0200:   width: min(var(--feature-column), calc(var(--feature-max-height) * var(--image-ratio, 100)));
+0201:   flex: 0 0 auto;
+0202:   cursor: zoom-in;
+0203:   transition: transform 0.3s ease;
+0204: }
+0205: 
+0206: .featureImage img {
+0207:   display: block;
+0208:   width: 100%;
+0209:   height: auto;
+0210:   max-height: var(--feature-max-height);
+0211:   object-fit: contain;
+0212: }
+0213: 
+0214: .featureImage:hover {
+0215:   transform: translateY(-5px);
+0216: }
+0217: 
+0218: .featureItems[data-layout='grid'] .featureImage {
+0219:   --feature-column: 100%;
+0220: 
+0221:   align-self: center;
+0222: }
+0223: 
+0224: .featureContent {
+0225:   min-width: 0;
+0226:   flex: 1;
+0227: }
+0228: 
+0229: .featureContent h3 {
+0230:   margin: 0 0 var(--spaceS, 12px);
+0231:   color: var(--textTitle);
+0232:   font-size: var(--fontSizeH4);
+0233: }
+0234: 
+0235: .featureContent p {
+0236:   margin: 0;
+0237:   color: var(--textBody);
+0238:   font-size: var(--fontSizeBodyM);
+0239:   line-height: 1.6;
+0240: }
+0241: 
+0242: .imageTextColumns {
+0243:   margin: 20px 0 60px;
+0244: }
+0245: 
+0246: .imageTextCopy {
+0247:   display: flex;
+0248:   flex-direction: column;
+0249:   justify-content: center;
+0250: }
+0251: 
+0252: .imageStack {
+0253:   min-height: 360px;
+0254:   display: grid;
+0255:   position: relative;
+0256:   grid-template-columns: repeat(6, minmax(0, 1fr));
+0257:   align-items: center;
+0258: }
+0259: 
+0260: .imageStackItem {
+0261:   position: relative;
+0262:   grid-row: 1;
+0263:   top: var(--image-offset, 0%);
+0264:   cursor: zoom-in;
+0265: }
+0266: 
+0267: .imageStackItem:first-child {
+0268:   z-index: 1;
+0269:   grid-column: 1 / span 4;
+0270:   top: var(--image-offset, 5%);
+0271: }
+0272: 
+0273: .imageStackItem:last-child {
+0274:   z-index: 2;
+0275:   grid-column: 3 / span 4;
+0276:   top: var(--image-offset, -5%);
+0277: }
+0278: 
+0279: .imageStackItem img {
+0280:   display: block;
+0281:   width: 100%;
+0282:   height: auto;
+0283:   max-height: min(70vh, 520px);
+0284:   object-fit: contain;
+0285:   transition: transform 0.3s ease;
+0286: }
+0287: 
+0288: .imageStackItem:hover {
+0289:   z-index: 3;
+0290: }
+0291: 
+0292: .imageStackItem:hover img {
+0293:   transform: translateY(-5px);
+0294: }
+0295: 
+0296: @keyframes projectFadeUp {
+0297:   from { opacity: 0; transform: translateY(28px); }
+0298:   to { opacity: 1; transform: translateY(0); }
+0299: }
+0300: 
+0301: @keyframes projectSlideIn {
+0302:   from { opacity: 0; transform: translateX(-32px); }
+0303:   to { opacity: 1; transform: translateX(0); }
+0304: }
+0305: 
+0306: @keyframes projectBadgePop {
+0307:   from { opacity: 0; transform: scale(0.75); }
+0308:   to { opacity: 1; transform: scale(1); }
+0309: }
+0310: 
+0311: @media (max-width: 1024px) {
+0312:   .timelineItems,
+0313:   .timelineItems[data-layout='horizontal'] {
+0314:     grid-template-columns: minmax(0, 1fr);
+0315:     gap: 48px;
+0316:   }
+0317: 
+0318:   .timelineItem {
+0319:     max-width: 440px;
+0320:     margin-top: 0;
+0321:   }
+0322: 
+0323:   .timelineItems[data-layout='vertical'] .timelineItem {
+0324:     grid-template-columns: minmax(0, 1fr);
+0325:   }
+0326: 
+0327:   .timelineItems[data-layout='vertical'] .timelineItem:nth-child(even) .timelineImage {
+0328:     order: 0;
+0329:   }
+0330: 
+0331:   .featureCard,
+0332:   .featureCard:nth-child(even) {
+0333:     max-width: 680px;
+0334:     flex-direction: column;
+0335:     align-items: stretch;
+0336:     gap: 28px;
+0337:     margin-inline: auto;
+0338:     text-align: center;
+0339:   }
+0340: 
+0341:   .featureImage {
+0342:     --feature-column: 100%;
+0343: 
+0344:     align-self: center;
+0345:     flex-basis: auto;
+0346:   }
+0347: 
+0348:   .imageStack {
+0349:     min-height: 0;
+0350:     margin-top: 36px;
+0351:   }
+0352: 
+0353:   .imageStackItem:first-child,
+0354:   .imageStackItem:last-child {
+0355:     top: 0;
+0356:   }
+0357: }
+0358: 
+0359: @media (prefers-reduced-motion: reduce) {
+0360:   .timelineItem,
+0361:   .featureCard,
+0362:   .stepNumber,
+0363:   .featureNumber,
+0364:   .timelineImage,
+0365:   .featureImage,
+0366:   .featureImage img,
+0367:   .imageStackItem img {
+0368:     animation: none;
+0369:     transition: none;
+0370:     opacity: 1;
+0371:     transform: none;
+0372:   }
+0373: }
+
+------------------------------------------------------------
+FILE 13: app\components\project-template\project-template.jsx
+------------------------------------------------------------
+0001: import { Fragment, useMemo } from 'react';
+0002: import { Footer } from '~/components/footer';
+0003: import {
+0004:   ProjectBackground,
+0005:   ProjectContainer,
+0006:   ProjectHeader,
+0007: } from '~/layouts/project';
+0008: import { useProjectPage } from '~/hooks/use-project-page';
+0009: import { useProjectImageViewer } from '~/hooks/use-project-image-viewer';
+0010: import { baseMeta } from '~/utils/meta';
+0011: import { ProjectImageViewer } from './project-image-viewer';
+0012: import { ProjectSections } from './project-sections';
+0013: 
+0014: const defaultSectionNames = ['header', 'intro', 'details'];
+0015: 
+0016: export const createProjectMeta = (title, description) => () => {
+0017:   return baseMeta({ title, description, prefix: 'Projects' });
+0018: };
+0019: 
+0020: export const ProjectTemplate = ({
+0021:   title,
+0022:   description,
+0023:   roles,
+0024:   url,
+0025:   secondaryUrl,
+0026:   secondaryLinkLabel,
+0027:   pdfUrl,
+0028:   pdfLinkLabel,
+0029:   backgroundImage,
+0030:   backgroundOptions,
+0031:   theme,
+0032:   imageViewer: imageViewerEnabled = false,
+0033:   sections,
+0034:   getImageHandlers,
+0035:   children,
+0036:   sectionNames,
+0037:   className
+0038: }) => {
+0039:   const resolvedSectionNames = useMemo(
+0040:     () => sections
+0041:       ? ['header', ...sections.map((section) => section.id)]
+0042:       : sectionNames || defaultSectionNames,
+0043:     [sections, sectionNames]
+0044:   );
+0045:   const {
+0046:     currentSectionIndex,
+0047:     visibleSections,
+0048:     sectionRefs
+0049:   } = useProjectPage(resolvedSectionNames);
+0050:   const themeStyles = theme ? {
+0051:     '--project-primary': theme.primary,
+0052:     '--project-secondary': theme.secondary,
+0053:   } : undefined;
+0054:   const imageViewer = useProjectImageViewer();
+0055:   const sectionImageHandlers = getImageHandlers || (imageViewerEnabled ? imageViewer.getImageHandlers : undefined);
+0056: 
+0057:   return (
+0058:     <Fragment>
+0059:       <ProjectContainer className={className} style={themeStyles}>
+0060:         {backgroundImage && (
+0061:           <ProjectBackground
+0062:             src={backgroundImage}
+0063:             srcSet={`${backgroundImage} 1280w, ${backgroundImage} 2560w`}
+0064:             width={1280}
+0065:             height={800}
+0066:             placeholder={backgroundImage}
+0067:             opacity={0.8}
+0068:             {...backgroundOptions}
+0069:           />
+0070:         )}
+0071:         <ProjectHeader
+0072:           title={title}
+0073:           description={description}
+0074:           url={url}
+0075:           secondaryUrl={secondaryUrl}
+0076:           secondaryLinkLabel={secondaryLinkLabel}
+0077:           pdfUrl={pdfUrl}
+0078:           pdfLinkLabel={pdfLinkLabel}
+0079:           roles={roles}
+0080:           ref={sectionRefs.header}
+0081:         />
+0082:         
+0083:         {/* Render children with section refs passed down */}
+0084:         {sections ? (
+0085:           <ProjectSections
+0086:             sections={sections}
+0087:             sectionRefs={sectionRefs}
+0088:             getImageHandlers={sectionImageHandlers}
+0089:           />
+0090:         ) : typeof children === 'function' ? (
+0091:           children({ sectionRefs, visibleSections, currentSectionIndex })
+0092:         ) : children}
+0093:       </ProjectContainer>
+0094:       {imageViewerEnabled && (
+0095:         <ProjectImageViewer {...imageViewer} />
+0096:       )}
+0097:       <Footer />
+0098:     </Fragment>
+0099:   );
+0100: };
+
+=== 7. BUILD ERROR CONTEXT (no build was run) ===
+Latest saved log: profile-android-20261130-165720.log
+[2mbuild/server/[22m[35massets/server-build-Bxtp9_E1.css                                  [39m[1m[2m  198.00 kB[22m[1m[22m
+[2mbuild/server/[22m[36mindex.js                                                          [39m[1m[2m    0.58 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.shift-focus-D7WW3j_L.js                           [39m[1m[2m    2.77 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.land-in-germany-CnYqEdtP.js                       [39m[1m[2m    3.06 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.finding-my-way-back-to-tech-Bw7MgoSV.js           [39m[1m[2m    3.57 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.from-salesforce-to-personal-projects-CV5ISLXi.js  [39m[1m[2m    3.68 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.teaching-german-tech-DhZaYpVZ.js                  [39m[1m[2m    3.97 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.pivoting-to-salesforce-NzHIWTv6.js                [39m[1m[2m    3.99 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/index-Chg8TJJ_.js                                          [39m[1m[2m   18.05 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/server-build-B_xGK6rt.js                                   [39m[1m[33m  577.02 kB[39m[22m
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-Bxtp9_E1.css[22m
+
+[32mΓ£ô built in 2.74s[39m
+
+=== 8. GIT STATUS --SHORT ===
+?? app/assets/tipid/role.png
