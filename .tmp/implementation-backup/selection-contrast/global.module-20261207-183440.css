@@ -1,0 +1,259 @@
+@custom-media --mediaDesktop (max-width: 2080px);
+@custom-media --mediaLaptop (max-width: 1680px);
+@custom-media --mediaTablet (max-width: 1040px);
+@custom-media --mediaMobile (max-width: 696px);
+@custom-media --mediaMobileLS (max-height: 696px);
+@custom-media --mediaMobileS (max-width: 400px);
+@custom-media --mediaUseMotion (prefers-reduced-motion: no-preference);
+@custom-media --mediaReduceMotion (prefers-reduced-motion: reduce);
+@custom-media --mediaTouch (pointer: coarse);
+@custom-media --mediaNoTouch (pointer: fine);
+
+@layer base {
+  :global(:root) {
+    --mobileNavOffset: calc(var(--spaceOuter) * 2 + var(--space2XL));
+  }
+
+  :global(html, body) {
+    font-family: var(--fontStack);
+    font-weight: var(--fontWeightRegular);
+    background-color: var(--background);
+    transition: var(--durationM) ease;
+    transition-property: background, opacity;
+    color: var(--textBody);
+    width: 100vw;
+    overflow-x: hidden;
+    opacity: 1;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  :global(:where(code, pre)) {
+    font-family: var(--monoFontStack);
+  }
+
+  :global(::selection) {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  :global(::-moz-selection) {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  :global(:focus) {
+    outline: 4px solid var(--text);
+    outline-offset: 4px;
+  }
+
+  :global(:focus:not(:focus-visible)) {
+    outline: none;
+  }
+
+  @keyframes :global(fade-in) {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes :global(reveal) {
+    0% {
+      transform: scale3d(0, 1, 1);
+      transform-origin: left;
+    }
+
+    50% {
+      transform: scale3d(1, 1, 1);
+      transform-origin: left;
+    }
+
+    51% {
+      transform: scale3d(1, 1, 1);
+      transform-origin: right;
+    }
+
+    100% {
+      transform: scale3d(0, 1, 1);
+      transform-origin: right;
+    }
+  }
+}
+
+:global([data-cut-corner='top-right']) {
+  --cut-border-width: 1px;
+  --cut-size: 14px;
+  --cut-inner-size: 13.41421356px;
+  --cut-border-color: color-mix(in lab, var(--text) 22%, transparent);
+  --cut-fill-color: var(--backgroundLight);
+
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-size)) 0,
+    100% var(--cut-size),
+    100% 100%,
+    0 100%
+  );
+}
+
+:global([data-cut-corner='bottom-right']) {
+  --cut-border-width: 1px;
+  --cut-size: 10px;
+  --cut-inner-size: 9.41421356px;
+  --cut-border-color: var(--accent);
+  --cut-fill-color: var(--accent);
+
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut-size)),
+    calc(100% - var(--cut-size)) 100%,
+    0 100%
+  );
+}
+
+:global([data-cut-corner]::before),
+:global([data-cut-corner]::after) {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+:global([data-cut-corner]::before) {
+  z-index: -2;
+  inset: 0;
+  background: var(--cut-border-color);
+  transition: background-color var(--durationS) ease;
+}
+
+:global([data-cut-corner]::after) {
+  z-index: -1;
+  inset: var(--cut-border-width);
+  background: var(--cut-fill-color);
+  transition: background-color var(--durationS) ease;
+}
+
+:global([data-cut-corner='top-right']::before) {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-size)) 0,
+    100% var(--cut-size),
+    100% 100%,
+    0 100%
+  );
+}
+
+:global([data-cut-corner='top-right']::after) {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-inner-size)) 0,
+    100% var(--cut-inner-size),
+    100% 100%,
+    0 100%
+  );
+}
+
+:global([data-cut-corner='bottom-right']::before) {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut-size)),
+    calc(100% - var(--cut-size)) 100%,
+    0 100%
+  );
+}
+
+:global([data-cut-corner='bottom-right']::after) {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut-inner-size)),
+    calc(100% - var(--cut-inner-size)) 100%,
+    0 100%
+  );
+}
+
+:global([data-cut-inner]) {
+  position: relative;
+  z-index: 1;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-inner-size)) 0,
+    100% var(--cut-inner-size),
+    100% 100%,
+    0 100%
+  );
+}
+
+:global([data-home-magic-card]) {
+  --home-card-glow-x: 50%;
+  --home-card-glow-y: 50%;
+  --home-card-glow-opacity: 0;
+
+  position: relative;
+  isolation: isolate;
+}
+
+:global(.home-card-glow) {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--home-card-glow-opacity);
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+:global(.home-card-glow::before),
+:global(.home-card-glow::after) {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+:global(.home-card-glow::before) {
+  inset: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--home-card-glow-x) var(--home-card-glow-y),
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 100%
+  );
+}
+
+:global([data-home-magic-border-only] > .home-card-glow::before) {
+  display: none;
+}
+
+:global(.home-card-glow::after) {
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--home-card-glow-x) var(--home-card-glow-y),
+    color-mix(in srgb, var(--accent) 85%, transparent),
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.home-card-glow) {
+    transition: none;
+  }
+}
