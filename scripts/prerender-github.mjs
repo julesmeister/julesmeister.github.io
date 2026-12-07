@@ -39,6 +39,7 @@ const routes = [
 
   '/articles',
   '/articles/finding-my-way-back-to-tech',
+  '/articles/five-months-on-the-bench',
   '/articles/from-salesforce-to-personal-projects',
   '/articles/land-in-germany',
   '/articles/pivoting-to-salesforce',

@@ -1,0 +1,1327 @@
+PORTFOLIO ARTICLE ARCHITECTURE DIAGNOSTIC
+Generated: 2026-12-07 18:41:24
+Root: C:\Users\jules.leslie.s.lee\OneDrive - Accenture\Documents\julesmeister.github.io
+
+=== 1. ARTICLE INVENTORY ===
+articles.finding-my-way-back-to-tech.mdx | 3392 bytes
+articles.from-salesforce-to-personal-projects.mdx | 3511 bytes
+articles.land-in-germany.mdx | 2926 bytes
+articles.pivoting-to-salesforce.mdx | 3862 bytes
+articles.shift-focus.mdx | 2651 bytes
+articles.teaching-german-tech.mdx | 3739 bytes
+
+=== 2. RELEVANT FILES ===
+app\routes\articles.finding-my-way-back-to-tech.mdx | Exists=True
+app\routes\articles.from-salesforce-to-personal-projects.mdx | Exists=True
+app\routes\articles_._index\route.jsx | Exists=True
+app\routes\articles_._index\articles.jsx | Exists=True
+app\routes\articles_._index\posts.server.js | Exists=True
+app\routes\articles\route.jsx | Exists=True
+app\layouts\post\post.jsx | Exists=True
+app\layouts\post\post-markdown.jsx | Exists=True
+scripts\prerender-github.mjs | Exists=True
+vite.config.js | Exists=True
+
+=== 3. COMPLETE NUMBERED SOURCE FILES ===
+
+------------------------------------------------------------
+FILE 01: app\routes\articles.finding-my-way-back-to-tech.mdx
+------------------------------------------------------------
+0001: ---
+0002: title: Finding My Way Back to Tech
+0003: abstract: After stepping back from the idea of building a German school, I found my way back to software engineering. A new job, a welcoming tech community, and a renewed sense of direction have brought my enthusiasm for building web apps back to life.
+0004: date: '2026-10-18'
+0005: banner: /static/modern-styling-in-react-banner.jpg
+0006: featured: true
+0007: ---
+0008: 
+0009: ## The Last Time I Shared an Update
+0010: 
+0011: The last time I shared an update, it was August, and I was on fire with the idea of building a German school. I could picture technology supporting better language education, and I was excited to bring my teaching and technical experience together.
+0012: 
+0013: Then I started to doubt whether I was ready.
+0014: 
+0015: I saw a teacher on TikTok criticize people who were teaching German before reaching B2. I was still at B1. Even though the comments weren't directed at me personally, they got under my skin. I felt intimidated and started wondering whether I had any business building a school at all. I didn't know what direction to take, so the idea that had felt so clear began to lose its momentum.
+0016: 
+0017: ## A Change of Scenery
+0018: 
+0019: After a trip to Taiwan with my parents, I went on to Cebu and then Manila. While I was in Manila, I started applying to tech jobs. At the time, software development felt like the one skill I could confidently build a career around, so I decided to focus on it again.
+0020: 
+0021: I expected the job search to be a long, messy process: sending out hundreds of applications and hearing nothing back. The silence part was real. Most companies never replied. But Accenture did.
+0022: 
+0023: Within about a month, I landed an entry-level software engineering job there. The process moved quickly, and suddenly I was starting a new chapter I hadn't been sure was still possible for me. I was incredibly lucky, and more than a little surprised, to find myself joining a company I had once thought might be out of reach.
+0024: 
+0025: ## Finding My People Again
+0026: 
+0027: The job brought more than a chance to write software. I also found myself around people who genuinely enjoy programming: people who like talking through ideas, learning new tools, and figuring out how to make things work. Being part of that kind of environment again has meant a lot to me.
+0028: 
+0029: I had almost given up on finding my way back into a tech community. Now I'm building web apps again, learning alongside people with similar interests, and feeling that old excitement return. It has helped me get clear-headed about what I want to pursue and where I want to put my energy.
+0030: 
+0031: ## A New Direction, Not a Detour
+0032: 
+0033: I still care about language learning and the idea of making education better with technology. But I don't have to force myself to have the whole German-school plan figured out right now. For this season, I want to get better at software engineering, make useful things, and learn as much as I can from the people around me.
+0034: 
+0035: I can see this role as a training ground: a place to strengthen my fundamentals, work with a team, and understand how real software gets built and maintained. Those are skills I hope to carry into a future as a freelance software engineer.
+0036: 
+0037: For now, I'm grateful to be back in an environment that makes me want to build. The direction feels clearer, the work feels familiar in the best way, and my fire for tech is back. I'm looking forward to seeing what I can make of it.
+
+------------------------------------------------------------
+FILE 02: app\routes\articles.from-salesforce-to-personal-projects.mdx
+------------------------------------------------------------
+0001: ---
+0002: title: From Salesforce Dreams to Personal Projects Reality
+0003: abstract: An update on my career journey - pivoting away from Salesforce to building meaningful personal projects like orbitandchill.com
+0004: date: '2025-08-18'
+0005: banner: /static/modern-styling-in-react-banner.jpg
+0006: featured: false
+0007: ---
+0008: 
+0009: ## The Plot Twist
+0010: 
+0011: Remember when I was all hyped about pivoting to Salesforce? Well, life had other plans. After months of grinding through Salesforce courses, studying for certifications, and applying to countless jobs with little to no response, I realized something important: sometimes the best career moves aren't the ones everyone tells you to make.
+0012: 
+0013: ## What Actually Happened
+0014: 
+0015: Instead of landing that dream Salesforce developer role, I found myself drawn back to what I genuinely love - building things from scratch. The freedom to create, experiment, and iterate without being locked into a specific platform's constraints felt liberating after months of wrestling with Salesforce's rigid ecosystem.
+0016: 
+0017: ## Enter Personal Projects
+0018: 
+0019: This shift led me to focus on personal projects that actually matter to me. The biggest one? **orbitandchill.com** - a project that represents everything I learned about building modern web applications with technologies I'm passionate about.
+0020: 
+0021: Unlike the confined world of Salesforce development, building personal projects like Orbit and Chill allowed me to:
+0022: 
+0023: - Use the full React/Next.js stack I actually enjoy working with
+0024: - Implement real user experiences without platform limitations
+0025: - Learn by doing, not just by studying for certifications
+0026: - Build something people can actually use and interact with
+0027: 
+0028: ## The Tech Stack That Actually Works
+0029: 
+0030: While I was forcing myself to learn Apex and Lightning Web Components, I was neglecting the technologies that brought me joy in the first place. Going back to React, Next.js, and modern JavaScript felt like coming home. The documentation is better, the community is more active, and the creative possibilities are endless.
+0031: 
+0032: ## Lessons Learned
+0033: 
+0034: Sometimes the "smart" career move isn't the right one for you personally. The Salesforce market might have great potential, but if you're not genuinely excited about the technology and the day-to-day work, you're setting yourself up for mediocrity at best.
+0035: 
+0036: Building personal projects taught me more about development, user experience, and product thinking than any certification course ever could.
+0037: 
+0038: ## What's Next
+0039: 
+0040: I'm doubling down on personal projects and the technologies I'm genuinely passionate about. I'm planning to extend orbitandchill.com with new features and content, diving deeper into the astrology and occult space that genuinely fascinates me.
+0041: 
+0042: I'm also working on an Android app called WitchTok - another project in the occult realm that combines my development skills with topics I'm actually passionate about. It's exciting to build applications around subjects that spark genuine curiosity rather than forcing myself into a tech stack for purely career reasons.
+0043: 
+0044: Beyond my own projects, I'm actively looking for co-founders to collaborate with on their ventures. I want to work side by side with people who genuinely love what they're building - that passion and authenticity I've been missing. I'm eager to be part of something bigger, to contribute my development skills to projects where everyone involved is truly excited about the mission.
+0045: 
+0046: Sometimes the best career pivot is the one that brings you back to what you love.
+
+------------------------------------------------------------
+FILE 03: app\routes\articles_._index\route.jsx
+------------------------------------------------------------
+0001: import { baseMeta } from '~/utils/meta';
+0002: import { getPosts } from './posts.server';
+0003: import { json } from '@remix-run/cloudflare';
+0004: 
+0005: export async function loader() {
+0006:   const allPosts = await getPosts();
+0007:   const featured = allPosts.filter(post => post.frontmatter.featured)[0];
+0008:   const posts = allPosts.filter(post => featured?.slug !== post.slug);
+0009: 
+0010:   return json({ posts, featured });
+0011: }
+0012: 
+0013: export function meta() {
+0014:   return baseMeta({
+0015:     title: 'Articles',
+0016:     description:
+0017:       'A collection of insights and technical development articles. May contain incoherent ramblings.',
+0018:   });
+0019: }
+0020: 
+0021: export { Articles as default } from './articles';
+0022: 
+
+------------------------------------------------------------
+FILE 04: app\routes\articles_._index\articles.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Divider } from '~/components/divider';
+0003: import { Footer } from '~/components/footer';
+0004: import { Heading } from '~/components/heading';
+0005: import { Icon } from '~/components/icon';
+0006: import { Image } from '~/components/image';
+0007: import { Section } from '~/components/section';
+0008: import { Text } from '~/components/text';
+0009: import { useReducedMotion } from 'framer-motion';
+0010: import { Link as RouterLink, useLoaderData } from '@remix-run/react';
+0011: import { useState, useEffect } from 'react';
+0012: import { formatDate } from '~/utils/date';
+0013: import { classes, cssProps } from '~/utils/style';
+0014: import styles from './articles.module.css';
+0015: 
+0016: function ArticlesPost({ slug, frontmatter, timecode, index }) {
+0017:   const [hovered, setHovered] = useState(false);
+0018:   const [dateTime, setDateTime] = useState(null);
+0019:   const reduceMotion = useReducedMotion();
+0020:   const { title, abstract, date, featured, banner } = frontmatter;
+0021: 
+0022:   useEffect(() => {
+0023:     setDateTime(formatDate(date));
+0024:   }, [date, dateTime]);
+0025: 
+0026:   const handleMouseEnter = () => {
+0027:     setHovered(true);
+0028:   };
+0029: 
+0030:   const handleMouseLeave = () => {
+0031:     setHovered(false);
+0032:   };
+0033: 
+0034:   return (
+0035:     <article
+0036:       className={styles.post}
+0037:       data-featured={!!featured}
+0038:       style={index !== undefined ? cssProps({ delay: index * 100 + 200 }) : undefined}
+0039:     >
+0040:       {featured && (
+0041:         <Text className={styles.postLabel} size="s">
+0042:           Featured
+0043:         </Text>
+0044:       )}
+0045:       {featured && !!banner && (
+0046:         <div className={styles.postImage}>
+0047:           <Image
+0048:             noPauseButton
+0049:             play={!reduceMotion ? hovered : undefined}
+0050:             src={banner}
+0051:             placeholder={`${banner.split('.')[0]}-placeholder.jpg`}
+0052:             alt=""
+0053:             role="presentation"
+0054:           />
+0055:         </div>
+0056:       )}
+0057:       <RouterLink
+0058:         unstable_viewTransition
+0059:         prefetch="intent"
+0060:         to={`/articles/${slug}`}
+0061:         className={styles.postLink}
+0062:         onMouseEnter={handleMouseEnter}
+0063:         onMouseLeave={handleMouseLeave}
+0064:       >
+0065:         <div className={styles.postDetails}>
+0066:           <div aria-hidden className={styles.postDate}>
+0067:             <Divider notchWidth="64px" notchHeight="8px" />
+0068:             {dateTime}
+0069:           </div>
+0070:           <Heading as="h2" level={featured ? 2 : 4}>
+0071:             {title}
+0072:           </Heading>
+0073:           <Text size={featured ? 'l' : 's'} as="p">
+0074:             {abstract}
+0075:           </Text>
+0076:           <div className={styles.postFooter}>
+0077:             <Button secondary iconHoverShift icon="chevron-right" as="div">
+0078:               Read article
+0079:             </Button>
+0080:             <Text className={styles.timecode} size="s">
+0081:               {timecode}
+0082:             </Text>
+0083:           </div>
+0084:         </div>
+0085:       </RouterLink>
+0086:       {featured && (
+0087:         <Text aria-hidden className={styles.postTag} size="s">
+0088:           477
+0089:         </Text>
+0090:       )}
+0091:     </article>
+0092:   );
+0093: }
+0094: 
+0095: function SkeletonPost({ index }) {
+0096:   return (
+0097:     <article
+0098:       aria-hidden="true"
+0099:       className={classes(styles.post, styles.skeleton)}
+0100:       data-featured="false"
+0101:       style={index !== undefined ? cssProps({ delay: index * 100 + 200 }) : undefined}
+0102:     >
+0103:       <div className={styles.postLink}>
+0104:         <div className={styles.postDetails}>
+0105:           <div aria-hidden className={styles.postDate}>
+0106:             <Divider notchWidth="64px" notchHeight="8px" />
+0107:             Coming soon...
+0108:           </div>
+0109:           <Heading
+0110:             className={styles.skeletonBone}
+0111:             as="h2"
+0112:             level={4}
+0113:             style={{ height: 24, width: '70%' }}
+0114:           />
+0115:           <Text
+0116:             className={styles.skeletonBone}
+0117:             size="s"
+0118:             as="p"
+0119:             style={{ height: 90, width: '100%' }}
+0120:           />
+0121:           <div className={styles.postFooter}>
+0122:             <Button secondary iconHoverShift icon="chevron-right" as="div">
+0123:               Read more
+0124:             </Button>
+0125:             <Text className={styles.timecode} size="s">
+0126:               00:00:00:00
+0127:             </Text>
+0128:           </div>
+0129:         </div>
+0130:       </div>
+0131:     </article>
+0132:   );
+0133: }
+0134: 
+0135: export function Articles() {
+0136:   const { posts, featured } = useLoaderData();
+0137:   const featuredPost = <ArticlesPost {...featured} />;
+0138: 
+0139:   return (
+0140:     <article className={styles.articles}>
+0141:       <Section className={styles.content}>
+0142:         <div className={styles.shell}>
+0143:           <div className={styles.systemLine}>
+0144:             <RouterLink className={styles.backLink} to="/#intro" aria-label="Back to home">
+0145:               <Icon icon="arrow-left-line" size={12} />
+0146:               <span>Home</span>
+0147:             </RouterLink>
+0148:             <span className={styles.systemName}><b aria-hidden="true">&gt;_</b> ARTICLE.SYSTEM</span>
+0149:             <span className={styles.systemMeta}>WRITING / {String(posts.length + 1).padStart(2, '0')} FILES</span>
+0150:           </div>
+0151:           <header className={styles.header}>
+0152:             <p className={styles.headerEyebrow}>JOURNAL / NOTES</p>
+0153:             <Heading className={styles.heading} level={2} as="h1">
+0154:               Latest articles
+0155:             </Heading>
+0156:             <p className={styles.headerDescription}>
+0157:               Reflections on software, learning, and the work behind my projects.
+0158:             </p>
+0159:           </header>
+0160:           <section className={styles.featuredSection} aria-labelledby="featured-article-title">
+0161:             <div className={styles.sectionLabel}>
+0162:               <span>FEATURED / 01</span>
+0163:               <span>ARTICLE FILE</span>
+0164:             </div>
+0165:             {featuredPost}
+0166:           </section>
+0167:           <section className={styles.archive} aria-labelledby="article-archive-title">
+0168:             <header className={styles.archiveHeader}>
+0169:               <div>
+0170:                 <p className={styles.headerEyebrow}>INDEX / ARTICLES</p>
+0171:                 <h2 id="article-archive-title">Article archive</h2>
+0172:               </div>
+0173:               <span>{String(posts.length).padStart(2, '0')} FILES</span>
+0174:             </header>
+0175:             <div className={styles.list}>
+0176:               {posts.map(({ slug, ...post }, index) => (
+0177:                 <ArticlesPost key={slug} slug={slug} index={index} {...post} />
+0178:               ))}
+0179:             </div>
+0180:           </section>
+0181:         </div>
+0182:       </Section>
+0183:       <Footer />
+0184:     </article>
+0185:   );
+0186: }
+0187: 
+
+------------------------------------------------------------
+FILE 05: app\routes\articles_._index\posts.server.js
+------------------------------------------------------------
+0001: import { formatTimecode, readingTime } from '~/utils/timecode';
+0002: 
+0003: export async function getPosts() {
+0004:   const modules = import.meta.glob('../articles.*.mdx', { eager: true });
+0005:   const build = await import('virtual:remix/server-build');
+0006: 
+0007:   const posts = await Promise.all(
+0008:     Object.entries(modules).map(async ([file, post]) => {
+0009:       let id = file.replace('../', 'routes/').replace(/\.mdx$/, '');
+0010:       let slug = build.routes[id].path;
+0011:       if (slug === undefined) throw new Error(`No route for ${id}`);
+0012: 
+0013:       const text = await import(`../articles.${slug}.mdx?raw`);
+0014:       const readTime = readingTime(text.default);
+0015:       const timecode = formatTimecode(readTime);
+0016: 
+0017:       return {
+0018:         slug,
+0019:         timecode,
+0020:         frontmatter: post.frontmatter,
+0021:       };
+0022:     })
+0023:   );
+0024: 
+0025:   return sortBy(posts, post => post.frontmatter.date, 'desc');
+0026: }
+0027: 
+0028: function sortBy(arr, key, dir = 'asc') {
+0029:   return arr.sort((a, b) => {
+0030:     const res = compare(key(a), key(b));
+0031:     return dir === 'asc' ? res : -res;
+0032:   });
+0033: }
+0034: 
+0035: function compare(a, b) {
+0036:   if (a < b) return -1;
+0037:   if (a > b) return 1;
+0038:   return 0;
+0039: }
+0040: 
+
+------------------------------------------------------------
+FILE 06: app\routes\articles\route.jsx
+------------------------------------------------------------
+0001: import { json } from '@remix-run/cloudflare';
+0002: import { Outlet, useLoaderData } from '@remix-run/react';
+0003: import { MDXProvider } from '@mdx-js/react';
+0004: import { Post, postMarkdown } from '~/layouts/post';
+0005: import { baseMeta } from '~/utils/meta';
+0006: import config from '~/config.json';
+0007: import { formatTimecode, readingTime } from '~/utils/timecode';
+0008: 
+0009: export async function loader({ request }) {
+0010:   const pathname = new URL(request.url).pathname;
+0011:   const slug = pathname.split('/').filter(Boolean).at(-1);
+0012: 
+0013:   if (!slug || slug === 'articles') {
+0014:     throw new Response('Article not found', {
+0015:       status: 404,
+0016:       statusText: 'Not Found',
+0017:     });
+0018:   }
+0019: 
+0020:   const module = await import(`../articles.${slug}.mdx`);
+0021:   const text = await import(`../articles.${slug}.mdx?raw`);
+0022:   const readTime = readingTime(text.default);
+0023:   const ogImage = `${config.url}/static/${slug}-og.jpg`;
+0024: 
+0025:   return json({
+0026:     ogImage,
+0027:     frontmatter: module.frontmatter,
+0028:     timecode: formatTimecode(readTime),
+0029:   });
+0030: }
+0031: 
+0032: export function meta({ data }) {
+0033:   if (!data?.frontmatter) {
+0034:     return baseMeta({
+0035:       title: 'Article not found',
+0036:       description: 'The requested article could not be found.',
+0037:     });
+0038:   }
+0039: 
+0040:   const { title, abstract } = data.frontmatter;
+0041: 
+0042:   return baseMeta({
+0043:     title,
+0044:     description: abstract,
+0045:     prefix: '',
+0046:     ogImage: data.ogImage,
+0047:   });
+0048: }
+0049: 
+0050: export default function Articles() {
+0051:   const { frontmatter, timecode } = useLoaderData();
+0052: 
+0053:   return (
+0054:     <MDXProvider components={postMarkdown}>
+0055:       <Post {...frontmatter} timecode={timecode}>
+0056:         <Outlet />
+0057:       </Post>
+0058:     </MDXProvider>
+0059:   );
+0060: }
+
+------------------------------------------------------------
+FILE 07: app\layouts\post\post.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { Heading } from '~/components/heading';
+0003: import { Image } from '~/components/image';
+0004: import { Section } from '~/components/section';
+0005: import { Text } from '~/components/text';
+0006: import { Icon } from '~/components/icon';
+0007: import { useParallax, useScrollToHash } from '~/hooks';
+0008: import { useRef, useState, useEffect } from 'react';
+0009: import { clamp } from '~/utils/clamp';
+0010: import { formatDate } from '~/utils/date';
+0011: import { cssProps, numToMs } from '~/utils/style';
+0012: import styles from './post.module.css';
+0013: import { Link as RouterLink } from '@remix-run/react';
+0014: 
+0015: export const Post = ({ children, title, abstract, date, banner, timecode }) => {
+0016:   const scrollToHash = useScrollToHash();
+0017:   const imageRef = useRef();
+0018:   const [dateTime, setDateTime] = useState(null);
+0019: 
+0020:   useEffect(() => {
+0021:     setDateTime(formatDate(date));
+0022:   }, [date, dateTime]);
+0023: 
+0024:   useParallax(0.004, value => {
+0025:     if (!imageRef.current) return;
+0026:     imageRef.current.style.setProperty('--blurOpacity', clamp(value, 0, 1));
+0027:   });
+0028: 
+0029:   const handleScrollIndicatorClick = event => {
+0030:     event.preventDefault();
+0031:     scrollToHash(event.currentTarget.href);
+0032:   };
+0033: 
+0034:   const placeholder = `${banner?.split('.')[0]}-placeholder.jpg`;
+0035: 
+0036:   return (
+0037:     <article className={styles.post}>
+0038:       <Section>
+0039:         <div className={styles.headerShell}>
+0040:           <div className={styles.systemLine}>
+0041:             <RouterLink className={styles.backLink} to="/articles" aria-label="Back to articles">
+0042:               <Icon icon="arrow-left-line" size={12} />
+0043:               <span>Articles</span>
+0044:             </RouterLink>
+0045:             <span className={styles.systemName}><b aria-hidden="true">&gt;_</b> ARTICLE.SYSTEM</span>
+0046:             <span className={styles.systemMeta}>{dateTime} / {timecode}</span>
+0047:           </div>
+0048:           {banner && (
+0049:             <div className={styles.banner} ref={imageRef}>
+0050:               <div className={styles.bannerImage}>
+0051:                 <Image role="presentation" src={banner} placeholder={placeholder} alt="" />
+0052:               </div>
+0053:               <div className={styles.bannerImageBlur}>
+0054:                 <Image
+0055:                   role="presentation"
+0056:                   src={placeholder}
+0057:                   placeholder={placeholder}
+0058:                   alt=""
+0059:                 />
+0060:               </div>
+0061:             </div>
+0062:           )}
+0063:           <header className={styles.headerText}>
+0064:             <p className={styles.headerEyebrow}>ARTICLE / JOURNAL</p>
+0065:             <Heading level={2} as="h1" className={styles.title} aria-label={title}>
+0066:               {title.split(' ').map((word, index) => (
+0067:                 <span className={styles.titleWordWrapper} key={`${word}-${index}`}>
+0068:                   <span
+0069:                     className={styles.titleWord}
+0070:                     style={cssProps({ delay: numToMs(index * 45 + 80) })}
+0071:                   >
+0072:                     {word}
+0073:                     {index !== title.split(' ').length - 1 ? ' ' : ''}
+0074:                   </span>
+0075:                 </span>
+0076:               ))}
+0077:             </Heading>
+0078:             {abstract && <Text className={styles.abstract} as="p">{abstract}</Text>}
+0079:             <div className={styles.details}>
+0080:               <RouterLink
+0081:                 to="#postContent"
+0082:                 className={styles.continueLink}
+0083:                 aria-label="Continue reading article"
+0084:                 onClick={handleScrollIndicatorClick}
+0085:               >
+0086:                 Continue reading <span aria-hidden="true">&#8595;</span>
+0087:               </RouterLink>
+0088:               <div className={styles.timecode}>{timecode}</div>
+0089:             </div>
+0090:           </header>
+0091:         </div>
+0092:       </Section>
+0093:       <Section className={styles.wrapper} id="postContent" tabIndex={-1}>
+0094:         <div className={styles.contentFrame}>
+0095:           <div className={styles.contentSystemLine}>
+0096:             <span>ARTICLE.CONTENT</span>
+0097:             <span>FULL TEXT / {dateTime}</span>
+0098:           </div>
+0099:           <Text as="div" size="l" className={styles.content}>
+0100:             {children}
+0101:           </Text>
+0102:         </div>
+0103:       </Section>
+0104:       <Footer />
+0105:     </article>
+0106:   );
+0107: };
+0108: 
+
+------------------------------------------------------------
+FILE 08: app\layouts\post\post-markdown.jsx
+------------------------------------------------------------
+0001: import { Code } from '~/components/code';
+0002: import { Heading } from '~/components/heading';
+0003: import { Icon } from '~/components/icon';
+0004: import { Link } from '~/components/link';
+0005: import { List, ListItem } from '~/components/list';
+0006: import { Text } from '~/components/text';
+0007: import { Children } from 'react';
+0008: import styles from './post-markdown.module.css';
+0009: import { Link as RouterLink } from '@remix-run/react';
+0010: 
+0011: const PostHeadingLink = ({ id }) => {
+0012:   return (
+0013:     <RouterLink className={styles.headingLink} to={`#${id}`} aria-label="Link to heading">
+0014:       <Icon icon="link" />
+0015:     </RouterLink>
+0016:   );
+0017: };
+0018: 
+0019: const PostH1 = ({ children, id, ...rest }) => (
+0020:   <Heading className={styles.heading} id={id} level={2} as="h1" {...rest}>
+0021:     <PostHeadingLink id={id} />
+0022:     {children}
+0023:   </Heading>
+0024: );
+0025: 
+0026: const PostH2 = ({ children, id, ...rest }) => (
+0027:   <Heading className={styles.heading} id={id} level={3} as="h2" {...rest}>
+0028:     <PostHeadingLink id={id} />
+0029:     {children}
+0030:   </Heading>
+0031: );
+0032: 
+0033: const PostH3 = ({ children, id, ...rest }) => (
+0034:   <Heading className={styles.heading} id={id} level={4} as="h3" {...rest}>
+0035:     <PostHeadingLink id={id} />
+0036:     {children}
+0037:   </Heading>
+0038: );
+0039: 
+0040: const PostH4 = ({ children, id, ...rest }) => (
+0041:   <Heading className={styles.heading} id={id} level={5} as="h4" {...rest}>
+0042:     <PostHeadingLink id={id} />
+0043:     {children}
+0044:   </Heading>
+0045: );
+0046: 
+0047: const PostParagraph = ({ children, ...rest }) => {
+0048:   const hasSingleChild = Children.count(children) === 1;
+0049:   const firstChild = Children.toArray(children)[0];
+0050: 
+0051:   // Prevent `img` being wrapped in `p`
+0052:   if (hasSingleChild && firstChild.type === PostImage) {
+0053:     return children;
+0054:   }
+0055: 
+0056:   return (
+0057:     <Text className={styles.paragraph} size="l" as="p" {...rest}>
+0058:       {children}
+0059:     </Text>
+0060:   );
+0061: };
+0062: 
+0063: const PostLink = ({ ...props }) => <Link {...props} />;
+0064: 
+0065: const PostUl = props => {
+0066:   return <List className={styles.list} {...props} />;
+0067: };
+0068: 
+0069: const PostOl = props => {
+0070:   return <List className={styles.list} ordered {...props} />;
+0071: };
+0072: 
+0073: const PostLi = ({ children, ...props }) => {
+0074:   return <ListItem {...props}>{children}</ListItem>;
+0075: };
+0076: 
+0077: const PostCode = ({ children, ...rest }) => (
+0078:   <code className={styles.code} {...rest}>
+0079:     {children}
+0080:   </code>
+0081: );
+0082: 
+0083: const PostPre = props => {
+0084:   return (
+0085:     <div className={styles.pre}>
+0086:       <Code {...props} />
+0087:     </div>
+0088:   );
+0089: };
+0090: 
+0091: const PostBlockquote = props => {
+0092:   return <blockquote className={styles.blockquote} {...props} />;
+0093: };
+0094: 
+0095: const PostHr = props => {
+0096:   return <hr className={styles.hr} {...props} />;
+0097: };
+0098: 
+0099: const PostStrong = props => {
+0100:   return <strong className={styles.strong} {...props} />;
+0101: };
+0102: 
+0103: const PostImage = ({ src, alt, width, height, ...rest }) => {
+0104:   return (
+0105:     <img
+0106:       className={styles.image}
+0107:       src={src}
+0108:       loading="lazy"
+0109:       alt={alt}
+0110:       width={width}
+0111:       height={height}
+0112:       {...rest}
+0113:     />
+0114:   );
+0115: };
+0116: 
+0117: const Embed = ({ src }) => {
+0118:   return (
+0119:     <div className={styles.embed}>
+0120:       <iframe src={src} loading="lazy" title="Embed" />
+0121:     </div>
+0122:   );
+0123: };
+0124: 
+0125: export const postMarkdown = {
+0126:   h1: PostH1,
+0127:   h2: PostH2,
+0128:   h3: PostH3,
+0129:   h4: PostH4,
+0130:   p: PostParagraph,
+0131:   a: PostLink,
+0132:   ul: PostUl,
+0133:   ol: PostOl,
+0134:   li: PostLi,
+0135:   pre: PostPre,
+0136:   code: PostCode,
+0137:   blockquote: PostBlockquote,
+0138:   hr: PostHr,
+0139:   img: PostImage,
+0140:   strong: PostStrong,
+0141:   Embed,
+0142: };
+0143: 
+
+------------------------------------------------------------
+FILE 09: scripts\prerender-github.mjs
+------------------------------------------------------------
+0001: import { spawn } from 'node:child_process';
+0002: import {
+0003:   cp,
+0004:   mkdir,
+0005:   rm,
+0006:   writeFile,
+0007: } from 'node:fs/promises';
+0008: import path from 'node:path';
+0009: 
+0010: const projectRoot =
+0011:   process.cwd();
+0012: 
+0013: const clientDirectory =
+0014:   path.join(
+0015:     projectRoot,
+0016:     'build',
+0017:     'client'
+0018:   );
+0019: 
+0020: const outputDirectory =
+0021:   path.join(
+0022:     projectRoot,
+0023:     'build',
+0024:     'github-pages'
+0025:   );
+0026: 
+0027: const serverOrigin =
+0028:   'http://127.0.0.1:8788';
+0029: 
+0030: const routes = [
+0031:   '/',
+0032: 
+0033:   '/home',
+0034:   '/certificates',
+0035:   '/contact',
+0036:   '/uses',
+0037: 
+0038:   '/privacy/sangfroid',
+0039: 
+0040:   '/articles',
+0041:   '/articles/finding-my-way-back-to-tech',
+0042:   '/articles/from-salesforce-to-personal-projects',
+0043:   '/articles/land-in-germany',
+0044:   '/articles/pivoting-to-salesforce',
+0045:   '/articles/shift-focus',
+0046:   '/articles/teaching-german-tech',
+0047: 
+0048:   '/projects/contact-management-app',
+0049:   '/projects/airlineCrewScheduling',
+0050:   '/projects/blueprintjs_flutter',
+0051:   '/projects/orbitandchillmobile',
+0052:   '/projects/deutschcraftchat',
+0053:   '/projects/lotelreactnative',
+0054:   '/projects/testmanshipwebv2',
+0055:   '/projects/orbitandchill',
+0056:   '/projects/rent-a-friend',
+0057:   '/projects/deutschcraft',
+0058:   '/projects/lotelkotlin',
+0059:   '/projects/testmanship',
+0060:   '/projects/sweldo-old',
+0061:   '/projects/tipid',
+0062:   '/projects/sangfroid',
+0063:   '/projects/cTrader',
+0064:   '/projects/sweldo',
+0065:   '/projects/lotel',
+0066: ];
+0067: 
+0068: const sleep =
+0069:   milliseconds =>
+0070:     new Promise(
+0071:       resolve =>
+0072:         setTimeout(
+0073:           resolve,
+0074:           milliseconds
+0075:         )
+0076:     );
+0077: 
+0078: async function waitForServer() {
+0079:   const maximumAttempts =
+0080:     60;
+0081: 
+0082:   for (
+0083:     let attempt = 1;
+0084:     attempt <= maximumAttempts;
+0085:     attempt += 1
+0086:   ) {
+0087:     try {
+0088:       const response =
+0089:         await fetch(
+0090:           serverOrigin,
+0091:           {
+0092:             redirect: 'follow',
+0093:           }
+0094:         );
+0095: 
+0096:       if (
+0097:         response.ok
+0098:       ) {
+0099:         console.log(
+0100:           `Wrangler server is ready after ${attempt} attempt(s).`
+0101:         );
+0102: 
+0103:         return;
+0104:       }
+0105:     } catch {
+0106:       /*
+0107:        * Wrangler is still starting.
+0108:        */
+0109:     }
+0110: 
+0111:     await sleep(
+0112:       1_000
+0113:     );
+0114:   }
+0115: 
+0116:   throw new Error(
+0117:     `Wrangler did not become available at ${serverOrigin} within ${maximumAttempts} seconds.`
+0118:   );
+0119: }
+0120: 
+0121: function getOutputFile(
+0122:   route
+0123: ) {
+0124:   if (
+0125:     route === '/'
+0126:   ) {
+0127:     return path.join(
+0128:       outputDirectory,
+0129:       'index.html'
+0130:     );
+0131:   }
+0132: 
+0133:   const normalizedRoute =
+0134:     route.replace(
+0135:       /^\/+|\/+$/g,
+0136:       ''
+0137:     );
+0138: 
+0139:   return path.join(
+0140:     outputDirectory,
+0141:     normalizedRoute,
+0142:     'index.html'
+0143:   );
+0144: }
+0145: 
+0146: function makeGitHubPagesHtml(
+0147:   html
+0148: ) {
+0149:   const githubPagesNavigationScript =
+0150:     `
+0151: <script>
+0152: (function () {
+0153:   function normalizeInternalUrl(url) {
+0154:     if (url.origin !== window.location.origin) {
+0155:       return null;
+0156:     }
+0157: 
+0158:     const pathname = url.pathname;
+0159: 
+0160:     if (
+0161:       pathname.startsWith('/assets/') ||
+0162:       pathname.startsWith('/api/') ||
+0163:       pathname.includes('.') ||
+0164:       pathname === '/'
+0165:     ) {
+0166:       return url.href;
+0167:     }
+0168: 
+0169:     if (!pathname.endsWith('/')) {
+0170:       url.pathname = pathname + '/';
+0171:     }
+0172: 
+0173:     return url.href;
+0174:   }
+0175: 
+0176:   document.addEventListener(
+0177:     'click',
+0178:     function (event) {
+0179:       const anchor =
+0180:         event.target.closest('a');
+0181: 
+0182:       if (!anchor) return;
+0183:       if (event.defaultPrevented) return;
+0184:       if (event.button !== 0) return;
+0185: 
+0186:       if (
+0187:         event.metaKey ||
+0188:         event.ctrlKey ||
+0189:         event.shiftKey ||
+0190:         event.altKey
+0191:       ) {
+0192:         return;
+0193:       }
+0194: 
+0195:       if (
+0196:         anchor.target &&
+0197:         anchor.target !== '_self'
+0198:       ) {
+0199:         return;
+0200:       }
+0201: 
+0202:       if (
+0203:         anchor.hasAttribute('download')
+0204:       ) {
+0205:         return;
+0206:       }
+0207: 
+0208:       const href =
+0209:         anchor.getAttribute('href');
+0210: 
+0211:       if (!href) return;
+0212:       if (href.startsWith('#')) return;
+0213:       if (href.startsWith('mailto:')) return;
+0214:       if (href.startsWith('tel:')) return;
+0215:       if (href.startsWith('javascript:')) return;
+0216: 
+0217:       const url =
+0218:         new URL(
+0219:           anchor.href,
+0220:           window.location.href
+0221:         );
+0222: 
+0223:       if (
+0224:         url.origin !==
+0225:         window.location.origin
+0226:       ) {
+0227:         return;
+0228:       }
+0229: 
+0230:       const destination =
+0231:         normalizeInternalUrl(
+0232:           url
+0233:         );
+0234: 
+0235:       if (!destination) return;
+0236: 
+0237:       event.preventDefault();
+0238:       event.stopImmediatePropagation();
+0239: 
+0240:       window.location.assign(
+0241:         destination
+0242:       );
+0243:     },
+0244:     true
+0245:   );
+0246: })();
+0247: </script>`;
+0248: 
+0249:   return html
+0250:     .replaceAll(
+0251:       'https://julesmeister.pages.dev',
+0252:       'https://julesmeister.github.io'
+0253:     )
+0254:     .replaceAll(
+0255:       'action="/api/set-theme"',
+0256:       'action="https://julesmeister.pages.dev/api/set-theme"'
+0257:     )
+0258:     .replace(
+0259:       '</body>',
+0260:       `${githubPagesNavigationScript}</body>`
+0261:     );
+0262: }
+0263: 
+0264: async function prerenderRoute(
+0265:   route
+0266: ) {
+0267:   const staticRoute =
+0268:     route === '/'
+0269:       ? '/'
+0270:       : `${route.replace(/\/+$/, '')}/`;
+0271: 
+0272:   const requestUrl =
+0273:     `${serverOrigin}${staticRoute}`;
+0274: 
+0275:   console.log(
+0276:     `Prerendering ${requestUrl}`
+0277:   );
+0278: 
+0279:   const response =
+0280:     await fetch(
+0281:       requestUrl,
+0282:       {
+0283:         redirect: 'follow',
+0284:         headers: {
+0285:           'User-Agent':
+0286:             'GitHub-Pages-Prerender/1.0',
+0287:         },
+0288:       }
+0289:     );
+0290: 
+0291:   if (
+0292:     !response.ok
+0293:   ) {
+0294:     throw new Error(
+0295:       `Prerender failed for ${staticRoute}: ${response.status} ${response.statusText}`
+0296:     );
+0297:   }
+0298: 
+0299:   const contentType =
+0300:     response.headers.get(
+0301:       'content-type'
+0302:     ) ?? '';
+0303: 
+0304:   if (
+0305:     !contentType.includes(
+0306:       'text/html'
+0307:     )
+0308:   ) {
+0309:     throw new Error(
+0310:       `Expected HTML for ${staticRoute}, but received "${contentType}".`
+0311:     );
+0312:   }
+0313: 
+0314:   const responseHtml =
+0315:     await response.text();
+0316: 
+0317:   const html =
+0318:     makeGitHubPagesHtml(
+0319:       responseHtml
+0320:     );
+0321: 
+0322:   const outputFile =
+0323:     getOutputFile(
+0324:       route
+0325:     );
+0326: 
+0327:   await mkdir(
+0328:     path.dirname(
+0329:       outputFile
+0330:     ),
+0331:     {
+0332:       recursive: true,
+0333:     }
+0334:   );
+0335: 
+0336:   await writeFile(
+0337:     outputFile,
+0338:     html,
+0339:     'utf8'
+0340:   );
+0341: 
+0342:   console.log(
+0343:     `Created ${path.relative(projectRoot, outputFile)}`
+0344:   );
+0345: }
+0346: 
+0347: async function main() {
+0348:   await rm(
+0349:     outputDirectory,
+0350:     {
+0351:       recursive: true,
+0352:       force: true,
+0353:     }
+0354:   );
+0355: 
+0356:   await mkdir(
+0357:     outputDirectory,
+0358:     {
+0359:       recursive: true,
+0360:     }
+0361:   );
+0362: 
+0363:   await cp(
+0364:     clientDirectory,
+0365:     outputDirectory,
+0366:     {
+0367:       recursive: true,
+0368:     }
+0369:   );
+0370: 
+0371:   const wranglerCommand =
+0372:     process.platform === 'win32'
+0373:       ? path.join(
+0374:           projectRoot,
+0375:           'node_modules',
+0376:           '.bin',
+0377:           'wrangler.cmd'
+0378:         )
+0379:       : path.join(
+0380:           projectRoot,
+0381:           'node_modules',
+0382:           '.bin',
+0383:           'wrangler'
+0384:         );
+0385: 
+0386:   const wrangler =
+0387:     spawn(
+0388:       wranglerCommand,
+0389:       [
+0390:         'pages',
+0391:         'dev',
+0392:         './build/client',
+0393:         '--ip',
+0394:         '127.0.0.1',
+0395:         '--port',
+0396:         '8788',
+0397:       ],
+0398:       {
+0399:         cwd:
+0400:           projectRoot,
+0401:         env: {
+0402:           ...process.env,
+0403:           SESSION_SECRET:
+0404:             process.env.SESSION_SECRET ??
+0405:             'github-pages-prerender-build-only-secret',
+0406:         },
+0407:         stdio: [
+0408:           'ignore',
+0409:           'pipe',
+0410:           'pipe',
+0411:         ],
+0412:         shell:
+0413:           process.platform === 'win32',
+0414:       }
+0415:     );
+0416: 
+0417:   wrangler.stdout.on(
+0418:     'data',
+0419:     data => {
+0420:       process.stdout.write(
+0421:         `[wrangler] ${data}`
+0422:       );
+0423:     }
+0424:   );
+0425: 
+0426:   wrangler.stderr.on(
+0427:     'data',
+0428:     data => {
+0429:       process.stderr.write(
+0430:         `[wrangler] ${data}`
+0431:       );
+0432:     }
+0433:   );
+0434: 
+0435:   let wranglerExited =
+0436:     false;
+0437: 
+0438:   wrangler.on(
+0439:     'exit',
+0440:     code => {
+0441:       wranglerExited =
+0442:         true;
+0443: 
+0444:       if (
+0445:         code !== 0 &&
+0446:         code !== null
+0447:       ) {
+0448:         console.error(
+0449:           `Wrangler exited unexpectedly with code ${code}.`
+0450:         );
+0451:       }
+0452:     }
+0453:   );
+0454: 
+0455:   try {
+0456:     await waitForServer();
+0457: 
+0458:     for (
+0459:       const route of routes
+0460:     ) {
+0461:       if (
+0462:         wranglerExited
+0463:       ) {
+0464:         throw new Error(
+0465:           'Wrangler exited before prerendering completed.'
+0466:         );
+0467:       }
+0468: 
+0469:       await prerenderRoute(
+0470:         route
+0471:       );
+0472:     }
+0473: 
+0474:     const homeResponse =
+0475:       await fetch(
+0476:         serverOrigin
+0477:       );
+0478: 
+0479:     if (
+0480:       !homeResponse.ok
+0481:     ) {
+0482:       throw new Error(
+0483:         `Unable to build GitHub Pages fallback: ${homeResponse.status} ${homeResponse.statusText}`
+0484:       );
+0485:     }
+0486: 
+0487:     const homeHtml =
+0488:       await homeResponse.text();
+0489: 
+0490:     const notFoundHtml =
+0491:       makeGitHubPagesHtml(
+0492:         homeHtml
+0493:       );
+0494: 
+0495:     await writeFile(
+0496:       path.join(
+0497:         outputDirectory,
+0498:         '404.html'
+0499:       ),
+0500:       notFoundHtml,
+0501:       'utf8'
+0502:     );
+0503: 
+0504:     await writeFile(
+0505:       path.join(
+0506:         outputDirectory,
+0507:         '.nojekyll'
+0508:       ),
+0509:       '',
+0510:       'utf8'
+0511:     );
+0512: 
+0513:     console.log('');
+0514:     console.log(
+0515:       'GitHub Pages prerender completed successfully.'
+0516:     );
+0517: 
+0518:     console.log(
+0519:       `Output: ${outputDirectory}`
+0520:     );
+0521: 
+0522:     console.log(
+0523:       `Routes: ${routes.length}`
+0524:     );
+0525:   } finally {
+0526:     if (
+0527:       !wranglerExited
+0528:     ) {
+0529:       wrangler.kill(
+0530:         'SIGTERM'
+0531:       );
+0532:     }
+0533:   }
+0534: }
+0535: 
+0536: main()
+0537:   .catch(
+0538:     error => {
+0539:       console.error('');
+0540:       console.error(
+0541:         'GitHub Pages prerender failed.'
+0542:       );
+0543: 
+0544:       console.error(
+0545:         error
+0546:       );
+0547: 
+0548:       process.exitCode =
+0549:         1;
+0550:     }
+0551:   );
+
+------------------------------------------------------------
+FILE 10: vite.config.js
+------------------------------------------------------------
+0001: import {
+0002:   vitePlugin as remix,
+0003:   cloudflareDevProxyVitePlugin as remixCloudflareDevProxy,
+0004: } from '@remix-run/dev';
+0005: import { defineConfig } from 'vite';
+0006: import jsconfigPaths from 'vite-jsconfig-paths';
+0007: import mdx from '@mdx-js/rollup';
+0008: import remarkFrontmatter from 'remark-frontmatter';
+0009: import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
+0010: import rehypeImgSize from 'rehype-img-size';
+0011: import rehypeSlug from 'rehype-slug';
+0012: import rehypePrism from '@mapbox/rehype-prism';
+0013: 
+0014: export default defineConfig({
+0015:   assetsInclude: ['**/*.glb', '**/*.hdr', '**/*.glsl'],
+0016:   build: {
+0017:     assetsInlineLimit: 1024,
+0018:   },
+0019:   server: {
+0020:     port: 7777,
+0021:   },
+0022:   plugins: [
+0023:     mdx({
+0024:       rehypePlugins: [[rehypeImgSize, { dir: 'public' }], rehypeSlug, rehypePrism],
+0025:       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
+0026:       providerImportSource: '@mdx-js/react',
+0027:     }),
+0028:     remixCloudflareDevProxy(),
+0029:     remix({
+0030:       routes(defineRoutes) {
+0031:         return defineRoutes(route => {
+0032:           route('/', 'routes/home/route.js', { index: true });
+0033:         });
+0034:       },
+0035:     }),
+0036:     jsconfigPaths(),
+0037:   ],
+0038: });
+0039: 
+
+=== 4. GITHUB PRERENDER ARTICLE ROUTES ===
+L41: '/articles/finding-my-way-back-to-tech',
+L42: '/articles/from-salesforce-to-personal-projects',
+L43: '/articles/land-in-germany',
+L44: '/articles/pivoting-to-salesforce',
+L45: '/articles/shift-focus',
+L46: '/articles/teaching-german-tech',
+
+=== 5. LATEST SAVED BUILD LOG ===
+Log: certificates-header-20261207-182402.log
+[2mbuild/server/[22m[35massets/server-build-BuS65ARq.css                                  [39m[1m[2m  204.80 kB[22m[1m[22m
+[2mbuild/server/[22m[36mindex.js                                                          [39m[1m[2m    0.58 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.shift-focus-D7WW3j_L.js                           [39m[1m[2m    2.77 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.land-in-germany-CnYqEdtP.js                       [39m[1m[2m    3.06 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.finding-my-way-back-to-tech-Bw7MgoSV.js           [39m[1m[2m    3.57 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.from-salesforce-to-personal-projects-CV5ISLXi.js  [39m[1m[2m    3.68 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.teaching-german-tech-DhZaYpVZ.js                  [39m[1m[2m    3.97 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.pivoting-to-salesforce-NzHIWTv6.js                [39m[1m[2m    3.99 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/index-D2ab1NNB.js                                          [39m[1m[2m   18.05 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/server-build-kKiaPW7i.js                                   [39m[1m[33m  580.58 kB[39m[22m
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-BuS65ARq.css[22m
+
+[32mΓ£ô built in 1.90s[39m
+
+=== 6. GIT STATUS --SHORT ===
+[CLEAN]

@@ -1,0 +1,2452 @@
+ARTICLES RESPONSIVE LAYOUT DIAGNOSTIC
+Generated: 2026-12-07 18:46:23
+Root: C:\Users\jules.leslie.s.lee\OneDrive - Accenture\Documents\julesmeister.github.io
+
+=== 1. FILE INVENTORY ===
+app\routes\articles_._index\articles.jsx | Exists=True
+app\routes\articles_._index\articles.module.css | Exists=True
+app\routes\articles_._index\route.jsx | Exists=True
+app\layouts\post\post.jsx | Exists=True
+app\layouts\post\post.module.css | Exists=True
+app\layouts\post\post-markdown.module.css | Exists=True
+app\components\section\section.jsx | Exists=True
+app\components\section\section.module.css | Exists=True
+app\components\theme-provider\theme.js | Exists=True
+
+=== 2. LAYOUT AND RESPONSIVE RULES ===
+app\routes\articles_._index\articles.module.css:1: @custom-media --singleColumnWidth (max-width: 1190px);
+app\routes\articles_._index\articles.module.css:8: min-height: 100%;
+app\routes\articles_._index\articles.module.css:10: @media (--singleColumnWidth), (--mediaMobileLS) {
+app\routes\articles_._index\articles.module.css:16: --verticalPadding: var(--space4XL);
+app\routes\articles_._index\articles.module.css:18: max-width: 1800px;
+app\routes\articles_._index\articles.module.css:21: grid-template-columns: 1fr 55%;
+app\routes\articles_._index\articles.module.css:27: height: 100%;
+app\routes\articles_._index\articles.module.css:29: @media (--mediaDesktop) {
+app\routes\articles_._index\articles.module.css:30: --verticalPadding: var(--spaceOuter);
+app\routes\articles_._index\articles.module.css:36: @media (--mediaLaptop) {
+app\routes\articles_._index\articles.module.css:41: @media (--singleColumnWidth), (--mediaMobileLS) {
+app\routes\articles_._index\articles.module.css:43: grid-template-columns: 100%;
+app\routes\articles_._index\articles.module.css:46: @media (--mediaMobile), (--mediaMobileLS) {
+app\routes\articles_._index\articles.module.css:57: grid-template-columns: 1fr auto;
+app\routes\articles_._index\articles.module.css:60: @media (--singleColumnWidth) {
+app\routes\articles_._index\articles.module.css:65: @media (--mediaMobileLS) {
+app\routes\articles_._index\articles.module.css:99: --featuredPostPadding: var(--space5XL);
+app\routes\articles_._index\articles.module.css:111: @media (--mediaDesktop) {
+app\routes\articles_._index\articles.module.css:112: --featuredPostPadding: var(--space4XL);
+app\routes\articles_._index\articles.module.css:115: @media (--mediaLaptop) {
+app\routes\articles_._index\articles.module.css:116: --featuredPostPadding: var(--space3XL);
+app\routes\articles_._index\articles.module.css:119: @media (--mediaTablet) {
+app\routes\articles_._index\articles.module.css:120: --featuredPostPadding: var(--spaceXL);
+app\routes\articles_._index\articles.module.css:123: @media (--mediaMobile), (--mediaMobileLS) {
+app\routes\articles_._index\articles.module.css:124: --featuredPostPadding: var(--spaceOuter);
+app\routes\articles_._index\articles.module.css:128: margin: 0;
+app\routes\articles_._index\articles.module.css:132: height: calc(100vh - (var(--verticalPadding) * 2));
+app\routes\articles_._index\articles.module.css:135: @media (--singleColumnWidth) {
+app\routes\articles_._index\articles.module.css:137: height: auto;
+app\routes\articles_._index\articles.module.css:150: --labelTagPadding: var(--spaceM);
+app\routes\articles_._index\articles.module.css:154: padding: var(--spaceXS) var(--labelTagPadding);
+app\routes\articles_._index\articles.module.css:158: @media (--mediaMobile) {
+app\routes\articles_._index\articles.module.css:159: --labelTagPadding: var(--spaceS);
+app\routes\articles_._index\articles.module.css:180: @media (--mediaUseMotion) {
+app\routes\articles_._index\articles.module.css:184: @media (--mediaReduceMotion) {
+app\routes\articles_._index\articles.module.css:210: @media (--mediaUseMotion) {
+app\routes\articles_._index\articles.module.css:214: @media (--mediaReduceMotion) {
+app\routes\articles_._index\articles.module.css:224: --linkPadding: var(--space3XL);
+app\routes\articles_._index\articles.module.css:229: padding: var(--linkPadding) 0;
+app\routes\articles_._index\articles.module.css:231: @media (--mediaLaptop) {
+app\routes\articles_._index\articles.module.css:232: --linkPadding: var(--space2XL);
+app\routes\articles_._index\articles.module.css:246: @media (--mediaUseMotion) {
+app\routes\articles_._index\articles.module.css:255: padding: var(--featuredPostPadding);
+app\routes\articles_._index\articles.module.css:258: @media (--singleColumnWidth) {
+app\routes\articles_._index\articles.module.css:271: @media (--mediaUseMotion) {
+app\routes\articles_._index\articles.module.css:282: grid-template-columns: 128px 1fr;
+app\routes\articles_._index\articles.module.css:326: @media (--mediaUseMotion) {
+app\routes\articles_._index\articles.module.css:336: height: 100%;
+app\routes\articles_._index\articles.module.css:378: height: 2px;
+app\routes\articles_._index\articles.module.css:402: min-height: 100%;
+app\routes\articles_._index\articles.module.css:421: max-width: none;
+app\routes\articles_._index\articles.module.css:422: min-height: auto;
+app\routes\articles_._index\articles.module.css:423: padding: var(--space4XL) var(--spaceOuter);
+app\routes\articles_._index\articles.module.css:425: @media (--mediaMobile) {
+app\routes\articles_._index\articles.module.css:432: max-width: 1160px;
+app\routes\articles_._index\articles.module.css:433: margin: 0 auto;
+app\routes\articles_._index\articles.module.css:437: min-height: 44px;
+app\routes\articles_._index\articles.module.css:438: padding: 0 var(--spaceM);
+app\routes\articles_._index\articles.module.css:445: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:457: grid-template-columns: auto minmax(0, 1fr) auto;
+app\routes\articles_._index\articles.module.css:461: min-height: 0;
+app\routes\articles_._index\articles.module.css:462: padding: 8px 0;
+app\routes\articles_._index\articles.module.css:469: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:470: line-height: 1.35;
+app\routes\articles_._index\articles.module.css:488: height: 1em;
+app\routes\articles_._index\articles.module.css:506: @media (--mediaMobile) {
+app\routes\articles_._index\articles.module.css:508: grid-template-columns: auto minmax(0, 1fr);
+app\routes\articles_._index\articles.module.css:516: font-size: 0.65rem;
+app\routes\articles_._index\articles.module.css:521: height: 1em;
+app\routes\articles_._index\articles.module.css:529: font-size: 0.65rem;
+app\routes\articles_._index\articles.module.css:534: padding: clamp(1.5rem, 4vw, 3rem) 0;
+app\routes\articles_._index\articles.module.css:541: margin: 0 0 var(--spaceS);
+app\routes\articles_._index\articles.module.css:543: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:549: max-width: none;
+app\routes\articles_._index\articles.module.css:550: margin: 0;
+app\routes\articles_._index\articles.module.css:554: font-size: var(--fontSizeH2);
+app\routes\articles_._index\articles.module.css:555: line-height: var(--lineHeightTitle);
+app\routes\articles_._index\articles.module.css:558: @media (--mediaMobile) {
+app\routes\articles_._index\articles.module.css:559: font-size: var(--fontSizeH3);
+app\routes\articles_._index\articles.module.css:564: max-width: 620px;
+app\routes\articles_._index\articles.module.css:565: margin: var(--spaceM) 0 0;
+app\routes\articles_._index\articles.module.css:567: font-size: var(--fontSizeBodyS);
+app\routes\articles_._index\articles.module.css:568: line-height: var(--lineHeightBody);
+app\routes\articles_._index\articles.module.css:572: padding: var(--space2XL) 0 var(--space3XL);
+app\routes\articles_._index\articles.module.css:599: margin: 0;
+app\routes\articles_._index\articles.module.css:602: font-size: var(--fontSizeH4);
+app\routes\articles_._index\articles.module.css:607: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:613: grid-template-columns: minmax(0, 1fr);
+app\routes\articles_._index\articles.module.css:626: height: auto;
+app\routes\articles_._index\articles.module.css:627: margin: 0;
+app\routes\articles_._index\articles.module.css:638: padding: var(--spaceL) 0;
+app\routes\articles_._index\articles.module.css:650: padding: 0;
+app\routes\articles_._index\articles.module.css:658: aspect-ratio: 9.2 / 1;
+app\routes\articles_._index\articles.module.css:677: height: 100%;
+app\routes\articles_._index\articles.module.css:686: padding: 6px 10px;
+app\routes\articles_._index\articles.module.css:690: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:701: padding: var(--spaceL) 0;
+app\routes\articles_._index\articles.module.css:708: padding: clamp(1.25rem, 3vw, 2rem);
+app\routes\articles_._index\articles.module.css:714: margin: 0;
+app\routes\articles_._index\articles.module.css:719: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:723: margin: 0;
+app\routes\articles_._index\articles.module.css:726: font-size: var(--fontSizeH5);
+app\routes\articles_._index\articles.module.css:727: line-height: var(--lineHeightTitle);
+app\routes\articles_._index\articles.module.css:731: font-size: var(--fontSizeH3);
+app\routes\articles_._index\articles.module.css:735: max-width: 720px;
+app\routes\articles_._index\articles.module.css:736: margin: 0;
+app\routes\articles_._index\articles.module.css:738: font-size: var(--fontSizeBodyS);
+app\routes\articles_._index\articles.module.css:739: line-height: var(--lineHeightBody);
+app\routes\articles_._index\articles.module.css:743: font-size: var(--fontSizeBodyM);
+app\routes\articles_._index\articles.module.css:762: font-size: var(--fontSizeBodyXS);
+app\routes\articles_._index\articles.module.css:765: @media (--mediaMobile) {
+app\routes\articles_._index\articles.module.css:771: aspect-ratio: 3.2 / 1;
+app\routes\articles_._index\articles.module.css:775: font-size: var(--fontSizeH4);
+app\layouts\post\post.module.css:25: @media (--mediaTablet) {
+app\layouts\post\post.module.css:29: @media (--mediaLaptop) {
+app\layouts\post\post.module.css:34: @media (max-width: 1096px) {
+app\layouts\post\post.module.css:46: grid-template-columns: 1fr var(--gutterWidth) var(--contentWidth) var(--gutterWidth) 1fr;
+app\layouts\post\post.module.css:50: @media (--mediaTablet) {
+app\layouts\post\post.module.css:51: grid-template-columns: 100%;
+app\layouts\post\post.module.css:57: grid-template-columns: auto minmax(0, 1fr) auto;
+app\layouts\post\post.module.css:61: min-height: 0;
+app\layouts\post\post.module.css:62: padding: 8px 0;
+app\layouts\post\post.module.css:69: font-size: inherit;
+app\layouts\post\post.module.css:70: line-height: 1.35;
+app\layouts\post\post.module.css:89: height: 1em;
+app\layouts\post\post.module.css:107: height: 100%;
+app\layouts\post\post.module.css:116: max-width: 800px;
+app\layouts\post\post.module.css:119: @media (--mediaTablet) {
+app\layouts\post\post.module.css:122: max-width: none;
+app\layouts\post\post.module.css:125: @media (--mediaMobile), (--mediaMobileLS) {
+app\layouts\post\post.module.css:126: padding: calc(var(--mobileNavOffset) + var(--spaceL)) 0 0;
+app\layouts\post\post.module.css:132: grid-template-columns: 100px 1fr;
+app\layouts\post\post.module.css:137: @media (--mediaTablet) {
+app\layouts\post\post.module.css:145: height: 12px;
+app\layouts\post\post.module.css:150: @media (--mediaUseMotion) {
+app\layouts\post\post.module.css:181: @media (--mediaUseMotion) {
+app\layouts\post\post.module.css:195: height: 70vh;
+app\layouts\post\post.module.css:199: @media (--mediaTablet) {
+app\layouts\post\post.module.css:203: @media (--mediaMobile) {
+app\layouts\post\post.module.css:237: height: 70vh;
+app\layouts\post\post.module.css:265: padding: var(--spaceL);
+app\layouts\post\post.module.css:276: @media (--mediaTablet) {
+app\layouts\post\post.module.css:280: @media (--mediaMobile) {
+app\layouts\post\post.module.css:288: font-size: 16px;
+app\layouts\post\post.module.css:289: padding: var(--spaceL) 0;
+app\layouts\post\post.module.css:292: grid-template-columns: 60px 1fr;
+app\layouts\post\post.module.css:302: height: 2px;
+app\layouts\post\post.module.css:314: @media (--mediaTablet) {
+app\layouts\post\post.module.css:324: grid-template-columns: 1fr var(--gutterWidth) var(--contentWidth) var(--gutterWidth) 1fr;
+app\layouts\post\post.module.css:330: @media (--mediaTablet) {
+app\layouts\post\post.module.css:331: grid-template-columns: 100%;
+app\layouts\post\post.module.css:368: padding: clamp(2rem, 6vw, 4rem) var(--spaceOuter) var(--space2XL);
+app\layouts\post\post.module.css:375: margin: 0 auto;
+app\layouts\post\post.module.css:384: min-height: 44px;
+app\layouts\post\post.module.css:385: padding: 0 clamp(1rem, 2.5vw, 1.6rem);
+app\layouts\post\post.module.css:392: font-size: var(--fontSizeBodyXS);
+app\layouts\post\post.module.css:404: max-width: none;
+app\layouts\post\post.module.css:405: height: auto;
+app\layouts\post\post.module.css:407: padding: clamp(1.25rem, 3.2vw, 2.6rem);
+app\layouts\post\post.module.css:416: margin: 0;
+app\layouts\post\post.module.css:418: font-size: var(--fontSizeBodyXS);
+app\layouts\post\post.module.css:424: max-width: 24ch;
+app\layouts\post\post.module.css:425: margin: 0;
+app\layouts\post\post.module.css:428: font-size: var(--fontSizeH2);
+app\layouts\post\post.module.css:429: line-height: 1.12;
+app\layouts\post\post.module.css:445: max-width: 760px;
+app\layouts\post\post.module.css:446: margin: 0;
+app\layouts\post\post.module.css:448: font-size: var(--fontSizeBodyM);
+app\layouts\post\post.module.css:449: line-height: var(--lineHeightBody);
+app\layouts\post\post.module.css:456: height: auto;
+app\layouts\post\post.module.css:457: aspect-ratio: 9.2 / 1;
+app\layouts\post\post.module.css:470: height: 100%;
+app\layouts\post\post.module.css:491: padding: var(--spaceM) 0;
+app\layouts\post\post.module.css:493: font-size: var(--fontSizeBodyS);
+app\layouts\post\post.module.css:502: padding: var(--spaceM) 0;
+app\layouts\post\post.module.css:504: font-size: var(--fontSizeBodyXS);
+app\layouts\post\post.module.css:509: padding: var(--space2XL) var(--spaceOuter) var(--space4XL);
+app\layouts\post\post.module.css:519: min-height: 40px;
+app\layouts\post\post.module.css:520: font-size: var(--fontSizeBodyXS);
+app\layouts\post\post.module.css:525: max-width: 820px;
+app\layouts\post\post.module.css:526: margin: 0 auto;
+app\layouts\post\post.module.css:527: padding: clamp(1.25rem, 4vw, 3rem);
+app\layouts\post\post.module.css:532: line-height: var(--lineHeightBody);
+app\layouts\post\post.module.css:539: @media (--mediaMobile) {
+app\layouts\post\post.module.css:545: font-size: var(--fontSizeH3);
+app\layouts\post\post.module.css:549: font-size: var(--fontSizeBodyS);
+app\layouts\post\post.module.css:553: aspect-ratio: 3.2 / 1;
+app\layouts\post\post.module.css:557: min-height: 0;
+app\layouts\post\post.module.css:563: line-height: 1.3;
+app\layouts\post\post.module.css:566: max-width: 100%;
+app\layouts\post\post.module.css:576: @media (--mediaMobile) {
+app\layouts\post\post.module.css:578: grid-template-columns: auto minmax(0, 1fr);
+app\layouts\post\post.module.css:592: font-size: 0.65rem;
+app\layouts\post\post.module.css:596: font-size: 0.65rem;
+app\layouts\post\post.module.css:601: height: 1em;
+app\layouts\post\post-markdown.module.css:6: @media (--mediaMobile) {
+app\layouts\post\post-markdown.module.css:24: padding: var(--spaceS);
+app\layouts\post\post-markdown.module.css:33: @media (--mediaMobile) {
+app\layouts\post\post-markdown.module.css:34: padding: 0;
+app\layouts\post\post-markdown.module.css:50: @media (--mediaMobile) {
+app\layouts\post\post-markdown.module.css:56: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:57: max-width: 100%;
+app\layouts\post\post-markdown.module.css:59: height: auto;
+app\layouts\post\post-markdown.module.css:66: @media (--mediaTablet) {
+app\layouts\post\post-markdown.module.css:68: margin: 60px 0;
+app\layouts\post\post-markdown.module.css:75: padding: 0.2em 0.6em 0.2em 0.4em;
+app\layouts\post\post-markdown.module.css:76: font-size: 0.9em;
+app\layouts\post\post-markdown.module.css:91: margin: var(--space3XL) calc(var(--space2XL) * -1);
+app\layouts\post\post-markdown.module.css:97: @media (--mediaTablet) {
+app\layouts\post\post-markdown.module.css:98: margin: var(--space2XL) calc(var(--spaceXL) * -1);
+app\layouts\post\post-markdown.module.css:101: @media (--mediaMobile) {
+app\layouts\post\post-markdown.module.css:102: margin: var(--space2XL) calc(var(--spaceOuter) * -1);
+app\layouts\post\post-markdown.module.css:107: margin: var(--space4XL) 0;
+app\layouts\post\post-markdown.module.css:111: @media (--mediaTablet) {
+app\layouts\post\post-markdown.module.css:112: margin: var(--space3XL) 0;
+app\layouts\post\post-markdown.module.css:115: @media (--mediaMobile) {
+app\layouts\post\post-markdown.module.css:116: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:121: margin: var(--space3XL) 0;
+app\layouts\post\post-markdown.module.css:122: padding: 0.8em 0 0.8em 2em;
+app\layouts\post\post-markdown.module.css:130: @media (--mediaTablet) {
+app\layouts\post\post-markdown.module.css:131: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:134: @media (--mediaMobile) {
+app\layouts\post\post-markdown.module.css:135: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:145: aspect-ratio: 16 / 10;
+app\layouts\post\post-markdown.module.css:147: margin: var(--space3XL) 0;
+app\layouts\post\post-markdown.module.css:157: height: 100%;
+app\layouts\post\post-markdown.module.css:160: @media (--mediaTablet) {
+app\layouts\post\post-markdown.module.css:162: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:174: line-height: var(--lineHeightTitle);
+app\layouts\post\post-markdown.module.css:190: font-size: var(--fontSizeBodyS);
+app\layouts\post\post-markdown.module.css:191: line-height: 1.75;
+app\layouts\post\post-markdown.module.css:197: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:212: max-width: 100%;
+app\layouts\post\post-markdown.module.css:213: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:221: margin: var(--space2XL) 0;
+app\layouts\post\post-markdown.module.css:222: padding: var(--spaceM) var(--spaceL);
+app\layouts\post\post-markdown.module.css:229: margin: var(--space3XL) 0;
+app\layouts\post\post-markdown.module.css:236: margin: var(--space2XL) 0;
+app\components\section\section.module.css:10: @media (min-width: 2080px) {
+app\components\section\section.module.css:14: @media (--mediaTablet) {
+app\components\section\section.module.css:18: @media (--mediaMobile) {
+app\components\section\section.module.css:23: @media (--mediaMobile), (--mediaMobileLS) {
+app\components\section\section.module.css:28: @media (max-width: 820px) and (max-height: 420px) {
+
+=== 3. COMPLETE NUMBERED SOURCE FILES ===
+
+------------------------------------------------------------
+FILE 01: app\routes\articles_._index\articles.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Divider } from '~/components/divider';
+0003: import { Footer } from '~/components/footer';
+0004: import { Heading } from '~/components/heading';
+0005: import { Icon } from '~/components/icon';
+0006: import { Image } from '~/components/image';
+0007: import { Section } from '~/components/section';
+0008: import { Text } from '~/components/text';
+0009: import { useReducedMotion } from 'framer-motion';
+0010: import { Link as RouterLink, useLoaderData } from '@remix-run/react';
+0011: import { useState, useEffect } from 'react';
+0012: import { formatDate } from '~/utils/date';
+0013: import { classes, cssProps } from '~/utils/style';
+0014: import styles from './articles.module.css';
+0015: 
+0016: function ArticlesPost({ slug, frontmatter, timecode, index }) {
+0017:   const [hovered, setHovered] = useState(false);
+0018:   const [dateTime, setDateTime] = useState(null);
+0019:   const reduceMotion = useReducedMotion();
+0020:   const { title, abstract, date, featured, banner } = frontmatter;
+0021: 
+0022:   useEffect(() => {
+0023:     setDateTime(formatDate(date));
+0024:   }, [date, dateTime]);
+0025: 
+0026:   const handleMouseEnter = () => {
+0027:     setHovered(true);
+0028:   };
+0029: 
+0030:   const handleMouseLeave = () => {
+0031:     setHovered(false);
+0032:   };
+0033: 
+0034:   return (
+0035:     <article
+0036:       className={styles.post}
+0037:       data-featured={!!featured}
+0038:       style={index !== undefined ? cssProps({ delay: index * 100 + 200 }) : undefined}
+0039:     >
+0040:       {featured && (
+0041:         <Text className={styles.postLabel} size="s">
+0042:           Featured
+0043:         </Text>
+0044:       )}
+0045:       {featured && !!banner && (
+0046:         <div className={styles.postImage}>
+0047:           <Image
+0048:             noPauseButton
+0049:             play={!reduceMotion ? hovered : undefined}
+0050:             src={banner}
+0051:             placeholder={`${banner.split('.')[0]}-placeholder.jpg`}
+0052:             alt=""
+0053:             role="presentation"
+0054:           />
+0055:         </div>
+0056:       )}
+0057:       <RouterLink
+0058:         unstable_viewTransition
+0059:         prefetch="intent"
+0060:         to={`/articles/${slug}`}
+0061:         className={styles.postLink}
+0062:         onMouseEnter={handleMouseEnter}
+0063:         onMouseLeave={handleMouseLeave}
+0064:       >
+0065:         <div className={styles.postDetails}>
+0066:           <div aria-hidden className={styles.postDate}>
+0067:             <Divider notchWidth="64px" notchHeight="8px" />
+0068:             {dateTime}
+0069:           </div>
+0070:           <Heading as="h2" level={featured ? 2 : 4}>
+0071:             {title}
+0072:           </Heading>
+0073:           <Text size={featured ? 'l' : 's'} as="p">
+0074:             {abstract}
+0075:           </Text>
+0076:           <div className={styles.postFooter}>
+0077:             <Button secondary iconHoverShift icon="chevron-right" as="div">
+0078:               Read article
+0079:             </Button>
+0080:             <Text className={styles.timecode} size="s">
+0081:               {timecode}
+0082:             </Text>
+0083:           </div>
+0084:         </div>
+0085:       </RouterLink>
+0086:       {featured && (
+0087:         <Text aria-hidden className={styles.postTag} size="s">
+0088:           477
+0089:         </Text>
+0090:       )}
+0091:     </article>
+0092:   );
+0093: }
+0094: 
+0095: function SkeletonPost({ index }) {
+0096:   return (
+0097:     <article
+0098:       aria-hidden="true"
+0099:       className={classes(styles.post, styles.skeleton)}
+0100:       data-featured="false"
+0101:       style={index !== undefined ? cssProps({ delay: index * 100 + 200 }) : undefined}
+0102:     >
+0103:       <div className={styles.postLink}>
+0104:         <div className={styles.postDetails}>
+0105:           <div aria-hidden className={styles.postDate}>
+0106:             <Divider notchWidth="64px" notchHeight="8px" />
+0107:             Coming soon...
+0108:           </div>
+0109:           <Heading
+0110:             className={styles.skeletonBone}
+0111:             as="h2"
+0112:             level={4}
+0113:             style={{ height: 24, width: '70%' }}
+0114:           />
+0115:           <Text
+0116:             className={styles.skeletonBone}
+0117:             size="s"
+0118:             as="p"
+0119:             style={{ height: 90, width: '100%' }}
+0120:           />
+0121:           <div className={styles.postFooter}>
+0122:             <Button secondary iconHoverShift icon="chevron-right" as="div">
+0123:               Read more
+0124:             </Button>
+0125:             <Text className={styles.timecode} size="s">
+0126:               00:00:00:00
+0127:             </Text>
+0128:           </div>
+0129:         </div>
+0130:       </div>
+0131:     </article>
+0132:   );
+0133: }
+0134: 
+0135: export function Articles() {
+0136:   const { posts, featured } = useLoaderData();
+0137:   const featuredPost = <ArticlesPost {...featured} />;
+0138: 
+0139:   return (
+0140:     <article className={styles.articles}>
+0141:       <Section className={styles.content}>
+0142:         <div className={styles.shell}>
+0143:           <div className={styles.systemLine}>
+0144:             <RouterLink className={styles.backLink} to="/#intro" aria-label="Back to home">
+0145:               <Icon icon="arrow-left-line" size={12} />
+0146:               <span>Home</span>
+0147:             </RouterLink>
+0148:             <span className={styles.systemName}><b aria-hidden="true">&gt;_</b> ARTICLE.SYSTEM</span>
+0149:             <span className={styles.systemMeta}>WRITING / {String(posts.length + 1).padStart(2, '0')} FILES</span>
+0150:           </div>
+0151:           <header className={styles.header}>
+0152:             <p className={styles.headerEyebrow}>JOURNAL / NOTES</p>
+0153:             <Heading className={styles.heading} level={2} as="h1">
+0154:               Latest articles
+0155:             </Heading>
+0156:             <p className={styles.headerDescription}>
+0157:               Reflections on software, learning, and the work behind my projects.
+0158:             </p>
+0159:           </header>
+0160:           <section className={styles.featuredSection} aria-labelledby="featured-article-title">
+0161:             <div className={styles.sectionLabel}>
+0162:               <span>FEATURED / 01</span>
+0163:               <span>ARTICLE FILE</span>
+0164:             </div>
+0165:             {featuredPost}
+0166:           </section>
+0167:           <section className={styles.archive} aria-labelledby="article-archive-title">
+0168:             <header className={styles.archiveHeader}>
+0169:               <div>
+0170:                 <p className={styles.headerEyebrow}>INDEX / ARTICLES</p>
+0171:                 <h2 id="article-archive-title">Article archive</h2>
+0172:               </div>
+0173:               <span>{String(posts.length).padStart(2, '0')} FILES</span>
+0174:             </header>
+0175:             <div className={styles.list}>
+0176:               {posts.map(({ slug, ...post }, index) => (
+0177:                 <ArticlesPost key={slug} slug={slug} index={index} {...post} />
+0178:               ))}
+0179:             </div>
+0180:           </section>
+0181:         </div>
+0182:       </Section>
+0183:       <Footer />
+0184:     </article>
+0185:   );
+0186: }
+0187: 
+
+------------------------------------------------------------
+FILE 02: app\routes\articles_._index\articles.module.css
+------------------------------------------------------------
+0001: @custom-media --singleColumnWidth (max-width: 1190px);
+0002: 
+0003: .articles {
+0004:   display: grid;
+0005:   align-items: start;
+0006:   justify-items: center;
+0007:   grid-template-rows: 1fr auto;
+0008:   min-height: 100%;
+0009: 
+0010:   @media (--singleColumnWidth), (--mediaMobileLS) {
+0011:     overflow-x: hidden;
+0012:   }
+0013: }
+0014: 
+0015: .grid {
+0016:   --verticalPadding: var(--space4XL);
+0017: 
+0018:   max-width: 1800px;
+0019:   display: grid;
+0020:   align-items: start;
+0021:   grid-template-columns: 1fr 55%;
+0022:   padding-top: var(--verticalPadding);
+0023:   padding-bottom: var(--space4XL);
+0024:   padding-left: var(--space3XL);
+0025:   padding-right: var(--spaceL);
+0026:   gap: var(--space5XL);
+0027:   height: 100%;
+0028: 
+0029:   @media (--mediaDesktop) {
+0030:     --verticalPadding: var(--spaceOuter);
+0031: 
+0032:     gap: var(--space4XL);
+0033:     padding-left: 0;
+0034:   }
+0035: 
+0036:   @media (--mediaLaptop) {
+0037:     gap: var(--space3XL);
+0038:     padding-bottom: var(--space3XL);
+0039:   }
+0040: 
+0041:   @media (--singleColumnWidth), (--mediaMobileLS) {
+0042:     padding-right: 0;
+0043:     grid-template-columns: 100%;
+0044:   }
+0045: 
+0046:   @media (--mediaMobile), (--mediaMobileLS) {
+0047:     gap: var(--space2XL);
+0048:     padding-bottom: var(--spaceXL);
+0049:     padding-top: var(--mobileNavOffset);
+0050:   }
+0051: }
+0052: 
+0053: .header {
+0054:   padding-top: var(--spaceS);
+0055:   padding-bottom: var(--space2XL);
+0056:   display: grid;
+0057:   grid-template-columns: 1fr auto;
+0058:   align-items: center;
+0059: 
+0060:   @media (--singleColumnWidth) {
+0061:     padding-top: calc(var(--spaceM) - var(--spaceXS));
+0062:     padding-bottom: 0;
+0063:   }
+0064: 
+0065:   @media (--mediaMobileLS) {
+0066:     padding-top: 0;
+0067:     padding-bottom: 0;
+0068:   }
+0069: }
+0070: 
+0071: .heading {
+0072:   white-space: nowrap;
+0073:   overflow: hidden;
+0074: }
+0075: 
+0076: .list {
+0077:   display: grid;
+0078: }
+0079: 
+0080: .divider {
+0081:   border: 0;
+0082:   border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+0083: }
+0084: 
+0085: .skeleton {
+0086:   filter: grayscale(1);
+0087:   pointer-events: none;
+0088: 
+0089:   & > * {
+0090:     opacity: 0.3;
+0091:   }
+0092: }
+0093: 
+0094: .skeletonBone {
+0095:   background-color: color-mix(in lab, var(--text) 20%, transparent);
+0096: }
+0097: 
+0098: .post {
+0099:   --featuredPostPadding: var(--space5XL);
+0100:   --featuredPostClip: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+0101:   --postBorder: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+0102: 
+0103:   position: relative;
+0104:   isolation: isolate;
+0105:   border-top: var(--postBorder);
+0106: 
+0107:   &:last-child {
+0108:     border-bottom: var(--postBorder);
+0109:   }
+0110: 
+0111:   @media (--mediaDesktop) {
+0112:     --featuredPostPadding: var(--space4XL);
+0113:   }
+0114: 
+0115:   @media (--mediaLaptop) {
+0116:     --featuredPostPadding: var(--space3XL);
+0117:   }
+0118: 
+0119:   @media (--mediaTablet) {
+0120:     --featuredPostPadding: var(--spaceXL);
+0121:   }
+0122: 
+0123:   @media (--mediaMobile), (--mediaMobileLS) {
+0124:     --featuredPostPadding: var(--spaceOuter);
+0125:   }
+0126: 
+0127:   &[data-featured='true'] {
+0128:     margin: 0;
+0129:     border: 0;
+0130:     position: sticky;
+0131:     top: var(--verticalPadding);
+0132:     height: calc(100vh - (var(--verticalPadding) * 2));
+0133:     display: grid;
+0134: 
+0135:     @media (--singleColumnWidth) {
+0136:       position: relative;
+0137:       height: auto;
+0138:       top: 0;
+0139:     }
+0140:   }
+0141: 
+0142:   &[data-featured='false']:global {
+0143:     opacity: 0;
+0144:     animation: fade-in var(--durationL) ease var(--delay) forwards;
+0145:   }
+0146: }
+0147: 
+0148: .postLabel,
+0149: .postTag {
+0150:   --labelTagPadding: var(--spaceM);
+0151: 
+0152:   position: absolute;
+0153:   background-color: var(--background);
+0154:   padding: var(--spaceXS) var(--labelTagPadding);
+0155:   z-index: var(--zIndex1);
+0156:   color: transparent;
+0157: 
+0158:   @media (--mediaMobile) {
+0159:     --labelTagPadding: var(--spaceS);
+0160:   }
+0161: }
+0162: 
+0163: @keyframes labelIn {
+0164:   from {
+0165:     color: transparent;
+0166:     transform: translateY(-100%);
+0167:   }
+0168: 
+0169:   to {
+0170:     color: var(--colorTextLight);
+0171:     transform: translateY(-50%);
+0172:   }
+0173: }
+0174: 
+0175: .postLabel {
+0176:   top: 0;
+0177:   left: calc((var(--labelTagPadding) * -1) + var(--featuredPostPadding));
+0178:   transform: translateY(-100%);
+0179: 
+0180:   @media (--mediaUseMotion) {
+0181:     animation: labelIn 0.8s ease 0.5s forwards;
+0182:   }
+0183: 
+0184:   @media (--mediaReduceMotion) {
+0185:     transform: translateY(-50%);
+0186: 
+0187:     &:global {
+0188:       animation: fade-in 0.8s ease 0.5s forwards;
+0189:     }
+0190:   }
+0191: }
+0192: 
+0193: @keyframes tagIn {
+0194:   from {
+0195:     color: transparent;
+0196:     transform: translateX(100%) rotate(-90deg);
+0197:   }
+0198: 
+0199:   to {
+0200:     color: var(--colorTextLight);
+0201:     transform: translateX(50%) rotate(-90deg);
+0202:   }
+0203: }
+0204: 
+0205: .postTag {
+0206:   top: 30%;
+0207:   right: 0;
+0208:   transform: translateX(100%) rotate(-90deg);
+0209: 
+0210:   @media (--mediaUseMotion) {
+0211:     animation: tagIn 0.8s ease 0.5s forwards;
+0212:   }
+0213: 
+0214:   @media (--mediaReduceMotion) {
+0215:     transform: translateX(50%) rotate(-90deg);
+0216: 
+0217:     &:global {
+0218:       animation: fade-in 0.8s ease 0.5s forwards;
+0219:     }
+0220:   }
+0221: }
+0222: 
+0223: .postLink {
+0224:   --linkPadding: var(--space3XL);
+0225: 
+0226:   display: flex;
+0227:   position: relative;
+0228:   align-items: flex-end;
+0229:   padding: var(--linkPadding) 0;
+0230: 
+0231:   @media (--mediaLaptop) {
+0232:     --linkPadding: var(--space2XL);
+0233:   }
+0234: 
+0235:   [data-featured='false'] & {
+0236:     &::before {
+0237:       content: '';
+0238:       position: absolute;
+0239:       inset: var(--spaceXL) calc(var(--spaceXL) * -1);
+0240:       transform: scale3d(0, 1, 1);
+0241:       transform-origin: right;
+0242:       background-color: var(--backgroundLight);
+0243:       transition: transform var(--durationM) var(--bezierFastoutSlowin);
+0244:     }
+0245: 
+0246:     @media (--mediaUseMotion) {
+0247:       &:hover::before {
+0248:         transform: scale3d(1, 1, 1);
+0249:         transform-origin: left;
+0250:       }
+0251:     }
+0252:   }
+0253: 
+0254:   [data-featured='true'] & {
+0255:     padding: var(--featuredPostPadding);
+0256:     clip-path: var(--featuredPostClip);
+0257: 
+0258:     @media (--singleColumnWidth) {
+0259:       padding-top: 50%;
+0260:     }
+0261: 
+0262:     &::after {
+0263:       content: '';
+0264:       position: absolute;
+0265:       inset: 0;
+0266:       background-color: var(--accent);
+0267:       z-index: var(--zIndex2);
+0268:       pointer-events: none;
+0269:       transform: scale3d(0, 1, 1);
+0270: 
+0271:       @media (--mediaUseMotion) {
+0272:         &:global {
+0273:           animation: reveal 1.8s var(--bezierFastoutSlowin) forwards;
+0274:         }
+0275:       }
+0276:     }
+0277:   }
+0278: }
+0279: 
+0280: .postDate {
+0281:   display: grid;
+0282:   grid-template-columns: 128px 1fr;
+0283:   gap: var(--spaceM);
+0284:   align-items: center;
+0285:   color: var(--primary);
+0286:   justify-self: stretch;
+0287:   margin-bottom: var(--spaceS);
+0288: }
+0289: 
+0290: .postImage {
+0291:   position: absolute;
+0292:   inset: 0;
+0293:   display: grid;
+0294:   place-content: stretch;
+0295:   overflow: hidden;
+0296:   isolation: isolate;
+0297:   clip-path: var(--featuredPostClip);
+0298:   opacity: 0;
+0299: 
+0300:   &:global {
+0301:     animation: fade-in 1s var(--bezierFastoutSlowin) forwards 0.2s;
+0302:   }
+0303: 
+0304:   &::after {
+0305:     content: '';
+0306:     position: absolute;
+0307:     inset: 0;
+0308: 
+0309:     @supports (linear-gradient(in lab, red, red)) {
+0310:       background: linear-gradient(
+0311:         in lab -135deg,
+0312:         color-mix(in lab, var(--backgroundLight) 50%, transparent) 0%,
+0313:         color-mix(in lab, var(--backgroundLight) 86%, transparent) 60%,
+0314:         color-mix(in lab, var(--backgroundLight) 90%, transparent) 100%
+0315:       );
+0316:     }
+0317: 
+0318:     background: linear-gradient(
+0319:       -135deg,
+0320:       color-mix(in lab, var(--backgroundLight) 50%, transparent) 0%,
+0321:       color-mix(in lab, var(--backgroundLight) 86%, transparent) 60%,
+0322:       color-mix(in lab, var(--backgroundLight) 90%, transparent) 100%
+0323:     );
+0324:   }
+0325: 
+0326:   @media (--mediaUseMotion) {
+0327:     .post:hover & :where(img, video) {
+0328:       transform: scale(1.06);
+0329:     }
+0330:   }
+0331: 
+0332:   & img,
+0333:   & video {
+0334:     transition: transform var(--durationXL) var(--bezierFastoutSlowin);
+0335:     object-fit: cover;
+0336:     height: 100%;
+0337:   }
+0338: }
+0339: 
+0340: .postDetails {
+0341:   position: relative;
+0342:   display: grid;
+0343:   justify-items: start;
+0344:   gap: var(--spaceL);
+0345:   width: 100%;
+0346: 
+0347:   [data-featured='true'] & {
+0348:     opacity: 0;
+0349: 
+0350:     &:global {
+0351:       animation: fade-in 1s var(--bezierFastoutSlowin) forwards 0.2s;
+0352:     }
+0353:   }
+0354: }
+0355: 
+0356: .postFooter {
+0357:   display: flex;
+0358:   grid-auto-flow: column;
+0359:   justify-content: space-between;
+0360:   justify-self: stretch;
+0361:   flex-wrap: wrap;
+0362:   gap: var(--spaceS);
+0363: 
+0364:   & button {
+0365:     position: relative;
+0366:     left: -8px;
+0367:   }
+0368: }
+0369: 
+0370: .timecode {
+0371:   display: flex;
+0372:   align-items: center;
+0373:   gap: var(--spaceM);
+0374: 
+0375:   &::before {
+0376:     content: '';
+0377:     width: 42px;
+0378:     height: 2px;
+0379:     background-color: color-mix(in lab, var(--text) 20%, transparent);
+0380:   }
+0381: }
+0382: 
+0383: .barcode {
+0384:   opacity: 0;
+0385: 
+0386:   &:global {
+0387:     animation: fade-in 0.8s var(--bezierFastoutSlowin) forwards 0.4s;
+0388:   }
+0389: }
+0390: 
+0391:   .articles {
+0392:     --background: #11100f;
+0393:     --backgroundLight: #1b1a18;
+0394:     --primary: #a8e063;
+0395:     --accent: #a8e063;
+0396:     --text: #f1f0ec;
+0397:     --textTitle: #f1f0ec;
+0398:     --textBody: #c9c6c0;
+0399:     --textLight: #a19e97;
+0400: 
+0401:     display: block;
+0402:     min-height: 100%;
+0403:     color: var(--textBody);
+0404:     background: var(--background);
+0405:     font-family: var(--monoFontStack);
+0406:   }
+0407: 
+0408:   :global(body[data-theme='light']) .articles {
+0409:     --background: #f4f6f2;
+0410:     --backgroundLight: #ffffff;
+0411:     --primary: #4d742d;
+0412:     --accent: #4d742d;
+0413:     --text: #1c241c;
+0414:     --textTitle: #182019;
+0415:     --textBody: #414b41;
+0416:     --textLight: #626e62;
+0417:   }
+0418: 
+0419:   .content {
+0420:     width: 100%;
+0421:     max-width: none;
+0422:     min-height: auto;
+0423:     padding: var(--space4XL) var(--spaceOuter);
+0424: 
+0425:     @media (--mediaMobile) {
+0426:       padding-block: var(--space3XL);
+0427:     }
+0428:   }
+0429: 
+0430:   .shell {
+0431:     width: 100%;
+0432:     max-width: 1160px;
+0433:     margin: 0 auto;
+0434:   }
+0435: 
+0436:   .systemLine {
+0437:     min-height: 44px;
+0438:     padding: 0 var(--spaceM);
+0439:     display: flex;
+0440:     align-items: center;
+0441:     justify-content: space-between;
+0442:     gap: var(--spaceM);
+0443:     border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0444:     color: var(--textLight);
+0445:     font-size: var(--fontSizeBodyXS);
+0446:     letter-spacing: 0.08em;
+0447:     text-transform: uppercase;
+0448: 
+0449:     & b {
+0450:       margin-right: var(--spaceS);
+0451:       color: var(--accent);
+0452:     }
+0453:   }
+0454: 
+0455:   .systemLine {
+0456:     display: grid;
+0457:     grid-template-columns: auto minmax(0, 1fr) auto;
+0458:   }
+0459: 
+0460:   .backLink {
+0461:     min-height: 0;
+0462:     padding: 8px 0;
+0463:     display: inline-flex;
+0464:     flex-direction: row;
+0465:     align-items: center;
+0466:     justify-self: start;
+0467:     gap: 0.35rem;
+0468:     color: var(--accent);
+0469:     font-size: var(--fontSizeBodyXS);
+0470:     line-height: 1.35;
+0471:     letter-spacing: 0.08em;
+0472:     text-decoration: none;
+0473:     text-transform: uppercase;
+0474:     white-space: nowrap;
+0475: 
+0476:     &:hover,
+0477:     &:focus-visible {
+0478:       color: var(--accent);
+0479:     }
+0480: 
+0481:     &:focus-visible {
+0482:       outline: 2px solid var(--accent);
+0483:       outline-offset: 2px;
+0484:     }
+0485: 
+0486:     & :global(svg) {
+0487:       width: 1em;
+0488:       height: 1em;
+0489:       flex: 0 0 1em;
+0490:       overflow: visible;
+0491:     }
+0492:   }
+0493: 
+0494:   .systemName {
+0495:     min-width: 0;
+0496:     justify-self: center;
+0497:     white-space: nowrap;
+0498:   }
+0499: 
+0500:   .systemMeta {
+0501:     justify-self: end;
+0502:     text-align: right;
+0503:     letter-spacing: 0;
+0504:   }
+0505: 
+0506:   @media (--mediaMobile) {
+0507:     .systemLine {
+0508:       grid-template-columns: auto minmax(0, 1fr);
+0509:       row-gap: 0.1rem;
+0510:       padding-block: 0.35rem;
+0511:     }
+0512: 
+0513:     .backLink {
+0514:       grid-row: 1 / span 2;
+0515:       align-self: center;
+0516:       font-size: 0.65rem;
+0517:     }
+0518: 
+0519:     .backLink :global(svg) {
+0520:       width: 1em;
+0521:       height: 1em;
+0522:       flex-basis: 1em;
+0523:     }
+0524: 
+0525:     .systemName,
+0526:     .systemMeta {
+0527:       grid-column: 2;
+0528:       justify-self: end;
+0529:       font-size: 0.65rem;
+0530:     }
+0531:   }
+0532: 
+0533:   .header {
+0534:     padding: clamp(1.5rem, 4vw, 3rem) 0;
+0535:     display: block;
+0536:     border-bottom: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0537:   }
+0538: 
+0539:   .headerEyebrow,
+0540:   .sectionLabel {
+0541:     margin: 0 0 var(--spaceS);
+0542:     color: var(--textLight);
+0543:     font-size: var(--fontSizeBodyXS);
+0544:     letter-spacing: 0.08em;
+0545:     text-transform: uppercase;
+0546:   }
+0547: 
+0548:   .heading {
+0549:     max-width: none;
+0550:     margin: 0;
+0551:     overflow: visible;
+0552:     color: var(--textTitle);
+0553:     font-family: var(--monoFontStack);
+0554:     font-size: var(--fontSizeH2);
+0555:     line-height: var(--lineHeightTitle);
+0556:     white-space: normal;
+0557: 
+0558:     @media (--mediaMobile) {
+0559:       font-size: var(--fontSizeH3);
+0560:     }
+0561:   }
+0562: 
+0563:   .headerDescription {
+0564:     max-width: 620px;
+0565:     margin: var(--spaceM) 0 0;
+0566:     color: var(--textBody);
+0567:     font-size: var(--fontSizeBodyS);
+0568:     line-height: var(--lineHeightBody);
+0569:   }
+0570: 
+0571:   .featuredSection {
+0572:     padding: var(--space2XL) 0 var(--space3XL);
+0573:     border-bottom: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0574:   }
+0575: 
+0576:   .sectionLabel,
+0577:   .archiveHeader > span {
+0578:     color: var(--accent);
+0579:   }
+0580: 
+0581:   .sectionLabel {
+0582:     display: flex;
+0583:     align-items: center;
+0584:     gap: var(--spaceL);
+0585:   }
+0586: 
+0587:   .archive {
+0588:     padding-top: var(--space3XL);
+0589:   }
+0590: 
+0591:   .archiveHeader {
+0592:     margin-bottom: var(--spaceM);
+0593:     display: flex;
+0594:     align-items: end;
+0595:     justify-content: space-between;
+0596:     gap: var(--spaceL);
+0597: 
+0598:     & h2 {
+0599:       margin: 0;
+0600:       color: var(--textTitle);
+0601:       font-family: var(--monoFontStack);
+0602:       font-size: var(--fontSizeH4);
+0603:     }
+0604: 
+0605:     & > span {
+0606:       color: var(--textLight);
+0607:       font-size: var(--fontSizeBodyXS);
+0608:     }
+0609:   }
+0610: 
+0611:   .list {
+0612:     display: grid;
+0613:     grid-template-columns: minmax(0, 1fr);
+0614:   }
+0615: 
+0616:   .post {
+0617:     --postBorder: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0618: 
+0619:     position: relative;
+0620:     min-width: 0;
+0621:     border-top: var(--postBorder);
+0622:     isolation: isolate;
+0623: 
+0624:     &[data-featured='true'] {
+0625:       display: block;
+0626:       height: auto;
+0627:       margin: 0;
+0628:       position: relative;
+0629:       border: 1px solid color-mix(in lab, var(--text) 22%, transparent);
+0630:       border-radius: 4px;
+0631:       background: color-mix(in lab, var(--backgroundLight) 82%, var(--background));
+0632:       overflow: hidden;
+0633:     }
+0634:   }
+0635: 
+0636:   .postLink {
+0637:     width: 100%;
+0638:     padding: var(--spaceL) 0;
+0639:     display: block;
+0640:     color: var(--textTitle);
+0641:     text-decoration: none;
+0642:     clip-path: none;
+0643: 
+0644:     &::before,
+0645:     &::after {
+0646:       content: none;
+0647:     }
+0648: 
+0649:     [data-featured='true'] & {
+0650:       padding: 0;
+0651:     }
+0652:   }
+0653: 
+0654:   .postImage {
+0655:     position: relative;
+0656:     inset: auto;
+0657:     width: 100%;
+0658:     aspect-ratio: 9.2 / 1;
+0659:     overflow: hidden;
+0660:     clip-path: none;
+0661:     opacity: 1;
+0662: 
+0663:     &:global {
+0664:       animation: none;
+0665:     }
+0666: 
+0667:     &::after {
+0668:       content: '';
+0669:       position: absolute;
+0670:       inset: 0;
+0671:       background: rgb(17 16 15 / 18%);
+0672:     }
+0673: 
+0674:     & img,
+0675:     & video {
+0676:       width: 100%;
+0677:       height: 100%;
+0678:       object-fit: cover;
+0679:     }
+0680:   }
+0681: 
+0682:   .postLabel {
+0683:     top: var(--spaceM);
+0684:     left: var(--spaceM);
+0685:     z-index: 2;
+0686:     padding: 6px 10px;
+0687:     border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0688:     background: var(--background);
+0689:     color: var(--textTitle);
+0690:     font-size: var(--fontSizeBodyXS);
+0691:     animation: none;
+0692:     transform: none;
+0693:   }
+0694: 
+0695:   .postTag {
+0696:     display: none;
+0697:   }
+0698: 
+0699:   .postDetails {
+0700:     width: 100%;
+0701:     padding: var(--spaceL) 0;
+0702:     display: grid;
+0703:     justify-items: start;
+0704:     gap: var(--spaceM);
+0705:     opacity: 1;
+0706: 
+0707:     [data-featured='true'] & {
+0708:       padding: clamp(1.25rem, 3vw, 2rem);
+0709:     }
+0710:   }
+0711: 
+0712:   .postDate {
+0713:     width: 100%;
+0714:     margin: 0;
+0715:     display: flex;
+0716:     align-items: center;
+0717:     gap: var(--spaceM);
+0718:     color: var(--accent);
+0719:     font-size: var(--fontSizeBodyXS);
+0720:   }
+0721: 
+0722:   .postDetails h2 {
+0723:     margin: 0;
+0724:     color: var(--textTitle);
+0725:     font-family: var(--monoFontStack);
+0726:     font-size: var(--fontSizeH5);
+0727:     line-height: var(--lineHeightTitle);
+0728:   }
+0729: 
+0730:   [data-featured='true'] .postDetails h2 {
+0731:     font-size: var(--fontSizeH3);
+0732:   }
+0733: 
+0734:   .postDetails > p {
+0735:     max-width: 720px;
+0736:     margin: 0;
+0737:     color: var(--textBody);
+0738:     font-size: var(--fontSizeBodyS);
+0739:     line-height: var(--lineHeightBody);
+0740:   }
+0741: 
+0742:   [data-featured='true'] .postDetails > p {
+0743:     font-size: var(--fontSizeBodyM);
+0744:   }
+0745: 
+0746:   .postFooter {
+0747:     width: 100%;
+0748:     padding-top: var(--spaceM);
+0749:     display: flex;
+0750:     align-items: center;
+0751:     justify-content: space-between;
+0752:     gap: var(--spaceM);
+0753:     border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0754:   }
+0755: 
+0756:   .postFooter button {
+0757:     left: 0;
+0758:   }
+0759: 
+0760:   .timecode {
+0761:     color: var(--textLight);
+0762:     font-size: var(--fontSizeBodyXS);
+0763:   }
+0764: 
+0765:   @media (--mediaMobile) {
+0766:     .content {
+0767:       padding-top: var(--space3XL);
+0768:     }
+0769: 
+0770:     .postImage {
+0771:       aspect-ratio: 3.2 / 1;
+0772:     }
+0773: 
+0774:     [data-featured='true'] .postDetails h2 {
+0775:       font-size: var(--fontSizeH4);
+0776:     }
+0777:   }
+0778: 
+
+------------------------------------------------------------
+FILE 03: app\routes\articles_._index\route.jsx
+------------------------------------------------------------
+0001: import { baseMeta } from '~/utils/meta';
+0002: import { getPosts } from './posts.server';
+0003: import { json } from '@remix-run/cloudflare';
+0004: 
+0005: export async function loader() {
+0006:   const allPosts = await getPosts();
+0007:   const featured = allPosts.filter(post => post.frontmatter.featured)[0];
+0008:   const posts = allPosts.filter(post => featured?.slug !== post.slug);
+0009: 
+0010:   return json({ posts, featured });
+0011: }
+0012: 
+0013: export function meta() {
+0014:   return baseMeta({
+0015:     title: 'Articles',
+0016:     description:
+0017:       'A collection of insights and technical development articles. May contain incoherent ramblings.',
+0018:   });
+0019: }
+0020: 
+0021: export { Articles as default } from './articles';
+0022: 
+
+------------------------------------------------------------
+FILE 04: app\layouts\post\post.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { Heading } from '~/components/heading';
+0003: import { Image } from '~/components/image';
+0004: import { Section } from '~/components/section';
+0005: import { Text } from '~/components/text';
+0006: import { Icon } from '~/components/icon';
+0007: import { useParallax, useScrollToHash } from '~/hooks';
+0008: import { useRef, useState, useEffect } from 'react';
+0009: import { clamp } from '~/utils/clamp';
+0010: import { formatDate } from '~/utils/date';
+0011: import { cssProps, numToMs } from '~/utils/style';
+0012: import styles from './post.module.css';
+0013: import { Link as RouterLink } from '@remix-run/react';
+0014: 
+0015: export const Post = ({ children, title, abstract, date, banner, timecode }) => {
+0016:   const scrollToHash = useScrollToHash();
+0017:   const imageRef = useRef();
+0018:   const [dateTime, setDateTime] = useState(null);
+0019: 
+0020:   useEffect(() => {
+0021:     setDateTime(formatDate(date));
+0022:   }, [date, dateTime]);
+0023: 
+0024:   useParallax(0.004, value => {
+0025:     if (!imageRef.current) return;
+0026:     imageRef.current.style.setProperty('--blurOpacity', clamp(value, 0, 1));
+0027:   });
+0028: 
+0029:   const handleScrollIndicatorClick = event => {
+0030:     event.preventDefault();
+0031:     scrollToHash(event.currentTarget.href);
+0032:   };
+0033: 
+0034:   const placeholder = `${banner?.split('.')[0]}-placeholder.jpg`;
+0035: 
+0036:   return (
+0037:     <article className={styles.post}>
+0038:       <Section>
+0039:         <div className={styles.headerShell}>
+0040:           <div className={styles.systemLine}>
+0041:             <RouterLink className={styles.backLink} to="/articles" aria-label="Back to articles">
+0042:               <Icon icon="arrow-left-line" size={12} />
+0043:               <span>Articles</span>
+0044:             </RouterLink>
+0045:             <span className={styles.systemName}><b aria-hidden="true">&gt;_</b> ARTICLE.SYSTEM</span>
+0046:             <span className={styles.systemMeta}>{dateTime} / {timecode}</span>
+0047:           </div>
+0048:           {banner && (
+0049:             <div className={styles.banner} ref={imageRef}>
+0050:               <div className={styles.bannerImage}>
+0051:                 <Image role="presentation" src={banner} placeholder={placeholder} alt="" />
+0052:               </div>
+0053:               <div className={styles.bannerImageBlur}>
+0054:                 <Image
+0055:                   role="presentation"
+0056:                   src={placeholder}
+0057:                   placeholder={placeholder}
+0058:                   alt=""
+0059:                 />
+0060:               </div>
+0061:             </div>
+0062:           )}
+0063:           <header className={styles.headerText}>
+0064:             <p className={styles.headerEyebrow}>ARTICLE / JOURNAL</p>
+0065:             <Heading level={2} as="h1" className={styles.title} aria-label={title}>
+0066:               {title.split(' ').map((word, index) => (
+0067:                 <span className={styles.titleWordWrapper} key={`${word}-${index}`}>
+0068:                   <span
+0069:                     className={styles.titleWord}
+0070:                     style={cssProps({ delay: numToMs(index * 45 + 80) })}
+0071:                   >
+0072:                     {word}
+0073:                     {index !== title.split(' ').length - 1 ? ' ' : ''}
+0074:                   </span>
+0075:                 </span>
+0076:               ))}
+0077:             </Heading>
+0078:             {abstract && <Text className={styles.abstract} as="p">{abstract}</Text>}
+0079:             <div className={styles.details}>
+0080:               <RouterLink
+0081:                 to="#postContent"
+0082:                 className={styles.continueLink}
+0083:                 aria-label="Continue reading article"
+0084:                 onClick={handleScrollIndicatorClick}
+0085:               >
+0086:                 Continue reading <span aria-hidden="true">&#8595;</span>
+0087:               </RouterLink>
+0088:               <div className={styles.timecode}>{timecode}</div>
+0089:             </div>
+0090:           </header>
+0091:         </div>
+0092:       </Section>
+0093:       <Section className={styles.wrapper} id="postContent" tabIndex={-1}>
+0094:         <div className={styles.contentFrame}>
+0095:           <div className={styles.contentSystemLine}>
+0096:             <span>ARTICLE.CONTENT</span>
+0097:             <span>FULL TEXT / {dateTime}</span>
+0098:           </div>
+0099:           <Text as="div" size="l" className={styles.content}>
+0100:             {children}
+0101:           </Text>
+0102:         </div>
+0103:       </Section>
+0104:       <Footer />
+0105:     </article>
+0106:   );
+0107: };
+0108: 
+
+------------------------------------------------------------
+FILE 05: app\layouts\post\post.module.css
+------------------------------------------------------------
+0001: @layer layout {
+0002:   @property --background1 {
+0003:     syntax: '<color>';
+0004:     inherits: true;
+0005:     initial-value: transparent;
+0006:   }
+0007: 
+0008:   @property --background2 {
+0009:     syntax: '<color>';
+0010:     inherits: true;
+0011:     initial-value: transparent;
+0012:   }
+0013: 
+0014:   @property --background3 {
+0015:     syntax: '<color>';
+0016:     inherits: true;
+0017:     initial-value: transparent;
+0018:   }
+0019: 
+0020:   .post {
+0021:     --contentWidth: 740px;
+0022:     --gutterWidth: 100px;
+0023:     --mainColumn: 3;
+0024: 
+0025:     @media (--mediaTablet) {
+0026:       --mainColumn: 1;
+0027:     }
+0028: 
+0029:     @media (--mediaLaptop) {
+0030:       --contentWidth: 680px;
+0031:       --gutterWidth: 60px;
+0032:     }
+0033: 
+0034:     @media (max-width: 1096px) {
+0035:       --contentWidth: 660px;
+0036:       --gutterWidth: 50px;
+0037:     }
+0038: 
+0039:     position: relative;
+0040:     display: grid;
+0041:     overflow-x: hidden;
+0042:   }
+0043: 
+0044:   .header {
+0045:     display: grid;
+0046:     grid-template-columns: 1fr var(--gutterWidth) var(--contentWidth) var(--gutterWidth) 1fr;
+0047:     gap: var(--gutter);
+0048:     align-items: center;
+0049: 
+0050:     @media (--mediaTablet) {
+0051:       grid-template-columns: 100%;
+0052:     }
+0053:   }
+0054: 
+0055:   .systemLine {
+0056:     display: grid;
+0057:     grid-template-columns: auto minmax(0, 1fr) auto;
+0058:   }
+0059: 
+0060:   .backLink {
+0061:     min-height: 0;
+0062:     padding: 8px 0;
+0063:     display: inline-flex;
+0064:     flex-direction: row;
+0065:     align-items: center;
+0066:     justify-self: start;
+0067:     gap: 0.35rem;
+0068:     color: var(--accent);
+0069:     font-size: inherit;
+0070:     line-height: 1.35;
+0071:     letter-spacing: 0.08em;
+0072:     text-decoration: none;
+0073:     text-transform: uppercase;
+0074:     white-space: nowrap;
+0075: 
+0076:     &:hover,
+0077:     &:focus-visible {
+0078:       color: var(--accent);
+0079:     }
+0080: 
+0081:     &:focus-visible {
+0082:       outline: 2px solid var(--accent);
+0083:       outline-offset: 2px;
+0084:     }
+0085: 
+0086:     & :global(svg) {
+0087:       display: block;
+0088:       width: 1em;
+0089:       height: 1em;
+0090:       flex: 0 0 1em;
+0091:     }
+0092:   }
+0093: 
+0094:   .systemName {
+0095:     min-width: 0;
+0096:     justify-self: center;
+0097:     white-space: nowrap;
+0098:   }
+0099: 
+0100:   .systemMeta {
+0101:     justify-self: end;
+0102:     text-align: right;
+0103:     letter-spacing: 0;
+0104:   }
+0105: 
+0106:   .headerText {
+0107:     height: 100%;
+0108:     width: 100%;
+0109:     position: relative;
+0110:     display: flex;
+0111:     justify-self: flex-end;
+0112:     justify-content: center;
+0113:     flex-direction: column;
+0114:     padding-top: var(--space5XL);
+0115:     gap: var(--space2XL);
+0116:     max-width: 800px;
+0117:     grid-column: 3;
+0118: 
+0119:     @media (--mediaTablet) {
+0120:       grid-column: 1;
+0121:       gap: var(--spaceXL);
+0122:       max-width: none;
+0123:     }
+0124: 
+0125:     @media (--mediaMobile), (--mediaMobileLS) {
+0126:       padding: calc(var(--mobileNavOffset) + var(--spaceL)) 0 0;
+0127:     }
+0128:   }
+0129: 
+0130:   .date {
+0131:     display: grid;
+0132:     grid-template-columns: 100px 1fr;
+0133:     gap: var(--spaceM);
+0134:     align-items: center;
+0135:     position: relative;
+0136: 
+0137:     @media (--mediaTablet) {
+0138:       gap: var(--spaceS);
+0139:     }
+0140:   }
+0141:     & :global(svg) {
+0142:       display: block;
+0143:       align-self: center;
+0144:       width: 12px;
+0145:       height: 12px;
+0146:       flex: 0 0 12px;
+0147:       overflow: visible;
+0148:     transition: opacity var(--durationXL) ease;
+0149: 
+0150:     @media (--mediaUseMotion) {
+0151:       transition: opacity var(--durationXL) ease,
+0152:         transform var(--durationXL) var(--bezierFastoutSlowin);
+0153:     }
+0154: 
+0155:     &[data-visible='true'] {
+0156:       opacity: 1;
+0157:       transform: none;
+0158:     }
+0159:   }
+0160: 
+0161:   @keyframes postTitleWord {
+0162:     from {
+0163:       transform: translate3d(0, 110%, 0);
+0164:     }
+0165: 
+0166:     to {
+0167:       transform: translate3d(0, 0, 0);
+0168:     }
+0169:   }
+0170: 
+0171:   .titleWordWrapper {
+0172:     overflow: hidden;
+0173:     position: relative;
+0174:     display: inline-flex;
+0175:   }
+0176: 
+0177:   .titleWord {
+0178:     display: inline-flex;
+0179:     white-space: pre;
+0180: 
+0181:     @media (--mediaUseMotion) {
+0182:       transform: translate3d(0, 110%, 0);
+0183:       animation-name: postTitleWord;
+0184:       animation-timing-function: var(--bezierFastoutSlowin);
+0185:       animation-duration: var(--durationXL);
+0186:       animation-delay: var(--delay);
+0187:       animation-fill-mode: forwards;
+0188:     }
+0189:   }
+0190: 
+0191:   .banner {
+0192:     position: absolute;
+0193:     inset: calc(var(--gutterWidth) * -1);
+0194:     top: 0;
+0195:     height: 70vh;
+0196:     isolation: isolate;
+0197:     overflow: hidden;
+0198: 
+0199:     @media (--mediaTablet) {
+0200:       inset: 0;
+0201:     }
+0202: 
+0203:     @media (--mediaMobile) {
+0204:       inset: calc(var(--spaceOuter) * -1);
+0205:     }
+0206: 
+0207:     &::after {
+0208:       --background1: color-mix(in lab, var(--background) 70%, transparent);
+0209:       --background2: color-mix(in lab, var(--background) 90%, transparent);
+0210:       --background3: var(--background);
+0211: 
+0212:       content: '';
+0213:       position: absolute;
+0214:       inset: 0;
+0215:       z-index: var(--zIndex1);
+0216:       transition: var(--durationM) ease;
+0217:       transition-property: --background1, --background2, --background3;
+0218: 
+0219:       background: linear-gradient(
+0220:         var(--background1),
+0221:         var(--background2),
+0222:         var(--background3)
+0223:       );
+0224: 
+0225:       @supports (background: linear-gradient(in lab, red, red)) {
+0226:         background: linear-gradient(
+0227:           in lab,
+0228:           var(--background1),
+0229:           var(--background2),
+0230:           var(--background3)
+0231:         );
+0232:       }
+0233:     }
+0234: 
+0235:     & img,
+0236:     & video {
+0237:       height: 70vh;
+0238:       width: 100%;
+0239:       object-fit: cover;
+0240:     }
+0241:   }
+0242: 
+0243:   .bannerImage,
+0244:   .bannerImageBlur {
+0245:     position: absolute;
+0246:     inset: 0;
+0247:   }
+0248: 
+0249:   .bannerImageBlur {
+0250:     opacity: var(--blurOpacity, 0);
+0251:     transform: translateZ(0);
+0252:     will-change: opacity;
+0253:   }
+0254: 
+0255:   .details {
+0256:     display: flex;
+0257:     align-items: center;
+0258:     justify-content: space-between;
+0259:     gap: var(--spaceM);
+0260:   }
+0261: 
+0262:   .arrow {
+0263:     position: relative;
+0264:     left: calc(var(--spaceL) * -1);
+0265:     padding: var(--spaceL);
+0266:     opacity: 0;
+0267: 
+0268:     &:global {
+0269:       animation: fade-in 0.6s var(--bezierFastoutSlowin) 1s forwards;
+0270:     }
+0271: 
+0272:     & svg {
+0273:       stroke: color-mix(in lab, var(--text) 50%, transparent);
+0274:     }
+0275: 
+0276:     @media (--mediaTablet) {
+0277:       left: calc(var(--spaceL) * -1);
+0278:     }
+0279: 
+0280:     @media (--mediaMobile) {
+0281:       position: relative;
+0282:       align-self: flex-start;
+0283:     }
+0284:   }
+0285: 
+0286:   .timecode {
+0287:     color: var(--textLight);
+0288:     font-size: 16px;
+0289:     padding: var(--spaceL) 0;
+0290:     display: grid;
+0291:     align-items: center;
+0292:     grid-template-columns: 60px 1fr;
+0293:     gap: 10px;
+0294:     opacity: 0;
+0295: 
+0296:     &:global {
+0297:       animation: fade-in 0.6s var(--bezierFastoutSlowin) 1s forwards;
+0298:     }
+0299: 
+0300:     &::before {
+0301:       content: '';
+0302:       height: 2px;
+0303:       background: color-mix(in lab, var(--text) 40%, transparent);
+0304:     }
+0305:   }
+0306: 
+0307:   .wrapper {
+0308:     display: flex;
+0309:     flex-direction: column;
+0310:     padding-bottom: var(--space2XL);
+0311:     padding-top: calc(var(--gutterWidth) + var(--space2XL));
+0312:     overflow: hidden;
+0313: 
+0314:     @media (--mediaTablet) {
+0315:       padding-top: calc(var(--gutterWidth) + var(--spaceXL));
+0316:     }
+0317:   }
+0318: 
+0319:   .content {
+0320:     width: 100%;
+0321:     align-self: center;
+0322:     opacity: 0;
+0323:     display: grid;
+0324:     grid-template-columns: 1fr var(--gutterWidth) var(--contentWidth) var(--gutterWidth) 1fr;
+0325: 
+0326:     &:global {
+0327:       animation: fade-in 1.2s var(--bezierFastoutSlowin) 1s forwards;
+0328:     }
+0329: 
+0330:     @media (--mediaTablet) {
+0331:       grid-template-columns: 100%;
+0332:     }
+0333: 
+0334:     & > * {
+0335:       grid-column: var(--mainColumn);
+0336:     }
+0337:   }
+0338: 
+0339:   .post {
+0340:     --background: #11100f;
+0341:     --backgroundLight: #1b1a18;
+0342:     --accent: #a8e063;
+0343:     --text: #f1f0ec;
+0344:     --textTitle: #f1f0ec;
+0345:     --textBody: #c9c6c0;
+0346:     --textLight: #a19e97;
+0347:     --postShellWidth: 1160px;
+0348: 
+0349:     display: block;
+0350:     overflow: hidden;
+0351:     color: var(--textBody);
+0352:     background: var(--background);
+0353:     font-family: var(--monoFontStack);
+0354:   }
+0355: 
+0356:   :global(body[data-theme='light']) .post {
+0357:     --background: #f4f6f2;
+0358:     --backgroundLight: #ffffff;
+0359:     --accent: #4d742d;
+0360:     --text: #1c241c;
+0361:     --textTitle: #182019;
+0362:     --textBody: #414b41;
+0363:     --textLight: #626e62;
+0364:   }
+0365: 
+0366:   .header {
+0367:     width: 100%;
+0368:     padding: clamp(2rem, 6vw, 4rem) var(--spaceOuter) var(--space2XL);
+0369:     display: block;
+0370:   }
+0371: 
+0372:   .headerShell,
+0373:   .contentFrame {
+0374:     width: min(100%, var(--postShellWidth));
+0375:     margin: 0 auto;
+0376:     overflow: hidden;
+0377:     border: 1px solid color-mix(in lab, var(--text) 22%, transparent);
+0378:     border-radius: 4px;
+0379:     background: color-mix(in lab, var(--backgroundLight) 86%, var(--background));
+0380:   }
+0381: 
+0382:   .systemLine,
+0383:   .contentSystemLine {
+0384:     min-height: 44px;
+0385:     padding: 0 clamp(1rem, 2.5vw, 1.6rem);
+0386:     display: flex;
+0387:     align-items: center;
+0388:     justify-content: space-between;
+0389:     gap: var(--spaceM);
+0390:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0391:     color: var(--textLight);
+0392:     font-size: var(--fontSizeBodyXS);
+0393:     letter-spacing: 0.08em;
+0394:     text-transform: uppercase;
+0395: 
+0396:     & b {
+0397:       margin-right: var(--spaceS);
+0398:       color: var(--accent);
+0399:     }
+0400:   }
+0401: 
+0402:   .headerText {
+0403:     width: 100%;
+0404:     max-width: none;
+0405:     height: auto;
+0406:     min-width: 0;
+0407:     padding: clamp(1.25rem, 3.2vw, 2.6rem);
+0408:     display: flex;
+0409:     flex-direction: column;
+0410:     align-items: flex-start;
+0411:     justify-content: flex-start;
+0412:     gap: var(--spaceL);
+0413:   }
+0414: 
+0415:   .headerEyebrow {
+0416:     margin: 0;
+0417:     color: var(--textLight);
+0418:     font-size: var(--fontSizeBodyXS);
+0419:     letter-spacing: 0.08em;
+0420:     text-transform: uppercase;
+0421:   }
+0422: 
+0423:   .title {
+0424:     max-width: 24ch;
+0425:     margin: 0;
+0426:     color: var(--textTitle);
+0427:     font-family: var(--monoFontStack);
+0428:     font-size: var(--fontSizeH2);
+0429:     line-height: 1.12;
+0430:   }
+0431: 
+0432:   .titleWordWrapper {
+0433:     overflow: visible;
+0434:     display: inline;
+0435:   }
+0436: 
+0437:   .titleWord {
+0438:     display: inline;
+0439:     white-space: pre-wrap;
+0440:     transform: none;
+0441:     animation: none;
+0442:   }
+0443: 
+0444:   .abstract {
+0445:     max-width: 760px;
+0446:     margin: 0;
+0447:     color: var(--textBody);
+0448:     font-size: var(--fontSizeBodyM);
+0449:     line-height: var(--lineHeightBody);
+0450:   }
+0451: 
+0452:   .banner {
+0453:     position: relative;
+0454:     inset: auto;
+0455:     width: 100%;
+0456:     height: auto;
+0457:     aspect-ratio: 9.2 / 1;
+0458:     overflow: hidden;
+0459:     border-bottom: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0460:     opacity: 1;
+0461:   }
+0462: 
+0463:   .banner::after {
+0464:     background: rgb(17 16 15 / 12%);
+0465:   }
+0466: 
+0467:   .banner img,
+0468:   .banner video {
+0469:     width: 100%;
+0470:     height: 100%;
+0471:     object-fit: cover;
+0472:   }
+0473: 
+0474:   .bannerImageBlur {
+0475:     display: none;
+0476:   }
+0477: 
+0478:   .details {
+0479:     width: 100%;
+0480:     display: flex;
+0481:     align-items: center;
+0482:     justify-content: space-between;
+0483:     gap: var(--spaceM);
+0484:     border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0485:   }
+0486: 
+0487:   .continueLink {
+0488:     display: inline-flex;
+0489:     align-items: center;
+0490:     gap: var(--spaceS);
+0491:     padding: var(--spaceM) 0;
+0492:     color: var(--accent);
+0493:     font-size: var(--fontSizeBodyS);
+0494:     text-decoration: none;
+0495: 
+0496:     &:hover {
+0497:       color: var(--textTitle);
+0498:     }
+0499:   }
+0500: 
+0501:   .timecode {
+0502:     padding: var(--spaceM) 0;
+0503:     color: var(--textLight);
+0504:     font-size: var(--fontSizeBodyXS);
+0505:   }
+0506: 
+0507:   .wrapper {
+0508:     width: 100%;
+0509:     padding: var(--space2XL) var(--spaceOuter) var(--space4XL);
+0510:     display: block;
+0511:     overflow: visible;
+0512:   }
+0513: 
+0514:   .contentFrame {
+0515:     background: color-mix(in lab, var(--backgroundLight) 72%, var(--background));
+0516:   }
+0517: 
+0518:   .contentSystemLine {
+0519:     min-height: 40px;
+0520:     font-size: var(--fontSizeBodyXS);
+0521:   }
+0522: 
+0523:   .content {
+0524:     width: 100%;
+0525:     max-width: 820px;
+0526:     margin: 0 auto;
+0527:     padding: clamp(1.25rem, 4vw, 3rem);
+0528:     display: block;
+0529:     opacity: 1;
+0530:     color: var(--textBody);
+0531:     font-family: var(--monoFontStack);
+0532:     line-height: var(--lineHeightBody);
+0533: 
+0534:     & > * {
+0535:       grid-column: auto;
+0536:     }
+0537:   }
+0538: 
+0539:   @media (--mediaMobile) {
+0540:     .header {
+0541:       padding-block: var(--space3XL) var(--spaceXL);
+0542:     }
+0543: 
+0544:     .title {
+0545:       font-size: var(--fontSizeH3);
+0546:     }
+0547: 
+0548:     .abstract {
+0549:       font-size: var(--fontSizeBodyS);
+0550:     }
+0551: 
+0552:     .banner {
+0553:       aspect-ratio: 3.2 / 1;
+0554:     }
+0555: 
+0556:     .contentSystemLine {
+0557:       min-height: 0;
+0558:       padding-block: 0.55rem;
+0559:       align-items: flex-start;
+0560:       justify-content: center;
+0561:       flex-direction: column;
+0562:       gap: 0.2rem;
+0563:       line-height: 1.3;
+0564: 
+0565:       & span {
+0566:         max-width: 100%;
+0567:         overflow-wrap: anywhere;
+0568:       }
+0569:     }
+0570: 
+0571:     .wrapper {
+0572:       padding-block: var(--spaceXL) var(--space3XL);
+0573:     }
+0574:   }
+0575: 
+0576:   @media (--mediaMobile) {
+0577:     .systemLine {
+0578:       grid-template-columns: auto minmax(0, 1fr);
+0579:       row-gap: 0.1rem;
+0580:       padding-block: 0.35rem;
+0581:     }
+0582: 
+0583:     .backLink {
+0584:       grid-row: 1 / span 2;
+0585:       align-self: center;
+0586:     }
+0587: 
+0588:     .systemName,
+0589:     .systemMeta {
+0590:       grid-column: 2;
+0591:       justify-self: end;
+0592:       font-size: 0.65rem;
+0593:     }
+0594: 
+0595:     .backLink {
+0596:       font-size: 0.65rem;
+0597:     }
+0598: 
+0599:     .backLink :global(svg) {
+0600:       width: 1em;
+0601:       height: 1em;
+0602:       flex-basis: 1em;
+0603:     }
+0604:   }
+0605: }
+0606: 
+
+------------------------------------------------------------
+FILE 06: app\layouts\post\post-markdown.module.css
+------------------------------------------------------------
+0001: @layer layout {
+0002:   .heading {
+0003:     position: relative;
+0004:     scroll-margin-top: calc(var(--spaceOuter) + var(--spaceS));
+0005: 
+0006:     @media (--mediaMobile) {
+0007:       scroll-margin-top: var(--mobileNavOffset);
+0008:     }
+0009: 
+0010:     .heading + & {
+0011:       margin-top: 0.8em;
+0012:     }
+0013: 
+0014:     :where(.paragraph, .list, .image) + & {
+0015:       margin-top: 1.6em;
+0016:     }
+0017:   }
+0018: 
+0019:   .headingLink {
+0020:     color: var(--textLight);
+0021:     position: absolute;
+0022:     top: 0.6em;
+0023:     transform: translate(-100%, -50%);
+0024:     padding: var(--spaceS);
+0025:     opacity: 0;
+0026:     transition: opacity var(--durationS) ease;
+0027: 
+0028:     .heading:hover &,
+0029:     &:focus {
+0030:       opacity: 1;
+0031:     }
+0032: 
+0033:     @media (--mediaMobile) {
+0034:       padding: 0;
+0035:     }
+0036:   }
+0037: 
+0038:   .paragraph,
+0039:   .list {
+0040:     --lineHeightBody: 1.7;
+0041: 
+0042:     .heading + & {
+0043:       margin-top: 1.2em;
+0044:     }
+0045: 
+0046:     + & {
+0047:       margin-top: 1.4em;
+0048:     }
+0049: 
+0050:     @media (--mediaMobile) {
+0051:       hyphens: auto;
+0052:     }
+0053:   }
+0054: 
+0055:   .image {
+0056:     margin: var(--space2XL) 0;
+0057:     max-width: 100%;
+0058:     width: 100%;
+0059:     height: auto;
+0060:     grid-column: 2 / span 3;
+0061: 
+0062:     + & {
+0063:       margin-top: 0;
+0064:     }
+0065: 
+0066:     @media (--mediaTablet) {
+0067:       grid-column: 1;
+0068:       margin: 60px 0;
+0069:     }
+0070:   }
+0071: 
+0072:   .code {
+0073:     color: var(--textLight);
+0074:     background: color-mix(in lab, var(--text) 8%, transparent);
+0075:     padding: 0.2em 0.6em 0.2em 0.4em;
+0076:     font-size: 0.9em;
+0077: 
+0078:     --size: 3px;
+0079:     --angle: 180deg;
+0080:     --mask: #0000 var(--angle), #000 0;
+0081: 
+0082:     mask: conic-gradient(white 0 25%, #0000 0 50%, white 0 75%, white 0 75%),
+0083:       conic-gradient(
+0084:           from calc(var(--angle) / -2 + 135deg) at bottom var(--size) right var(--size),
+0085:           var(--mask)
+0086:         )
+0087:         100% 100% / 50% 51% no-repeat;
+0088:   }
+0089: 
+0090:   .pre {
+0091:     margin: var(--space3XL) calc(var(--space2XL) * -1);
+0092: 
+0093:     + & {
+0094:       margin-top: 0;
+0095:     }
+0096: 
+0097:     @media (--mediaTablet) {
+0098:       margin: var(--space2XL) calc(var(--spaceXL) * -1);
+0099:     }
+0100: 
+0101:     @media (--mediaMobile) {
+0102:       margin: var(--space2XL) calc(var(--spaceOuter) * -1);
+0103:     }
+0104:   }
+0105: 
+0106:   .hr {
+0107:     margin: var(--space4XL) 0;
+0108:     border: 0;
+0109:     border-top: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+0110: 
+0111:     @media (--mediaTablet) {
+0112:       margin: var(--space3XL) 0;
+0113:     }
+0114: 
+0115:     @media (--mediaMobile) {
+0116:       margin: var(--space2XL) 0;
+0117:     }
+0118:   }
+0119: 
+0120:   .blockquote {
+0121:     margin: var(--space3XL) 0;
+0122:     padding: 0.8em 0 0.8em 2em;
+0123:     border-left: 2px solid var(--accent);
+0124:     color: var(--textLight);
+0125: 
+0126:     & > :where(.paragraph, .list) {
+0127:       color: inherit;
+0128:     }
+0129: 
+0130:     @media (--mediaTablet) {
+0131:       margin: var(--space2XL) 0;
+0132:     }
+0133: 
+0134:     @media (--mediaMobile) {
+0135:       margin: var(--space2XL) 0;
+0136:     }
+0137:   }
+0138: 
+0139:   .strong {
+0140:     font-weight: var(--fontWeightBold);
+0141:   }
+0142: 
+0143:   .embed {
+0144:     width: 100%;
+0145:     aspect-ratio: 16 / 10;
+0146:     grid-column: 2 / span 3;
+0147:     margin: var(--space3XL) 0;
+0148: 
+0149:     .pre + &,
+0150:     + & {
+0151:       margin-top: 0;
+0152:     }
+0153: 
+0154:     & iframe {
+0155:       border: 0;
+0156:       width: 100%;
+0157:       height: 100%;
+0158:     }
+0159: 
+0160:     @media (--mediaTablet) {
+0161:       grid-column: 1;
+0162:       margin: var(--space2XL) 0;
+0163:     }
+0164:   }
+0165: }
+0166: 
+0167: @layer layout {
+0168:   .heading {
+0169:     margin-top: var(--space3XL);
+0170:     padding-top: var(--spaceL);
+0171:     border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0172:     color: var(--textTitle);
+0173:     font-family: var(--monoFontStack);
+0174:     line-height: var(--lineHeightTitle);
+0175:   }
+0176: 
+0177:   .headingLink {
+0178:     color: var(--textLight);
+0179: 
+0180:     &:hover,
+0181:     &:focus-visible {
+0182:       color: var(--accent);
+0183:     }
+0184:   }
+0185: 
+0186:   .paragraph,
+0187:   .list {
+0188:     color: var(--textBody);
+0189:     font-family: var(--monoFontStack);
+0190:     font-size: var(--fontSizeBodyS);
+0191:     line-height: 1.75;
+0192:   }
+0193: 
+0194:   .image {
+0195:     grid-column: 1;
+0196:     width: 100%;
+0197:     margin: var(--space2XL) 0;
+0198:     border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0199:     border-radius: 4px;
+0200:     background: var(--backgroundLight);
+0201:     overflow: hidden;
+0202:   }
+0203: 
+0204:   .code {
+0205:     border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0206:     border-radius: 3px;
+0207:     background: color-mix(in lab, var(--backgroundLight) 80%, var(--background));
+0208:     color: var(--textTitle);
+0209:   }
+0210: 
+0211:   .pre {
+0212:     max-width: 100%;
+0213:     margin: var(--space2XL) 0;
+0214:     overflow-x: auto;
+0215:     border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0216:     border-radius: 4px;
+0217:     background: color-mix(in lab, var(--backgroundLight) 80%, var(--background));
+0218:   }
+0219: 
+0220:   .blockquote {
+0221:     margin: var(--space2XL) 0;
+0222:     padding: var(--spaceM) var(--spaceL);
+0223:     border-left: 2px solid var(--accent);
+0224:     background: color-mix(in lab, var(--backgroundLight) 65%, var(--background));
+0225:     color: var(--textBody);
+0226:   }
+0227: 
+0228:   .hr {
+0229:     margin: var(--space3XL) 0;
+0230:     border-top-color: color-mix(in lab, var(--text) 18%, transparent);
+0231:   }
+0232: 
+0233:   .embed {
+0234:     grid-column: 1;
+0235:     width: 100%;
+0236:     margin: var(--space2XL) 0;
+0237:     border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0238:     border-radius: 4px;
+0239:     overflow: hidden;
+0240:   }
+0241: }
+0242: 
+
+------------------------------------------------------------
+FILE 07: app\components\section\section.jsx
+------------------------------------------------------------
+0001: import { forwardRef } from 'react';
+0002: import { classes } from '~/utils/style';
+0003: import styles from './section.module.css';
+0004: 
+0005: export const Section = forwardRef(
+0006:   ({ as: Component = 'div', children, className, ...rest }, ref) => (
+0007:     <Component className={classes(styles.section, className)} ref={ref} {...rest}>
+0008:       {children}
+0009:     </Component>
+0010:   )
+0011: );
+0012: 
+
+------------------------------------------------------------
+FILE 08: app\components\section\section.module.css
+------------------------------------------------------------
+0001: @layer components {
+0002:   .section {
+0003:     padding-right: var(--space5XL);
+0004:     padding-left: calc(var(--space4XL) * 2);
+0005: 
+0006:     &:focus {
+0007:       outline: none;
+0008:     }
+0009: 
+0010:     @media (min-width: 2080px) {
+0011:       padding-left: var(--space5XL);
+0012:     }
+0013: 
+0014:     @media (--mediaTablet) {
+0015:       padding-left: calc(var(--space4XL) + var(--space3XL));
+0016:     }
+0017: 
+0018:     @media (--mediaMobile) {
+0019:       padding-right: var(--spaceL);
+0020:       padding-left: var(--spaceL);
+0021:     }
+0022: 
+0023:     @media (--mediaMobile), (--mediaMobileLS) {
+0024:       padding-left: var(--spaceOuter);
+0025:       padding-right: var(--spaceOuter);
+0026:     }
+0027: 
+0028:     @media (max-width: 820px) and (max-height: 420px) {
+0029:       padding-left: var(--space4XL);
+0030:       padding-right: var(--space4XL);
+0031:     }
+0032:   }
+0033: }
+0034: 
+
+------------------------------------------------------------
+FILE 09: app\components\theme-provider\theme.js
+------------------------------------------------------------
+0001: import { pxToRem } from '~/utils/style';
+0002: 
+0003: // Full list of tokens
+0004: const baseTokens = {
+0005:   black: 'oklch(0% 0 0)',
+0006:   white: 'oklch(100% 0 0)',
+0007:   bezierFastoutSlowin: 'cubic-bezier(0.4, 0.0, 0.2, 1)',
+0008:   durationXS: '200ms',
+0009:   durationS: '300ms',
+0010:   durationM: '400ms',
+0011:   durationL: '600ms',
+0012:   durationXL: '800ms',
+0013:   systemFontStack:
+0014:     'system-ui, -apple-system, BlinkMacSystemFont, San Francisco, Roboto, Segoe UI, Ubuntu, Helvetica Neue, sans-serif',
+0015:   fontStack: `Gotham, var(--systemFontStack)`,
+0016:   monoFontStack:
+0017:     'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace',
+0018:   japaneseFontStack:
+0019:     'IPA Gothic, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro, Hiragino Sans, Osaka, メイリオ, Meiryo, Segoe UI, sans-serif',
+0020:   fontWeightRegular: 400,
+0021:   fontWeightMedium: 500,
+0022:   fontWeightBold: 700,
+0023:   fontSizeH0: pxToRem(140),
+0024:   fontSizeH1: pxToRem(100),
+0025:   fontSizeH2: pxToRem(58),
+0026:   fontSizeH3: pxToRem(38),
+0027:   fontSizeH4: pxToRem(28),
+0028:   fontSizeH5: pxToRem(24),
+0029:   fontSizeBodyXL: pxToRem(22),
+0030:   fontSizeBodyL: pxToRem(20),
+0031:   fontSizeBodyM: pxToRem(18),
+0032:   fontSizeBodyS: pxToRem(16),
+0033:   fontSizeBodyXS: pxToRem(14),
+0034:   lineHeightTitle: '1.1',
+0035:   lineHeightBody: '1.6',
+0036:   maxWidthS: '540px',
+0037:   maxWidthM: '720px',
+0038:   maxWidthL: '1096px',
+0039:   maxWidthXL: '1680px',
+0040:   spaceOuter: '64px',
+0041:   spaceXS: '4px',
+0042:   spaceS: '8px',
+0043:   spaceM: '16px',
+0044:   spaceL: '24px',
+0045:   spaceXL: '32px',
+0046:   space2XL: '48px',
+0047:   space3XL: '64px',
+0048:   space4XL: '96px',
+0049:   space5XL: '128px',
+0050:   zIndex0: 0,
+0051:   zIndex1: 4,
+0052:   zIndex2: 8,
+0053:   zIndex3: 16,
+0054:   zIndex4: 32,
+0055:   zIndex5: 64,
+0056: };
+0057: 
+0058: // Tokens that change based on viewport size
+0059: const tokensDesktop = {
+0060:   fontSizeH0: pxToRem(120),
+0061:   fontSizeH1: pxToRem(80),
+0062: };
+0063: 
+0064: const tokensLaptop = {
+0065:   maxWidthS: '480px',
+0066:   maxWidthM: '640px',
+0067:   maxWidthL: '1000px',
+0068:   maxWidthXL: '1100px',
+0069:   spaceOuter: '48px',
+0070:   fontSizeH0: pxToRem(100),
+0071:   fontSizeH1: pxToRem(70),
+0072:   fontSizeH2: pxToRem(50),
+0073:   fontSizeH3: pxToRem(36),
+0074:   fontSizeH4: pxToRem(26),
+0075:   fontSizeH5: pxToRem(22),
+0076: };
+0077: 
+0078: const tokensTablet = {
+0079:   fontSizeH0: pxToRem(80),
+0080:   fontSizeH1: pxToRem(60),
+0081:   fontSizeH2: pxToRem(48),
+0082:   fontSizeH3: pxToRem(32),
+0083:   fontSizeH4: pxToRem(24),
+0084:   fontSizeH5: pxToRem(20),
+0085: };
+0086: 
+0087: const tokensMobile = {
+0088:   spaceOuter: '24px',
+0089:   fontSizeH0: pxToRem(56),
+0090:   fontSizeH1: pxToRem(40),
+0091:   fontSizeH2: pxToRem(34),
+0092:   fontSizeH3: pxToRem(28),
+0093:   fontSizeH4: pxToRem(22),
+0094:   fontSizeH5: pxToRem(18),
+0095:   fontSizeBodyL: pxToRem(17),
+0096:   fontSizeBodyM: pxToRem(16),
+0097:   fontSizeBodyS: pxToRem(14),
+0098: };
+0099: 
+0100: const tokensMobileSmall = {
+0101:   spaceOuter: '16px',
+0102:   fontSizeH0: pxToRem(42),
+0103:   fontSizeH1: pxToRem(38),
+0104:   fontSizeH2: pxToRem(28),
+0105:   fontSizeH3: pxToRem(24),
+0106:   fontSizeH4: pxToRem(20),
+0107: };
+0108: 
+0109: // Tokens that change based on theme
+0110: const dark = {
+0111:   background: 'oklch(17.76% 0 0)',
+0112:   backgroundLight: 'oklch(21.78% 0 0)',
+0113:   primary: 'oklch(84.42% 0.19 202.24)',
+0114:   accent: 'oklch(84.42% 0.19 202.24)',
+0115:   error: 'oklch(65.91% 0.249 13.76)',
+0116:   text: 'var(--white)',
+0117:   textTitle: 'var(--text)',
+0118:   textBody: 'color-mix(in lab, var(--text) 80%, transparent)',
+0119:   textLight: 'color-mix(in lab, var(--text) 60%, transparent)',
+0120: };
+0121: 
+0122: const light = {
+0123:   background: 'oklch(96.12% 0 0)',
+0124:   backgroundLight: 'var(--white)',
+0125:   primary: 'var(--black)',
+0126:   accent: 'oklch(48% 0.12 145)',
+0127:   error: 'oklch(63.17% 0.259 25.41)',
+0128:   text: 'var(--black)',
+0129:   textTitle: 'color-mix(in lab, var(--text) 90%, transparent)',
+0130:   textBody: 'color-mix(in lab, var(--text) 75%, transparent)',
+0131:   textLight: 'color-mix(in lab, var(--text) 55%, transparent)',
+0132: };
+0133: 
+0134: export const tokens = {
+0135:   base: baseTokens,
+0136:   desktop: tokensDesktop,
+0137:   laptop: tokensLaptop,
+0138:   tablet: tokensTablet,
+0139:   mobile: tokensMobile,
+0140:   mobileS: tokensMobileSmall,
+0141: };
+0142: 
+0143: export const themes = { dark, light };
+0144: 
+
+=== 4. GIT STATUS --SHORT ===
+ M scripts/prerender-github.mjs
+?? .tmp/implementation-backup/new-article/
+?? .tmp/inspection/article-architecture-20261207-184125.txt
+?? .tmp/logs/new-article-20261207-184426.log
+?? app/routes/articles.five-months-on-the-bench.mdx
+
+=== 5. LATEST SAVED BUILD LOG ===
+Log: new-article-20261207-184426.log
+[36mvite v5.1.3 [32mbuilding for production...[36m[39m
+transforming...
+npm.cmd : app/components/tech-text/TechText.jsx (1:0) Error when using sourcemap for reporting an error: Can't resolve 
+original location of error.
+At line:117 char:5
++     & npm.cmd run build *> $logPath
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (app/components/...ation of error.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+app/components/tech-text/TechText.jsx (1:0) Module level directives cause errors when bundled, "use client" in 
+"app/components/tech-text/TechText.jsx" was ignored.
