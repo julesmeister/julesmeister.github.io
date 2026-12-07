@@ -114,7 +114,7 @@ const CertificateCard = ({ image, gallery, title, issuer, date, description, doc
         onImageClick={onImageClick}
       >
         <span className={styles.certificateOverlay}>
-          <span className={styles.viewIcon}>View</span>
+          <span className={styles.viewIcon}>View certificate</span>
         </span>
       </CertificateImageButton>
     ) : documents ? (
@@ -163,7 +163,7 @@ export const Certificates = () => {
           description="Course certificates documenting structured learning in software development and creative tools."
         />
         
-        <ProjectSection padding="top" className={styles.section}>
+        <ProjectSection padding="none" className={`${styles.section} ${styles.firstSection}`}>
           <ProjectSectionContent>
             <ProjectTextRow width="m">
               <ProjectSectionHeading>Course Certificates</ProjectSectionHeading>
