@@ -1,0 +1,762 @@
+CERTIFICATES DIAGNOSTIC (read-only)
+Generated: 2026-12-07 17:10:14
+Root: C:\Users\jules.leslie.s.lee\OneDrive - Accenture\Documents\julesmeister.github.io
+
+=== 1. THE NEW UDACITY PDF ===
+Path: C:\Users\jules.leslie.s.lee\Downloads\Harness-Engineering-Capstone-Jules-Lee.pdf
+Exists: True  Size: 316.287109375 KB  Modified: 12/07/2026 17:03:31
+Header bytes: %PDF-1.7  (a valid PDF starts with %PDF-)
+
+=== 2. CERTIFICATES ROUTE FOLDER ===
+  app\routes\certificates\certificates.jsx  7458 bytes
+  app\routes\certificates\certificates.module.css  7690 bytes
+  app\routes\certificates\certificates-data.js  4149 bytes
+  app\routes\certificates\route.js  65 bytes
+
+=== 3. CERTIFICATE-LIKE FILES UNDER app\assets (cert, UC-, .pdf, udacity, java-foundations) ===
+  app\assets\certificates\1735458642431.jpg  1288x958  327.16015625 KB
+  app\assets\certificates\cert-CT-EXR6ALDW.pdf  191.4560546875 KB
+  app\assets\certificates\java-foundations-basic-elements.pdf  39.2978515625 KB
+  app\assets\certificates\java-foundations-data-types.pdf  39.4140625 KB
+  app\assets\certificates\java-foundations-decision-statements.pdf  39.25 KB
+  app\assets\certificates\java-foundations-development-environment.pdf  39.1689453125 KB
+  app\assets\certificates\java-foundations-java-concepts-and-features.pdf  39.5439453125 KB
+  app\assets\certificates\java-foundations-java-operators.pdf  39.3505859375 KB
+  app\assets\certificates\UC-0f64e9d6-3334-4a59-aec6-56dd7a7204de.jpg  1600x1190  220.384765625 KB
+  app\assets\certificates\UC-4c7604d3-efdb-4a3d-aeaf-ebe7cf7cba26.jpg  1600x1190  225.05859375 KB
+  app\assets\certificates\UC-9006c19c-aff5-4b17-900f-c714cde937cf.jpg  1600x1190  1148.0517578125 KB
+  app\assets\certificates\UC-9eca3ac5-80b1-4deb-9634-bb9333f56aca.jpg  1600x1190  1113.2939453125 KB
+  app\assets\certificates\UC-BSX4F1TQ.jpg  1600x1194  1148.306640625 KB
+  app\assets\certificates\UC-NNL2TKF5.jpg  1600x1194  1133.849609375 KB
+  app\assets\UC-0f64e9d6-3334-4a59-aec6-56dd7a7204de.pdf  221.2451171875 KB
+
+=== 4. WHERE CERTIFICATES ARE REFERENCED (app, scripts, public) ===
+app\layouts\navbar\nav-data.js:24: pathname: '/#certificates',
+app\routes\certificates\certificates.jsx:17: import { certificatesData } from './certificates-data';
+app\routes\certificates\certificates.jsx:18: import styles from './certificates.module.css';
+app\routes\certificates\certificates.jsx:22: title: 'Certificates',
+app\routes\certificates\certificates.jsx:23: description: 'Course certificates in software development and creative tools',
+app\routes\certificates\certificates.jsx:129: export const Certificates = () => {
+app\routes\certificates\certificates.jsx:138: <ProjectContainer className={styles.certificates}>
+app\routes\certificates\certificates.jsx:140: title="Certificates"
+app\routes\certificates\certificates.jsx:141: description="Course certificates documenting structured learning in software development and creative tools."
+app\routes\certificates\certificates.jsx:147: <ProjectSectionHeading>Course Certificates</ProjectSectionHeading>
+app\routes\certificates\certificates.jsx:153: <div className={styles.certificatesGrid}>
+app\routes\certificates\certificates.jsx:154: {certificatesData.map((certificate) => (
+app\routes\certificates\route.js:1: export { Certificates as default, meta } from './certificates';
+app\routes\home\home.jsx:17: import { certificatesData } from '~/routes/certificates/certificates-data';
+app\routes\home\home.jsx:217: <section className={styles.section} id="certificates" aria-labelledby="certificates-title">
+app\routes\home\home.jsx:220: id="certificates-title"
+app\routes\home\home.jsx:222: title="Certificates"
+app\routes\home\home.jsx:223: description={`${certificatesData.length} course entries across software development and creative tools.`}
+app\routes\home\home.jsx:226: {certificatesData.map(({ title, issuer, date, documents }) => (
+app\routes\home\home.jsx:229: {issuer ? [issuer, date].filter(Boolean).join(' / ') : `${documents.length} module certificates`}
+app\routes\home\home.jsx:235: <RouterLink className={styles.textLink} to="/certificates">
+app\routes\home\home.jsx:236: View all {certificatesData.length} certificate entries <span aria-hidden="true">&#8599;</span>
+scripts\prerender-github.mjs:34: '/certificates',
+
+=== 5. FILE CONTENTS (first 400 lines each, lines cut at 240 chars) ===
+
+------------------------------------------------------------
+FILE 01: app\routes\certificates\certificates-data.js
+------------------------------------------------------------
+0001: import adobeAfterEffectsCert from '~/assets/certificates/UC-4c7604d3-efdb-4a3d-aeaf-ebe7cf7cba26.jpg';
+0002: import dartAdvancedCert from '~/assets/certificates/UC-9eca3ac5-80b1-4deb-9634-bb9333f56aca.jpg';
+0003: import iosSwiftBootcampCert from '~/assets/certificates/UC-NNL2TKF5.jpg';
+0004: import flutterDartGuideCert from '~/assets/certificates/UC-BSX4F1TQ.jpg';
+0005: import pythonAlgorithmicTradingCert from '~/assets/certificates/1735458642431.jpg';
+0006: import pythonCoreCert from '~/assets/certificates/cert-CT-EXR6ALDW.pdf';
+0007: import salesforcePlatformDeveloperCert from '~/assets/certificates/UC-0f64e9d6-3334-4a59-aec6-56dd7a7204de.jpg';
+0008: import youtubeAudienceGrowthCert from '~/assets/certificates/UC-9006c19c-aff5-4b17-900f-c714cde937cf.jpg';
+0009: import javaBasicElementsCert from '~/assets/certificates/java-foundations-basic-elements.pdf';
+0010: import javaDataTypesCert from '~/assets/certificates/java-foundations-data-types.pdf';
+0011: import javaDecisionStatementsCert from '~/assets/certificates/java-foundations-decision-statements.pdf';
+0012: import javaDevelopmentEnvironmentCert from '~/assets/certificates/java-foundations-development-environment.pdf';
+0013: import javaConceptsFeaturesCert from '~/assets/certificates/java-foundations-java-concepts-and-features.pdf';
+0014: import javaOperatorsCert from '~/assets/certificates/java-foundations-java-operators.pdf';
+0015: 
+0016: export const certificatesData = [
+0017:   {
+0018:     title: 'Java Certified Foundations Associate',
+0019:     description: 'Six course completion certificates covering Java fundamentals and core language concepts.',
+0020:     documents: [
+0021:       { title: 'Basic Elements', file: javaBasicElementsCert },
+0022:       { title: 'Data Types', file: javaDataTypesCert },
+0023:       { title: 'Decision Statements', file: javaDecisionStatementsCert },
+0024:       { title: 'Development Environment', file: javaDevelopmentEnvironmentCert },
+0025:       { title: 'Java Concepts & Features', file: javaConceptsFeaturesCert },
+0026:       { title: 'Java Operators', file: javaOperatorsCert },
+0027:     ],
+0028:   },
+0029:   {
+0030:     image: salesforcePlatformDeveloperCert,
+0031:     title: 'Salesforce Certified Platform Developer I (LWC & Aura)',
+0032:     issuer: 'Udemy',
+0033:     date: 'December 29, 2024',
+0034:     description: 'Course covering Salesforce Platform Developer concepts, Lightning Web Components, and Aura.',
+0035:   },
+0036:   {
+0037:     image: adobeAfterEffectsCert,
+0038:     title: 'Adobe After Effects CC Bootcamp: Beginner to Advanced',
+0039:     issuer: 'Udemy',
+0040:     date: 'April 15, 2026',
+0041:     description: 'A 35-hour course in Adobe After Effects, from beginner foundations to advanced techniques.',
+0042:   },
+0043:   {
+0044:     title: 'Flutter & Dart Development',
+0045:     issuer: 'Udemy',
+0046:     date: 'October & December 2020',
+0047:     description: 'Two courses covering Flutter app development and advanced Dart.',
+0048:     gallery: [
+0049:       {
+0050:         image: flutterDartGuideCert,
+0051:         title: 'Flutter & Dart - The Complete Guide [2020 Edition]',
+0052:         label: 'Flutter & Dart guide',
+0053:         date: 'October 4, 2020',
+0054:       },
+0055:       {
+0056:         image: dartAdvancedCert,
+0057:         title: 'Dart - Advanced Course',
+0058:         label: 'Dart Advanced',
+0059:         date: 'December 3, 2020',
+0060:       },
+0061:     ],
+0062:   },
+0063:   {
+0064:     image: pythonAlgorithmicTradingCert,
+0065:     title: 'Algorithmic Trading: Backtest, Optimize & Automate in Python',
+0066:     issuer: 'Udemy',
+0067:     date: 'September 19, 2019',
+0068:     description: 'An 8.5-hour course in algorithmic trading with Python.',
+0069:   },
+0070:   {
+0071:     title: 'Python Core',
+0072:     issuer: 'Sololearn',
+0073:     description: 'Course certificate demonstrating core Python knowledge.',
+0074:     documents: [
+0075:       { title: 'View certificate PDF', file: pythonCoreCert },
+0076:     ],
+0077:   },
+0078:   {
+0079:     image: youtubeAudienceGrowthCert,
+0080:     title: 'YouTube Audience Growth 101: Build What Attracts Audiences',
+0081:     issuer: 'Udemy',
+0082:     date: 'May 14, 2020',
+0083:     description: 'A 4.5-hour course on building and growing a YouTube audience.',
+0084:   },
+0085:   {
+0086:     image: iosSwiftBootcampCert,
+0087:     title: 'iOS 12 & Swift - The Complete iOS App Development Bootcamp',
+0088:     issuer: 'Udemy',
+0089:     date: 'July 30, 2019',
+0090:     description: 'A 55.5-hour bootcamp in iOS app development with Swift.',
+0091:   },
+0092: ];
+
+------------------------------------------------------------
+FILE 02: app\routes\certificates\certificates.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { Image } from '~/components/image';
+0003: import { List, ListItem } from '~/components/list';
+0004: import {
+0005:   ProjectContainer,
+0006:   ProjectHeader,
+0007:   ProjectSection,
+0008:   ProjectSectionContent,
+0009:   ProjectSectionHeading,
+0010:   ProjectSectionText,
+0011:   ProjectTextRow,
+0012: } from '~/layouts/project';
+0013: import { baseMeta } from '~/utils/meta';
+0014: import { media } from '~/utils/style';
+0015: import { Fragment, useState } from 'react';
+0016: import { Modal } from '~/components/Modal/Modal';
+0017: import { certificatesData } from './certificates-data';
+0018: import styles from './certificates.module.css';
+0019: 
+0020: export const meta = () => {
+0021:   return baseMeta({
+0022:     title: 'Certificates',
+0023:     description: 'Course certificates in software development and creative tools',
+0024:   });
+0025: };
+0026: 
+0027: const CertificateImageButton = ({ image, title, className, imageClassName, sizes, onImageClick, children }) => (
+0028:   <button
+0029:     className={className}
+0030:     type="button"
+0031:     onClick={() => onImageClick(image, title)}
+0032:     aria-label={`View ${title} certificate`}
+0033:   >
+0034:     <Image
+0035:       src={image}
+0036:       alt=""
+0037:       className={imageClassName}
+0038:       width={600}
+0039:       height={400}
+0040:       sizes={sizes}
+0041:     />
+0042:     {children}
+0043:   </button>
+0044: );
+0045: 
+0046: const PdfDocumentPreview = ({ documents }) => (
+0047:   <div
+0048:     className={`${styles.certificateImageWrapper} ${styles.documentPreview}`}
+0049:     role="img"
+0050:     aria-label={`${documents.length} PDF certificate${documents.length === 1 ? '' : 's'}`}
+0051:   >
+0052:     <div className={styles.documentPreviewStack}>
+0053:       {documents.slice(0, 3).map((document, index) => (
+0054:         <div className={styles.documentSheet} key={document.title}>
+0055:           <span className={styles.pdfBadge}>PDF</span>
+0056:           <span className={styles.documentPreviewTitle}>{document.title}</span>
+0057:           <span className={styles.documentPreviewIndex}>
+0058:             {String(index + 1).padStart(2, '0')} / {String(documents.length).padStart(2, '0')}
+0059:           </span>
+0060:         </div>
+0061:       ))}
+0062:     </div>
+0063:     <span className={styles.documentCount}>{documents.length} PDF FILES</span>
+0064:   </div>
+0065: );
+0066: 
+0067: const CertificateCard = ({ image, gallery, title, issuer, date, description, documents, onImageClick }) => (
+0068:   <article className={`${styles.certificateCard} ${gallery ? styles.mergedCertificateCard : ''}`}>
+0069:     {gallery ? (
+0070:       <div className={`${styles.certificateImageWrapper} ${styles.mergedCertificateImages}`}>
+0071:         <span className={styles.projectIndex}>FLUTTER / DART</span>
+0072:         {gallery.map((certificate) => (
+0073:           <CertificateImageButton
+0074:             className={styles.mergedCertificateImage}
+0075:             imageClassName={styles.certificateImage}
+0076:             image={certificate.image}
+0077:             title={certificate.title}
+0078:             sizes={`(max-width: ${media.mobile}px) 42vw, 360px`}
+0079:             onImageClick={onImageClick}
+0080:             key={certificate.title}
+0081:           >
+0082:             <span className={styles.mergedCertificateLabel}>
+0083:               {certificate.label}
+0084:               <small>{certificate.date}</small>
+0085:             </span>
+0086:           </CertificateImageButton>
+0087:         ))}
+0088:       </div>
+0089:     ) : image ? (
+0090:       <CertificateImageButton
+0091:         className={styles.certificateImageWrapper}
+0092:         imageClassName={styles.certificateImage}
+0093:         image={image}
+0094:         title={title}
+0095:         sizes={`(max-width: ${media.mobile}px) 90vw, 400px`}
+0096:         onImageClick={onImageClick}
+0097:       >
+0098:         <span className={styles.certificateOverlay}>
+0099:           <span className={styles.viewIcon}>View</span>
+0100:         </span>
+0101:       </CertificateImageButton>
+0102:     ) : documents ? (
+0103:       <PdfDocumentPreview documents={documents} />
+0104:     ) : null}
+0105:     <div className={styles.certificateContent}>
+0106:       <h3 className={styles.certificateTitle}>{title}</h3>
+0107:       {(issuer || date) && (
+0108:         <p className={styles.certificateMeta}>
+0109:           {issuer && <span className={styles.certificateIssuer}>{issuer}</span>}
+0110:           {date && <span className={styles.certificateDate}>{date}</span>}
+0111:         </p>
+0112:       )}
+0113:       {description && <p className={styles.certificateDescription}>{description}</p>}
+0114:       {documents && (
+0115:         <ul className={styles.certificateDocuments}>
+0116:           {documents.map((document) => (
+0117:             <li key={document.title}>
+0118:               <a href={document.file} target="_blank" rel="noreferrer">
+0119:                 {document.title}
+0120:               </a>
+0121:             </li>
+0122:           ))}
+0123:         </ul>
+0124:       )}
+0125:     </div>
+0126:   </article>
+0127: );
+0128: 
+0129: export const Certificates = () => {
+0130:   const [selectedImage, setSelectedImage] = useState(null);
+0131: 
+0132:   const handleImageClick = (imageSrc, title) => {
+0133:     setSelectedImage({ src: imageSrc, alt: title });
+0134:   };
+0135: 
+0136:   return (
+0137:     <Fragment>
+0138:       <ProjectContainer className={styles.certificates}>
+0139:         <ProjectHeader
+0140:           title="Certificates"
+0141:           description="Course certificates documenting structured learning in software development and creative tools."
+0142:         />
+0143:         
+0144:         <ProjectSection padding="top" className={styles.section}>
+0145:           <ProjectSectionContent>
+0146:             <ProjectTextRow width="m">
+0147:               <ProjectSectionHeading>Course Certificates</ProjectSectionHeading>
+0148:               <ProjectSectionText>
+0149:                 A selection of learning across software development, data, and creative tools.
+0150:               </ProjectSectionText>
+0151:             </ProjectTextRow>
+0152:             
+0153:             <div className={styles.certificatesGrid}>
+0154:               {certificatesData.map((certificate) => (
+0155:                 <CertificateCard
+0156:                   key={certificate.title}
+0157:                   {...certificate}
+0158:                   onImageClick={handleImageClick}
+0159:                 />
+0160:               ))}
+0161:             </div>
+0162:           </ProjectSectionContent>
+0163:         </ProjectSection>
+0164: 
+0165:         <ProjectSection padding="none" className={styles.section}>
+0166:           <ProjectSectionContent>
+0167:             <ProjectTextRow width="m">
+0168:               <ProjectSectionHeading>Learning Approach</ProjectSectionHeading>
+0169:               <ProjectSectionText as="div">
+0170:                 <List>
+0171:                   <ListItem>
+0172:                     I prioritize hands-on, project-based learning to ensure skills are 
+0173:                     immediately applicable to real-world scenarios.
+0174:                   </ListItem>
+0175:                   <ListItem>
+0176:                     I apply what I learn through hands-on projects and practical work.
+0177:                   </ListItem>
+0178:                   <ListItem>
+0179:                     I focus on technologies and skills that complement my existing 
+0180:                     expertise while opening new creative and technical possibilities.
+0181:                   </ListItem>
+0182:                 </List>
+0183:               </ProjectSectionText>
+0184:             </ProjectTextRow>
+0185:           </ProjectSectionContent>
+0186:         </ProjectSection>
+0187:       </ProjectContainer>
+0188:       
+0189:       {selectedImage && (
+0190:         <Modal isOpen={!!selectedImage} onClose={() => setSelectedImage(null)}>
+0191:           <div className={styles.modalContent}>
+0192:             <Image
+0193:               src={selectedImage.src}
+0194:               alt={selectedImage.alt}
+0195:               className={styles.modalImage}
+0196:             />
+0197:             <p className={styles.modalCaption}>{selectedImage.alt}</p>
+0198:           </div>
+0199:         </Modal>
+0200:       )}
+0201:       
+0202:       <Footer />
+0203:     </Fragment>
+0204:   );
+0205: };
+0206: 
+
+------------------------------------------------------------
+FILE 03: app\routes\certificates\route.js
+------------------------------------------------------------
+0001: export { Certificates as default, meta } from './certificates';
+0002: 
+
+------------------------------------------------------------
+FILE 04: app\routes\certificates\certificates.module.css
+------------------------------------------------------------
+0001: .certificates {
+0002:   --maxWidthL: 1000px;
+0003: }
+0004: 
+0005: .section {
+0006:   opacity: 0;
+0007:   padding-top: var(--space2XL);
+0008:   padding-bottom: var(--space2XL);
+0009:   margin-top: var(--space2XL);
+0010: 
+0011:   &:global {
+0012:     animation: fade-in 1s ease 1s forwards;
+0013:   }
+0014: 
+0015:   + & {
+0016:     margin-top: 0;
+0017:   }
+0018: }
+0019: 
+0020: .certificatesGrid {
+0021:   display: grid;
+0022:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0023:   gap: var(--space2XL);
+0024:   margin-top: var(--space3XL);
+0025: }
+0026: 
+0027: .certificateCard {
+0028:   display: flex;
+0029:   flex-direction: column;
+0030:   overflow: hidden;
+0031:   border-radius: var(--borderRadius);
+0032:   background: var(--colorBackgroundLight);
+0033:   transition: transform 0.3s ease, box-shadow 0.3s ease;
+0034: }
+0035: 
+0036: .certificateCard:hover {
+0037:   transform: translateY(-5px);
+0038: }
+0039: 
+0040: .mergedCertificateCard {
+0041:   border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+0042:   background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 8%, var(--backgroundLight)), var(--backgroundLight) 58%);
+0043: }
+0044: 
+0045: .certificateImageWrapper {
+0046:   width: 100%;
+0047:   position: relative;
+0048:   display: block;
+0049:   overflow: hidden;
+0050:   padding: 0;
+0051:   border: 0;
+0052:   aspect-ratio: 4 / 3;
+0053:   background: var(--background);
+0054:   cursor: pointer;
+0055: }
+0056: 
+0057: .certificateImage {
+0058:   width: 100%;
+0059:   height: 100%;
+0060:   object-fit: cover;
+0061:   transition: transform 0.3s ease;
+0062: }
+0063: 
+0064: .certificateImageWrapper:hover .certificateImage {
+0065:   transform: scale(1.05);
+0066: }
+0067: 
+0068: .certificateOverlay {
+0069:   position: absolute;
+0070:   inset: 0;
+0071:   display: flex;
+0072:   align-items: center;
+0073:   justify-content: center;
+0074:   background: rgba(0, 0, 0, 0.5);
+0075:   opacity: 0;
+0076:   transition: opacity 0.3s ease;
+0077: }
+0078: 
+0079: .certificateImageWrapper:hover .certificateOverlay,
+0080: .certificateImageWrapper:focus-visible .certificateOverlay {
+0081:   opacity: 1;
+0082: }
+0083: 
+0084: .viewIcon {
+0085:   padding: var(--spaceS) var(--spaceM);
+0086:   border-radius: var(--borderRadius);
+0087:   background: var(--accent);
+0088:   color: var(--textTitle);
+0089:   font-size: var(--fontSizeBodyS);
+0090:   font-weight: var(--fontWeightMedium);
+0091: }
+0092: 
+0093: .mergedCertificateImages {
+0094:   display: grid;
+0095:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0096:   gap: var(--spaceM);
+0097:   padding: var(--spaceL);
+0098:   background:
+0099:     linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--background)), var(--backgroundLight));
+0100: }
+0101: 
+0102: .mergedCertificateImages > .projectIndex {
+0103:   position: absolute;
+0104:   top: var(--spaceS);
+0105:   left: var(--spaceS);
+0106:   z-index: 2;
+0107:   padding: 5px 8px;
+0108:   background: color-mix(in lab, var(--background) 90%, transparent);
+0109:   color: var(--textBody);
+0110:   font-size: var(--fontSizeBodyXS);
+0111: }
+0112: 
+0113: .mergedCertificateImage {
+0114:   min-width: 0;
+0115:   position: relative;
+0116:   display: grid;
+0117:   place-items: center;
+0118:   overflow: hidden;
+0119:   padding: var(--spaceS);
+0120:   border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0121:   background: var(--backgroundLight);
+0122:   cursor: pointer;
+0123: }
+0124: 
+0125: .mergedCertificateImage:first-of-type {
+0126:   transform: translateY(5px) rotate(-2deg);
+0127: }
+0128: 
+0129: .mergedCertificateImage:last-of-type {
+0130:   transform: translateY(-5px) rotate(2deg);
+0131: }
+0132: 
+0133: .mergedCertificateImage .certificateImage {
+0134:   object-fit: contain;
+0135: }
+0136: 
+0137: .mergedCertificateLabel {
+0138:   position: absolute;
+0139:   right: 4px;
+0140:   bottom: 4px;
+0141:   left: 4px;
+0142:   padding: 5px;
+0143:   background: color-mix(in lab, var(--background) 92%, transparent);
+0144:   color: var(--textTitle);
+0145:   font-size: var(--fontSizeBodyXS);
+0146:   text-align: center;
+0147: }
+0148: 
+0149: .mergedCertificateLabel small {
+0150:   display: block;
+0151:   color: var(--textLight);
+0152: }
+0153: 
+0154: .documentPreview {
+0155:   display: grid;
+0156:   place-items: center;
+0157:   cursor: default;
+0158:   background: linear-gradient(
+0159:     135deg,
+0160:     color-mix(in srgb, var(--accent) 12%, var(--background)),
+0161:     var(--backgroundLight)
+0162:   );
+0163: }
+0164: 
+0165: .documentPreviewStack {
+0166:   width: 76%;
+0167:   height: 76%;
+0168:   position: relative;
+0169:   display: grid;
+0170:   place-items: center;
+0171: }
+0172: 
+0173: .documentSheet {
+0174:   width: 68%;
+0175:   height: 82%;
+0176:   position: absolute;
+0177:   display: flex;
+0178:   flex-direction: column;
+0179:   justify-content: space-between;
+0180:   gap: var(--spaceS);
+0181:   padding: var(--spaceM);
+0182:   border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0183:   background: var(--backgroundLight);
+0184:   box-shadow: 0 12px 28px rgb(0 0 0 / 14%);
+0185: }
+0186: 
+0187: .documentSheet:nth-child(1) {
+0188:   z-index: 0;
+0189:   transform: translateX(-30%) rotate(-9deg) scale(0.84);
+0190: }
+0191: 
+0192: .documentSheet:nth-child(2) {
+0193:   z-index: 1;
+0194:   transform: translateX(18%) rotate(7deg) scale(0.91);
+0195: }
+0196: 
+0197: .documentSheet:last-child {
+0198:   z-index: 2;
+0199:   transform: none;
+0200: }
+0201: 
+0202: .documentSheet:only-child {
+0203:   width: 58%;
+0204:   height: 82%;
+0205:   transform: none;
+0206: }
+0207: 
+0208: .pdfBadge {
+0209:   width: fit-content;
+0210:   padding: 4px 7px;
+0211:   background: color-mix(in srgb, var(--accent) 18%, var(--background));
+0212:   color: var(--textTitle);
+0213:   font-family: var(--monoFontStack);
+0214:   font-size: var(--fontSizeBodyXS);
+0215: }
+0216: 
+0217: .documentPreviewTitle {
+0218:   display: -webkit-box;
+0219:   overflow: hidden;
+0220:   color: var(--textTitle);
+0221:   font-family: var(--monoFontStack);
+0222:   font-size: var(--fontSizeBodyS);
+0223:   line-height: 1.35;
+0224:   -webkit-box-orient: vertical;
+0225:   -webkit-line-clamp: 3;
+0226: }
+0227: 
+0228: .documentPreviewIndex {
+0229:   color: var(--textLight);
+0230:   font-size: var(--fontSizeBodyXS);
+0231: }
+0232: 
+0233: .documentCount {
+0234:   position: absolute;
+0235:   top: var(--spaceS);
+0236:   right: var(--spaceS);
+0237:   padding: 5px 8px;
+0238:   background: color-mix(in lab, var(--background) 90%, transparent);
+0239:   color: var(--textBody);
+0240:   font-family: var(--monoFontStack);
+0241:   font-size: var(--fontSizeBodyXS);
+0242: }
+0243: 
+0244: .projectIndex {
+0245:   font-family: var(--monoFontStack);
+0246: }
+0247: 
+0248: .certificateContent {
+0249:   padding: var(--spaceL);
+0250:   flex: 1;
+0251:   display: flex;
+0252:   flex-direction: column;
+0253: }
+0254: 
+0255: .certificateTitle {
+0256:   margin-bottom: var(--spaceS);
+0257:   color: var(--textTitle);
+0258:   font-size: var(--fontSizeH4);
+0259:   font-weight: var(--fontWeightMedium);
+0260:   line-height: 1.3;
+0261: }
+0262: 
+0263: .certificateMeta {
+0264:   display: flex;
+0265:   flex-wrap: wrap;
+0266:   gap: var(--spaceM);
+0267:   margin-bottom: var(--spaceM);
+0268:   color: var(--textBody);
+0269:   font-size: var(--fontSizeBodyS);
+0270: }
+0271: 
+0272: .certificateIssuer {
+0273:   color: var(--accent);
+0274:   font-weight: var(--fontWeightMedium);
+0275: }
+0276: 
+0277: .certificateDate {
+0278:   opacity: 0.7;
+0279: }
+0280: 
+0281: .certificateDescription {
+0282:   margin-top: auto;
+0283:   color: var(--textBody);
+0284:   font-size: var(--fontSizeBodyM);
+0285:   line-height: 1.6;
+0286: }
+0287: 
+0288: .certificateDocuments {
+0289:   display: grid;
+0290:   gap: var(--spaceS);
+0291:   margin: var(--spaceL) 0 0;
+0292:   padding-left: var(--spaceL);
+0293:   font-size: var(--fontSizeBodyS);
+0294: }
+0295: 
+0296: .certificateDocuments a {
+0297:   color: var(--accent);
+0298:   text-decoration: underline;
+0299:   text-underline-offset: 0.2em;
+0300: }
+0301: 
+0302: .modalContent {
+0303:   display: flex;
+0304:   flex-direction: column;
+0305:   align-items: center;
+0306:   gap: var(--spaceL);
+0307:   padding: var(--spaceL);
+0308: }
+0309: 
+0310: .modalImage {
+0311:   max-width: 90vw;
+0312:   max-height: 70vh;
+0313:   object-fit: contain;
+0314:   border-radius: var(--borderRadius);
+0315: }
+0316: 
+0317: .modalCaption {
+0318:   margin: 0;
+0319:   color: var(--textBody);
+0320:   font-size: var(--fontSizeBodyM);
+0321:   text-align: center;
+0322: }
+0323: 
+0324: @media (max-width: 768px) {
+0325:   .certificatesGrid {
+0326:     grid-template-columns: 1fr;
+0327:     gap: var(--spaceXL);
+0328:   }
+0329: 
+0330:   .certificateCard {
+0331:     max-width: 100%;
+0332:   }
+0333: 
+0334:   .certificateContent {
+0335:     padding: var(--spaceM);
+0336:   }
+0337: 
+0338:   .certificateTitle {
+0339:     font-size: var(--fontSizeH5);
+0340:   }
+0341: }
+0342: 
+0343: @media (max-width: 480px) {
+0344:   .mergedCertificateImages {
+0345:     gap: var(--spaceS);
+0346:     padding: var(--spaceM);
+0347:   }
+0348: 
+0349:   .mergedCertificateLabel {
+0350:     font-size: var(--fontSizeBodyXS);
+0351:   }
+0352: 
+0353:   .certificateOverlay {
+0354:     opacity: 1;
+0355:     background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+0356:     align-items: flex-end;
+0357:     padding-bottom: var(--spaceM);
+0358:   }
+0359: 
+0360:   .viewIcon {
+0361:     font-size: var(--fontSizeBodyXS);
+0362:     padding: var(--spaceXS) var(--spaceS);
+0363:   }
+0364: }
+0365: 
+
+=== 6. BUILD ERROR CONTEXT (no build was run) ===
+Latest saved log: tipid-feature-copy-20261207-165810.log
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-Bxtp9_E1.css[22m
+
+[32mΓ£ô built in 3.33s[39m
+npm notice
+npm notice New major version of npm available! 11.19.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+=== 7. GIT STATUS --SHORT ===
+ M app/routes/projects.tipid/tipid.project.js
+?? .tmp/implementation-backup/tipid-diagram/
+?? .tmp/implementation-backup/tipid-feature-copy/
+?? .tmp/inspection/07-tipid-team-diagram-diagnostic.txt
+?? .tmp/inspection/08-project-templates-diagnostic.txt
+?? .tmp/inspection/tipid-sections-4-5-6-20261207-165428.txt
+?? .tmp/logs/tipid-diagram-20261203-165702.log
+?? .tmp/logs/tipid-feature-copy-20261207-165810.log

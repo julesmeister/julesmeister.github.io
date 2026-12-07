@@ -1,0 +1,1987 @@
+PROJECT PAGE TEMPLATES DIAGNOSTIC (read-only)
+Generated: 2026-12-03 16:52:04
+Root: C:\Users\jules.leslie.s.lee\OneDrive - Accenture\Documents\julesmeister.github.io
+
+=== 1. GIT: BRANCHES, STASHES, TEMPLATE HISTORY (no fetch was run) ===
+Current branch: master
+All branches:
+  * master
+    remotes/origin/HEAD -> origin/master
+    remotes/origin/gh-pages
+    remotes/origin/master
+Stashes:
+  [NONE]
+Last 8 commits touching app/components/project-template (all branches):
+  a24faa4 Lee 2026-11-04 Fixed badges and images on rows
+  2e777a0 Lee 2026-11-04 Agent host session e323b167-4d28-486d-b288-5e1710e3f53a - turn 4
+  6231c32 Lee 2026-11-04 Agent host session e323b167-4d28-486d-b288-5e1710e3f53a - turn 3
+  55a10ac Lee 2026-11-04 Agent host session e323b167-4d28-486d-b288-5e1710e3f53a - turn 2
+  d077983 Lee 2026-11-04 Image viewer now works but destroyed some UI css
+  21afcf7 Lee 2026-11-04 Agent host session e323b167-4d28-486d-b288-5e1710e3f53a - turn 1
+  86d3717 Lee 2026-11-04 Agent host session e323b167-4d28-486d-b288-5e1710e3f53a - turn 1 start
+  ccc1617 Lee 2026-11-04 Agent host session e323b167-4d28-486d-b288-5e1710e3f53a - baseline checkpoint
+Commits (all branches) whose diff added the word diagram:
+  04fa366 Update deutschcraft chat contents with architecture screenshots
+  6cd4f87 Add rent a friend project
+
+=== 2. CURRENT RENDERER TABLE IN project-sections.jsx ===
+Mentions DiagramSection: False
+  176: const sectionRenderers = {
+  177:   timeline: TimelineSection,
+  178:   features: FeatureSection,
+  179:   'image-text': ImageTextSection,
+  180:   text: TextSection,
+  181: };
+  182: 
+  183: export const ProjectSections = ({ sections, sectionRefs, getImageHandlers }) => (
+  184:   <>
+
+=== 3. EVERY PROJECT ROUTE FOLDER: TEMPLATE OR CUSTOM LAYOUT? ===
+  projects.airlineCrewScheduling           files= 5 template=False layout=True  main=airline.jsx
+  projects.blueprintjs_flutter             files= 5 template=True  layout=True  main=blueprintjs-flutter-original.jsx
+  projects.contact-management-app          files= 2 template=False layout=True  main=contact-management-app.jsx
+  projects.cTrader                         files= 3 template=True  layout=True  main=cTrader.jsx
+  projects.deutschcraft                    files= 3 template=True  layout=False main=deutschcraft.page.jsx
+  projects.deutschcraftchat                files= 3 template=True  layout=False main=deutschcraft-chat.page.jsx
+  projects.lotel                           files= 3 template=True  layout=False main=lotel.jsx
+  projects.lotelkotlin                     files= 3 template=True  layout=False main=lotelkotlin.jsx
+  projects.lotelreactnative                files= 3 template=True  layout=False main=lotelreactnative.jsx
+  projects.orbitandchill                   files= 3 template=True  layout=True  main=orbitandchill.jsx
+  projects.orbitandchillmobile             files= 3 template=True  layout=False main=orbitandchill-mobile.page.jsx
+  projects.rent-a-friend                   files= 3 template=True  layout=False main=rent-a-friend.page.jsx
+  projects.sangfroid                       files= 3 template=True  layout=False main=sangfroid.page.jsx
+  projects.sweldo                          files= 3 template=False layout=True  main=sweldo.jsx
+  projects.sweldo-old                      files= 3 template=False layout=True  main=sweldo.jsx
+  projects.testmanship                     files= 3 template=False layout=True  main=testmanship.jsx
+  projects.testmanshipwebv2                files= 3 template=True  layout=False main=testmanshipwebv2.page.jsx
+  projects.tipid                           files= 3 template=True  layout=False main=tipid.page.jsx
+
+=== 4. KEYWORD HITS IN PROJECT CODE (diagram, banner, figure, full width, flow) ===
+app\components\project-template\project-sections.module.css:192: * so it hugs the visible image. Wide images fill the column; tall ones get narrower
+app\routes\projects.airlineCrewScheduling\airline.jsx:169: <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+app\routes\projects.airlineCrewScheduling\airline.jsx:199: <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+app\routes\projects.airlineCrewScheduling\airline.jsx:355: <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+app\routes\projects.blueprintjs_flutter\blueprintjs-flutter-original.jsx:382: This Flutter implementation recreates <b>26+ Blueprint.js components</b> with faithful design reproduction and proper Flutter architecture. Each compo [CUT]
+app\routes\projects.blueprintjs_flutter\blueprintjs-flutter.project.js:97: 'This Flutter implementation recreates 26+ Blueprint.js components with faithful design reproduction and proper Flutter architecture. Each component m [CUT]
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:9: import systemArchitecture from '~/assets/deutschcraft_chat/system-architecture.png';
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:144: id: 'system-architecture',
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:152: 'DeutschCraft combines reactive Android architecture, local-first persistence, asynchronous synchronization, authenticated AWS infrastructure, and pro [CUT]
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:157: image: systemArchitecture,
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:158: title: 'End-to-End System Architecture',
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:162: 'DeutschCraft system architecture showing Jetpack Compose, ViewModels, StateFlow, repositories, Room, WorkManager, API Gateway, Lambda, DynamoDB, Cogn [CUT]
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:171: 'DeutschCraft offline-first synchronization architecture showing local Room commits, reactive UI updates, WorkManager, incremental synchronization, ba [CUT]
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:180: 'DeutschCraft mission architecture showing conversation-driven objectives, mission domain state, snapshots, and cross-device restoration',
+app\routes\projects.deutschcraftchat\deutschcraft-chat.project.js:200: id: 'mission-architecture',
+app\routes\projects.orbitandchill\orbitandchill.jsx:209: Built with Next.js 15 and TypeScript for robust frontend architecture, the platform leverages Tailwind CSS 4.1 for modern styling and Zustand for effi [CUT]
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:3: import architecture from '~/assets/rent_a_friend/architecture.jpg';
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:120: src: architecture,
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:121: alt: 'Rent-a-Friend AWS cloud architecture connecting CloudFront, S3, an Application Load Balancer, ECS Fargate, DynamoDB, SQS, and supporting service [CUT]
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:151: 'The AWS architecture grew from concrete application requirements. Persistence, private assets, asynchronous events, container execution, secrets, del [CUT]
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:164: image: architecture,
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:168: alt: 'AWS architecture diagram showing DynamoDB data, private S3 assets, SQS events, and the deployed application',
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:192: id: 'architecture',
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:194: heading: 'A Connected AWS Architecture',
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:214: src: architecture,
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:215: alt: 'Detailed Rent-a-Friend cloud architecture showing CloudFront routing to private S3 and an ALB-backed ECS Fargate service',
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:313: 'The finished application represents more than a collection of technologies. It demonstrates how I approached architecture, security, testing, debuggi [CUT]
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:325: 'The cloud architecture uses Amazon DynamoDB, Amazon S3, Amazon SQS, AWS Secrets Manager, Amazon Elastic Container Registry, Amazon ECS with AWS Farga [CUT]
+app\routes\projects.rent-a-friend\rent-a-friend.project.js:327: 'Docker provides a repeatable container artifact across local development and AWS deployment. The overall architecture keeps the frontend, backend, pe [CUT]
+app\routes\projects.sangfroid\sangfroid.project.js:9: import architecture from '~/assets/sangfroid/sangfroid-architecture.png';
+app\routes\projects.sangfroid\sangfroid.project.js:227: * ARCHITECTURE
+app\routes\projects.sangfroid\sangfroid.project.js:232: id: 'android-architecture',
+app\routes\projects.sangfroid\sangfroid.project.js:236: 'Offline-First Android Architecture',
+app\routes\projects.sangfroid\sangfroid.project.js:239: 'The Android client uses Kotlin and Jetpack Compose with an MVVM-style layered architecture. ViewModels expose UI state through StateFlow, use cases c [CUT]
+app\routes\projects.sangfroid\sangfroid.project.js:251: src: architecture,
+app\routes\projects.sangfroid\sangfroid.project.js:253: 'Sangfroid architecture showing Jetpack Compose, ViewModel and StateFlow, use cases, repositories, Room, Retrofit, Spring Boot, and Qwen',
+app\routes\projects.sangfroid\sangfroid.project.js:286: 'Sangfroid technology stack covering Android, application architecture, local data, Spring Boot, Qwen, and AWS',
+app\routes\projects.sweldo\sweldo.jsx:226: "This is the settings page. It allows the user to configure the app to their liking. It also allows the user to make schedules for each employee type  [CUT]
+app\routes\projects.testmanship\testmanship.jsx:194: <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+app\routes\projects.tipid\tipid.project.js:112: id: "architecture", type: "text", heading: "Layered Android Architecture",
+
+=== 5. WIDE IMAGES UNDER app\assets (landscape, width 1400 or more) ===
+  app\assets\attendance-editor.png  1514x1266
+  app\assets\Challenge-Generator-Dark.png  1809x988
+  app\assets\Challenge-Generator.png  1819x987
+  app\assets\cTrader.png  1920x1032
+  app\assets\edit-attendance.png  1906x979
+  app\assets\PDF-Sweldo.png  3164x1892
+  app\assets\spr-background-large.jpg  2160x1440
+  app\assets\Sweldo-Home-Cut.png  3164x1892
+  app\assets\sweldo-nextron.png  1903x1028
+  app\assets\Test-Dark.jpg  1899x991
+  app\assets\test-exercises-dark.png  1901x988
+  app\assets\test-exercises.png  1899x990
+  app\assets\Test.jpg  1899x990
+  app\assets\Writing-Comparison-Dark.png  1899x983
+  app\assets\Writing-Comparison.png  1900x989
+  app\assets\blueprintjs_flutter\home-desktop.png  1921x1033
+  app\assets\certificates\UC-0f64e9d6-3334-4a59-aec6-56dd7a7204de.jpg  1600x1190
+  app\assets\certificates\UC-4c7604d3-efdb-4a3d-aeaf-ebe7cf7cba26.jpg  1600x1190
+  app\assets\certificates\UC-9006c19c-aff5-4b17-900f-c714cde937cf.jpg  1600x1190
+  app\assets\certificates\UC-9eca3ac5-80b1-4deb-9634-bb9333f56aca.jpg  1600x1190
+  app\assets\certificates\UC-BSX4F1TQ.jpg  1600x1194
+  app\assets\certificates\UC-NNL2TKF5.jpg  1600x1194
+  app\assets\contact_management_app\contact-management-dashboard.png  1784x1007
+  app\assets\contact_management_app\contact-management-table.png  1767x997
+  app\assets\deutschcraft\achievements.png  2248x2244
+  app\assets\deutschcraft\dashboard.png  2248x1480
+  app\assets\deutschcraft\flashcard-practice.png  1418x1242
+  app\assets\deutschcraft\grammar-practice.png  2248x1408
+  app\assets\deutschcraft\live-classroom.png  2248x1558
+  app\assets\deutschcraft\pacman-game.png  1434x1230
+  app\assets\deutschcraft\social-feed.png  2248x2122
+  app\assets\deutschcraft\writing-exercises.png  2248x2023
+  app\assets\deutschcraft\writing-interface.png  2248x1506
+  app\assets\deutschcraft_chat\dynamo.png  1909x921
+  app\assets\deutschcraft_chat\lambda.png  1449x847
+  app\assets\orbitandchill\electional.png  1921x1033
+  app\assets\orbitandchill\Screenshot 2025-08-18 195310.png  1565x1274
+  app\assets\rent_a_friend\architecture.jpg  1408x768
+  app\assets\rent_a_friend\aws-deployment.jpg  1408x768
+  app\assets\rent_a_friend\check-out.png  1873x1003
+  app\assets\rent_a_friend\gallery.png  1912x880
+  app\assets\rent_a_friend\hero.png  1876x1006
+  app\assets\rent_a_friend\my-bookings.png  1561x822
+  app\assets\rent_a_friend\test-results.png  1920x1128
+  app\assets\testmanship_web_v2\features-testimonials.png  1540x1233
+  app\assets\testmanship_web_v2\flashcard-practice.png  1525x1076
+  app\assets\testmanship_web_v2\flashcards.png  1565x1309
+  app\assets\testmanship_web_v2\german-syllabus.png  1558x1297
+  app\assets\testmanship_web_v2\hero.png  1630x1009
+  app\assets\testmanship_web_v2\student-dashboard.png  1531x947
+  app\assets\testmanship_web_v2\teacher-dashboard.png  1561x1230
+  app\assets\testmanship_web_v2\writing-exercises.png  1558x1345
+  app\assets\testmanship_web_v2\writing-feedback.png  1922x1097
+  app\assets\testmanship_web_v2\writing-interface.png  1554x886
+  app\assets\tipid\role.png  1920x1060
+
+=== 6. FILE CONTENTS (first 300 lines each, lines cut at 220 chars) ===
+
+------------------------------------------------------------
+FILE 01: app\layouts\project\index.js
+------------------------------------------------------------
+0001: export {
+0002:   ProjectHeader,
+0003:   ProjectContainer,
+0004:   ProjectBackground,
+0005:   ProjectImage,
+0006:   ProjectImageColumns,
+0007:   ProjectSectionContent,
+0008:   ProjectSectionHeading,
+0009:   ProjectSectionText,
+0010:   ProjectTextRow,
+0011:   ProjectSectionColumns,
+0012:   ProjectSection,
+0013: } from './project';
+0014: 
+
+------------------------------------------------------------
+FILE 02: app\layouts\project\project.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Heading } from '~/components/heading';
+0003: import { Image } from '~/components/image';
+0004: import { Icon } from '~/components/icon';
+0005: import { Section } from '~/components/section';
+0006: import { Text } from '~/components/text';
+0007: import { tokens } from '~/components/theme-provider/theme';
+0008: import { Transition } from '~/components/transition';
+0009: import { useParallax } from '~/hooks';
+0010: import { forwardRef, useRef, useState } from 'react';
+0011: import { classes, cssProps, msToNum, numToMs } from '~/utils/style';
+0012: import { TechIcon } from '~/components/tech-icon';
+0013: import styles from './project.module.css';
+0014: import { Modal } from '~/components/Modal/Modal';
+0015: import { Link as RouterLink } from '@remix-run/react';
+0016: 
+0017: const initDelay = 300;
+0018: 
+0019: export const ProjectHeader = forwardRef(
+0020:   (
+0021:     {
+0022:       title,
+0023:       description,
+0024:       linkLabel = 'Visit website',
+0025:       url,
+0026:       secondaryLinkLabel,
+0027:       secondaryUrl,
+0028:       pdfLinkLabel,
+0029:       pdfUrl,
+0030:       roles,
+0031:       className,
+0032:     },
+0033:     ref
+0034:   ) => {
+0035:     const [isModalOpen, setIsModalOpen] = useState(false);
+0036: 
+0037:     return (
+0038:       <Section
+0039:         className={classes(styles.header, className)}
+0040:         as="section"
+0041:         ref={ref}
+0042:       >
+0043:         <div className={styles.headerShell}>
+0044:           <div className={styles.systemLine}>
+0045:             <RouterLink
+0046:               className={styles.backLink}
+0047:               to="/#projects"
+0048:               aria-label="Back to projects"
+0049:             >
+0050:               <Icon icon="arrow-left-line" size={12} />
+0051:               <span>Projects</span>
+0052:             </RouterLink>
+0053: 
+0054:             <span className={styles.systemName}>
+0055:               <b aria-hidden="true">&gt;_</b> PROJECT.SYSTEM
+0056:             </span>
+0057: 
+0058:             <span className={styles.systemMeta}>
+0059:               CASE FILE / 2026
+0060:             </span>
+0061:           </div>
+0062: 
+0063:           <div
+0064:             className={styles.headerContent}
+0065:             style={cssProps({
+0066:               initDelay: numToMs(initDelay),
+0067:             })}
+0068:           >
+0069:             <div className={styles.details}>
+0070:               <p className={styles.headerEyebrow}>
+0071:                 PROJECT / CASE STUDY
+0072:               </p>
+0073: 
+0074:               <Heading
+0075:                 className={styles.title}
+0076:                 level={2}
+0077:                 as="h1"
+0078:               >
+0079:                 {title}
+0080:               </Heading>
+0081: 
+0082:               <Text
+0083:                 className={styles.description}
+0084:                 size="xl"
+0085:                 as="p"
+0086:               >
+0087:                 {description}
+0088:               </Text>
+0089: 
+0090:               <div className={styles.headerActions}>
+0091:                 {!!url && (
+0092:                   <Button
+0093:                     secondary
+0094:                     iconHoverShift
+0095:                     className={styles.linkButton}
+0096:                     icon="chevron-right"
+0097:                     href={url}
+0098:                   >
+0099:                     {linkLabel}
+0100:                   </Button>
+0101:                 )}
+0102: 
+0103:                 {!!secondaryUrl && (
+0104:                   <Button
+0105:                     secondary
+0106:                     iconHoverShift
+0107:                     className={styles.linkButton}
+0108:                     icon="chevron-right"
+0109:                     href={secondaryUrl}
+0110:                   >
+0111:                     {secondaryLinkLabel}
+0112:                   </Button>
+0113:                 )}
+0114: 
+0115:                 {!!pdfUrl && (
+0116:                   <>
+0117:                     <Button
+0118:                       secondary
+0119:                       iconHoverShift
+0120:                       className={styles.linkButton}
+0121:                       icon="chevron-right"
+0122:                       onClick={() => setIsModalOpen(true)}
+0123:                     >
+0124:                       {pdfLinkLabel}
+0125:                     </Button>
+0126: 
+0127:                     <Modal
+0128:                       isOpen={isModalOpen}
+0129:                       onClose={() => setIsModalOpen(false)}
+0130:                     >
+0131:                       <iframe
+0132:                         src={pdfUrl}
+0133:                         style={{
+0134:                           width: '100vh',
+0135:                           height: '80vh',
+0136:                           border: 'none',
+0137:                         }}
+0138:                         title="PDF"
+0139:                       />
+0140:                     </Modal>
+0141:                   </>
+0142:                 )}
+0143:               </div>
+0144:             </div>
+0145: 
+0146:             {!!roles?.length && (
+0147:               <aside
+0148:                 className={styles.metaPanel}
+0149:                 aria-label="Project technologies"
+0150:               >
+0151:                 <p className={styles.metaLabel}>
+0152:                   TECH STACK / INDEX
+0153:                 </p>
+0154: 
+0155:                 <ul className={styles.meta}>
+0156:                   {roles.map((role, index) => (
+0157:                     <li
+0158:                       className={styles.metaItem}
+0159:                       style={cssProps({
+0160:                         delay: numToMs(
+0161:                           initDelay +
+0162:                             300 +
+0163:                             index * 140
+0164:                         ),
+0165:                       })}
+0166:                       key={role}
+0167:                     >
+0168:                       <span className={styles.metaIndex}>
+0169:                         {String(index + 1).padStart(2, '0')}
+0170:                       </span>
+0171: 
+0172:                       <TechIcon name={role} className={styles.metaIcon} />
+0173: 
+0174:                       <Text secondary>
+0175:                         {role}
+0176:                       </Text>
+0177:                     </li>
+0178:                   ))}
+0179:                 </ul>
+0180:               </aside>
+0181:             )}
+0182:           </div>
+0183:         </div>
+0184:       </Section>
+0185:     );
+0186:   }
+0187: );
+0188: 
+0189: export const ProjectContainer = ({
+0190:   className,
+0191:   ...rest
+0192: }) => (
+0193:   <article
+0194:     className={classes(styles.project, className)}
+0195:     {...rest}
+0196:   />
+0197: );
+0198: 
+0199: export const ProjectSection = forwardRef(
+0200:   (
+0201:     {
+0202:       className,
+0203:       light,
+0204:       padding = 'both',
+0205:       fullHeight,
+0206:       backgroundOverlayOpacity = 0.9,
+0207:       backgroundElement,
+0208:       children,
+0209:       ...rest
+0210:     },
+0211:     ref
+0212:   ) => (
+0213:     <section
+0214:       className={classes(styles.section, className)}
+0215:       data-light={light}
+0216:       data-full-height={fullHeight}
+0217:       ref={ref}
+0218:       {...rest}
+0219:     >
+0220:       <span
+0221:         className={styles.sectionIndex}
+0222:         aria-hidden="true"
+0223:       />
+0224: 
+0225:       {!!backgroundElement && (
+0226:         <div
+0227:           className={styles.sectionBackground}
+0228:           style={cssProps({
+0229:             opacity: backgroundOverlayOpacity,
+0230:           })}
+0231:         >
+0232:           {backgroundElement}
+0233:         </div>
+0234:       )}
+0235: 
+0236:       <Section
+0237:         className={styles.sectionInner}
+0238:         data-padding={padding}
+0239:       >
+0240:         {children}
+0241:       </Section>
+0242:     </section>
+0243:   )
+0244: );
+0245: 
+0246: export const ProjectBackground = ({
+0247:   opacity = 0.7,
+0248:   className,
+0249:   ...rest
+0250: }) => {
+0251:   const imageRef = useRef();
+0252: 
+0253:   useParallax(0.6, value => {
+0254:     if (!imageRef.current) {
+0255:       return;
+0256:     }
+0257: 
+0258:     imageRef.current.style.setProperty(
+0259:       '--offset',
+0260:       `${value}px`
+0261:     );
+0262:   });
+0263: 
+0264:   return (
+0265:     <Transition
+0266:       in
+0267:       timeout={msToNum(tokens.base.durationM)}
+0268:     >
+0269:       {({ visible, nodeRef }) => (
+0270:         <div
+0271:           className={classes(
+0272:             styles.backgroundImage,
+0273:             className
+0274:           )}
+0275:           data-visible={visible}
+0276:           ref={nodeRef}
+0277:         >
+0278:           <div
+0279:             className={styles.backgroundImageElement}
+0280:             ref={imageRef}
+0281:           >
+0282:             <Image
+0283:               cover
+0284:               alt=""
+0285:               role="presentation"
+0286:               {...rest}
+0287:             />
+0288:           </div>
+0289: 
+0290:           <div
+0291:             className={styles.backgroundScrim}
+0292:             style={cssProps({
+0293:               opacity,
+0294:             })}
+0295:           />
+0296:         </div>
+0297:       )}
+0298:     </Transition>
+0299:   );
+0300: };
+[TRUNCATED: 425 lines total]
+
+------------------------------------------------------------
+FILE 03: app\components\project-template\project-sections.module.css
+------------------------------------------------------------
+0001: .timelineContainer {
+0002:   width: 100%;
+0003:   max-width: 1200px;
+0004:   margin: 60px auto;
+0005:   padding: 0 20px;
+0006: }
+0007: 
+0008: .timelineItems {
+0009:   display: grid;
+0010:   grid-template-columns: repeat(3, minmax(0, 1fr));
+0011:   align-items: start;
+0012:   gap: clamp(1.5rem, 3vw, 2.5rem);
+0013: }
+0014: 
+0015: .timelineItems[data-layout='vertical'] {
+0016:   grid-template-columns: minmax(0, 1fr);
+0017:   gap: var(--space4XL, 80px);
+0018: }
+0019: 
+0020: .timelineItem {
+0021:   width: 100%;
+0022:   max-width: 350px;
+0023:   position: relative;
+0024:   justify-self: center;
+0025:   margin-top: var(--item-offset, 0px);
+0026:   padding: 25px 20px 0;
+0027:   opacity: 0;
+0028:   animation: projectFadeUp 0.8s ease-out var(--item-delay, 1s) forwards;
+0029: }
+0030: 
+0031: .timelineItems[data-layout='vertical'] .timelineItem {
+0032:   max-width: 900px;
+0033:   display: grid;
+0034:   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+0035:   align-items: center;
+0036:   gap: var(--space3XL, 60px);
+0037: }
+0038: 
+0039: .timelineItems[data-layout='vertical'] .timelineItem:nth-child(even) .timelineImage {
+0040:   order: 2;
+0041: }
+0042: 
+0043: .timelineImage {
+0044:   width: 100%;
+0045:   position: relative;
+0046:   overflow: visible;
+0047:   cursor: zoom-in;
+0048:   transition: transform 0.35s ease;
+0049: }
+0050: 
+0051: .timelineImage img {
+0052:   display: block;
+0053:   width: 100%;
+0054:   height: auto;
+0055: }
+0056: 
+0057: .timelineImage:hover {
+0058:   transform: translateY(-8px);
+0059: }
+0060: 
+0061: .stepNumber {
+0062:   width: 48px;
+0063:   height: 48px;
+0064:   position: absolute;
+0065:   top: -22px;
+0066:   left: -22px;
+0067:   z-index: 2;
+0068:   display: grid;
+0069:   place-items: center;
+0070:   border: 0;
+0071:   border-radius: 0;
+0072:   clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+0073:   isolation: isolate;
+0074:   background: var(--background);
+0075:   color: #fff;
+0076:   font-size: 1.1rem;
+0077:   font-weight: 700;
+0078:   animation: projectBadgePop 0.5s ease calc(var(--item-delay, 1s) + 0.4s) both;
+0079: 
+0080:   &::before {
+0081:     position: absolute;
+0082:     z-index: -1;
+0083:     inset: 3px;
+0084:     clip-path: inherit;
+0085:     background: var(--project-primary, var(--accent));
+0086:     content: '';
+0087:   }
+0088: }
+0089: 
+0090: .timelineContent {
+0091:   margin-top: 24px;
+0092:   text-align: center;
+0093: }
+0094: 
+0095: .timelineContent h3 {
+0096:   position: relative;
+0097:   margin: 0 0 12px;
+0098:   color: var(--textTitle);
+0099:   font-size: var(--fontSizeH5);
+0100:   font-weight: var(--fontWeightMedium);
+0101: }
+0102: 
+0103: .timelineContent h3::after {
+0104:   width: 30px;
+0105:   height: 2px;
+0106:   position: absolute;
+0107:   bottom: -6px;
+0108:   left: 50%;
+0109:   background: var(--project-primary, var(--accent));
+0110:   content: '';
+0111:   transform: translateX(-50%);
+0112: }
+0113: 
+0114: .timelineContent p {
+0115:   max-width: 360px;
+0116:   margin: 16px auto 0;
+0117:   color: var(--textLight);
+0118:   font-size: var(--fontSizeBodyS);
+0119:   line-height: 1.6;
+0120: }
+0121: 
+0122: .featureItems {
+0123:   display: flex;
+0124:   flex-direction: column;
+0125:   gap: 60px;
+0126:   margin: 60px 0;
+0127: }
+0128: 
+0129: .featureItems[data-layout='grid'] {
+0130:   display: grid;
+0131:   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+0132:   align-items: stretch;
+0133:   gap: var(--space2XL, 48px);
+0134: }
+0135: 
+0136: .featureCard {
+0137:   min-width: 0;
+0138:   position: relative;
+0139:   display: flex;
+0140:   align-items: center;
+0141:   gap: 40px;
+0142:   opacity: 0;
+0143:   animation: projectSlideIn 0.7s ease var(--item-delay, 0s) forwards;
+0144: }
+0145: 
+0146: .featureCard:nth-child(even) {
+0147:   flex-direction: row-reverse;
+0148: }
+0149: 
+0150: .featureItems[data-layout='grid'] .featureCard {
+0151:   flex-direction: column;
+0152:   align-items: stretch;
+0153: }
+0154: 
+0155: .featureNumber {
+0156:   width: 50px;
+0157:   height: 50px;
+0158:   position: absolute;
+0159:   top: -20px;
+0160:   left: -20px;
+0161:   z-index: 2;
+0162:   display: grid;
+0163:   place-items: center;
+0164:   border: 0;
+0165:   border-radius: 0;
+0166:   clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%);
+0167:   isolation: isolate;
+0168:   background: var(--background);
+0169:   color: #fff;
+0170:   font-size: 1.1rem;
+0171:   font-weight: 700;
+0172:   animation: projectBadgePop 0.5s ease calc(var(--item-delay, 0s) + 0.35s) both;
+0173: 
+0174:   &::before {
+0175:     position: absolute;
+0176:     z-index: -1;
+0177:     inset: 3px;
+0178:     clip-path: inherit;
+0179:     background: var(--project-primary, var(--accent));
+0180:     content: '';
+0181:   }
+0182: }
+0183: 
+0184: /* Badge is pinned to the image's top outer corner (left image -> top-left, right image -> top-right) */
+0185: .featureCard:nth-child(even) .featureNumber {
+0186:   right: -20px;
+0187:   left: auto;
+0188: }
+0189: 
+0190: /*
+0191:  * Side image: the frame is sized from the image's aspect ratio (--image-ratio, set in JS)
+0192:  * so it hugs the visible image. Wide images fill the column; tall ones get narrower
+0193:  * and the text takes the freed space.
+0194:  */
+0195: .featureImage {
+0196:   --feature-max-height: min(60vh, 440px);
+0197:   --feature-column: clamp(220px, 40%, 420px);
+0198: 
+0199:   position: relative;
+0200:   width: min(var(--feature-column), calc(var(--feature-max-height) * var(--image-ratio, 100)));
+0201:   flex: 0 0 auto;
+0202:   cursor: zoom-in;
+0203:   transition: transform 0.3s ease;
+0204: }
+0205: 
+0206: .featureImage img {
+0207:   display: block;
+0208:   width: 100%;
+0209:   height: auto;
+0210:   max-height: var(--feature-max-height);
+0211:   object-fit: contain;
+0212: }
+0213: 
+0214: .featureImage:hover {
+0215:   transform: translateY(-5px);
+0216: }
+0217: 
+0218: .featureItems[data-layout='grid'] .featureImage {
+0219:   --feature-column: 100%;
+0220: 
+0221:   align-self: center;
+0222: }
+0223: 
+0224: .featureContent {
+0225:   min-width: 0;
+0226:   flex: 1;
+0227: }
+0228: 
+0229: .featureContent h3 {
+0230:   margin: 0 0 var(--spaceS, 12px);
+0231:   color: var(--textTitle);
+0232:   font-size: var(--fontSizeH4);
+0233: }
+0234: 
+0235: .featureContent p {
+0236:   margin: 0;
+0237:   color: var(--textBody);
+0238:   font-size: var(--fontSizeBodyM);
+0239:   line-height: 1.6;
+0240: }
+0241: 
+0242: .imageTextColumns {
+0243:   margin: 20px 0 60px;
+0244: }
+0245: 
+0246: .imageTextCopy {
+0247:   display: flex;
+0248:   flex-direction: column;
+0249:   justify-content: center;
+0250: }
+0251: 
+0252: .imageStack {
+0253:   min-height: 360px;
+0254:   display: grid;
+0255:   position: relative;
+0256:   grid-template-columns: repeat(6, minmax(0, 1fr));
+0257:   align-items: center;
+0258: }
+0259: 
+0260: .imageStackItem {
+0261:   position: relative;
+0262:   grid-row: 1;
+0263:   top: var(--image-offset, 0%);
+0264:   cursor: zoom-in;
+0265: }
+0266: 
+0267: .imageStackItem:first-child {
+0268:   z-index: 1;
+0269:   grid-column: 1 / span 4;
+0270:   top: var(--image-offset, 5%);
+0271: }
+0272: 
+0273: .imageStackItem:last-child {
+0274:   z-index: 2;
+0275:   grid-column: 3 / span 4;
+0276:   top: var(--image-offset, -5%);
+0277: }
+0278: 
+0279: .imageStackItem img {
+0280:   display: block;
+0281:   width: 100%;
+0282:   height: auto;
+0283:   max-height: min(70vh, 520px);
+0284:   object-fit: contain;
+0285:   transition: transform 0.3s ease;
+0286: }
+0287: 
+0288: .imageStackItem:hover {
+0289:   z-index: 3;
+0290: }
+0291: 
+0292: .imageStackItem:hover img {
+0293:   transform: translateY(-5px);
+0294: }
+0295: 
+0296: @keyframes projectFadeUp {
+0297:   from { opacity: 0; transform: translateY(28px); }
+0298:   to { opacity: 1; transform: translateY(0); }
+0299: }
+0300: 
+[TRUNCATED: 373 lines total]
+
+------------------------------------------------------------
+FILE 04: app\routes\projects.airlineCrewScheduling\airline.jsx
+------------------------------------------------------------
+0001: /* eslint-disable react/no-unescaped-entities */
+0002: import backgroundSprLarge from '~/assets/Airline-Crew-Scheduling.png';
+0003: import backgroundSprPlaceholder from '~/assets/Airline-Crew-Scheduling.png';
+0004: import backgroundSpr from '~/assets/Airline-Crew-Scheduling.png';
+0005: import airlineCrews from '~/assets/acs-crews.png';
+0006: import airlineCrewSchedulingTimeline from '~/assets/acs-timeline.png';
+0007: import airlineCrewSchedulingNewAssignment from '~/assets/acs-new-assignment.png';
+0008: import flightMap from '~/assets/flight-map.png';
+0009: import udemyCertificate from '~/assets/UC-0f64e9d6-3334-4a59-aec6-56dd7a7204de.pdf';
+0010: import assignmentsCode from './createAssignments.txt?raw';
+0011: import availabilityTriggerCode from './availabilityTrigger.txt?raw';
+0012: import { Footer } from '~/components/footer';
+0013: import { Image } from '~/components/image';
+0014: import { Link } from '~/components/link';
+0015: import { SegmentedControl, SegmentedControlOption } from '~/components/segmented-control';
+0016: import { ThemeProvider, useTheme } from '~/components/theme-provider';
+0017: import {
+0018:   ProjectBackground,
+0019:   ProjectContainer,
+0020:   ProjectHeader,
+0021:   ProjectImage,
+0022:   ProjectSection,
+0023:   ProjectSectionColumns,
+0024:   ProjectSectionContent,
+0025:   ProjectSectionHeading,
+0026:   ProjectSectionText,
+0027:   ProjectTextRow,
+0028: } from '~/layouts/project';
+0029: import { List, ListItem } from '~/components/list';
+0030: import { baseMeta } from '~/utils/meta';
+0031: import { media } from '~/utils/style';
+0032: import styles from './airline.module.css';
+0033: import { useState, useEffect, useRef } from 'react';
+0034: import { Icon } from '~/components/icon';
+0035: import { PrismLight as SyntaxHighlighter } from 'react-syntax-highlighter';
+0036: import { vscDarkPlus } from 'react-syntax-highlighter/dist/cjs/styles/prism';
+0037: import { javascript } from 'react-syntax-highlighter/dist/cjs/languages/prism';
+0038: 
+0039: const title = 'Airline Crew Scheduling';
+0040: const description =
+0041:   "This is just a very basic project about scheduling crews for flights. The user can create flight assignments and assign crews to them. I built this project to demonstrate some skills using Lightning Web Components jus [CUT]
+0042: const roles = ['Lightning Web Components', 'Apex Classes', 'Apex Triggers', 'Salesforce'];
+0043: 
+0044: export const meta = () => {
+0045:   return baseMeta({ title, description, prefix: 'Projects' });
+0046: };
+0047: 
+0048: export const Airline = () => {
+0049:   const { theme, toggleTheme } = useTheme();
+0050:   const isDark = theme === 'dark';
+0051:   const themes = ['dark', 'light'];
+0052:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0053: 
+0054:   // Create refs for each section
+0055:   const headerSection = useRef();
+0056:   const introSection = useRef();
+0057:   const problemSection = useRef();
+0058:   const crewsSection = useRef();
+0059:   const newAssignmentSection = useRef();
+0060:   const codeSection = useRef();
+0061:   const triggerSection = useRef();
+0062:   const flightMapSection = useRef();
+0063: 
+0064:   const sections = [
+0065:     headerSection,
+0066:     introSection,
+0067:     newAssignmentSection,
+0068:     problemSection,
+0069:     crewsSection,
+0070:     codeSection,
+0071:     triggerSection,
+0072:     flightMapSection,
+0073:   ];
+0074: 
+0075:   useEffect(() => {
+0076:     // Initialize sections observer only when refs are ready
+0077:     if (!sections.every(section => section.current)) return;
+0078: 
+0079:     const sectionObserver = new IntersectionObserver(
+0080:       entries => {
+0081:         entries.forEach(entry => {
+0082:           if (entry.isIntersecting) {
+0083:             const section = entry.target;
+0084:             const sectionIndex = sections.findIndex(s => s.current === section);
+0085: 
+0086:             if (sectionIndex !== -1) {
+0087:               setCurrentSectionIndex(sectionIndex);
+0088:             }
+0089:           }
+0090:         });
+0091:       },
+0092:       {
+0093:         rootMargin: '-20% 0px -20% 0px',
+0094:         threshold: [0, 0.25, 0.5, 0.75, 1],
+0095:       }
+0096:     );
+0097: 
+0098:     sections.forEach(section => {
+0099:       if (section.current) {
+0100:         sectionObserver.observe(section.current);
+0101:       }
+0102:     });
+0103: 
+0104:     return () => sectionObserver.disconnect();
+0105:   }, [sections]);
+0106: 
+0107:   useEffect(() => {
+0108:     const handleSectionNav = event => {
+0109:       const direction = event.detail;
+0110:       const newIndex =
+0111:         direction === 'up' ? currentSectionIndex - 1 : currentSectionIndex + 1;
+0112: 
+0113:       if (newIndex >= 0 && newIndex < sections.length) {
+0114:         setCurrentSectionIndex(newIndex);
+0115:         sections[newIndex].current?.scrollIntoView({
+0116:           behavior: 'smooth',
+0117:           block: 'center',
+0118:         });
+0119:       }
+0120:     };
+0121: 
+0122:     window.addEventListener('navigate-section', handleSectionNav);
+0123:     return () => window.removeEventListener('navigate-section', handleSectionNav);
+0124:   }, [currentSectionIndex, sections]);
+0125: 
+0126:   const handleThemeChange = index => {
+0127:     toggleTheme(themes[index]);
+0128:   };
+0129: 
+0130:   return (
+0131:     <>
+0132:       <ProjectContainer>
+0133:         <ProjectBackground
+0134:           opacity={isDark ? 0.5 : 0.8}
+0135:           src={backgroundSpr}
+0136:           srcSet={`${backgroundSpr} 1080w, ${backgroundSprLarge} 2160w`}
+0137:           placeholder={backgroundSprPlaceholder}
+0138:         />
+0139:         <ProjectHeader
+0140:           title={title}
+0141:           description={description}
+0142:           url="https://github.com/julesmeister/Airline-Crew-Scheduling-App"
+0143:           linkLabel="View on Github"
+0144:           pdfUrl={udemyCertificate}
+0145:           pdfLinkLabel="View Udemy Certificate"
+0146:           roles={roles}
+0147:           ref={headerSection}
+0148:         />
+0149:         <ProjectSection padding="top" ref={introSection}>
+0150:           <ProjectSectionContent>
+0151:             <ProjectImage
+0152:               className={styles.themeImage}
+0153:               key={theme}
+0154:               srcSet={
+0155:                 isDark
+0156:                   ? `${airlineCrewSchedulingTimeline} 1280w, ${airlineCrewSchedulingTimeline} 2560w`
+0157:                   : `${airlineCrewSchedulingTimeline} 1280w, ${airlineCrewSchedulingTimeline} 2560w`
+0158:               }
+0159:               width={1280}
+0160:               height={800}
+0161:               placeholder={
+0162:                 isDark ? airlineCrewSchedulingTimeline : airlineCrewSchedulingTimeline
+0163:               }
+0164:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0165:               alt="These are the assignment boxes or flight schedules"
+0166:             />
+0167:             <div className={styles.captionWrapper} data-align="left">
+0168:               <span className={styles.captionContent}>
+0169:                 <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+0170:                 <span className={styles.imageCaption}>
+0171:                   "Crews who are available for flight assignments are dropped in these assignment boxes. A crew can also be removed from the assignment by clicking the 'X' button."
+0172:                 </span>
+0173:               </span>
+0174:             </div>
+0175:           </ProjectSectionContent>
+0176:         </ProjectSection>
+0177:         <ProjectSection padding="top" ref={newAssignmentSection}>
+0178:           <ProjectSectionContent>
+0179:             <ProjectImage
+0180:               className={styles.themeImage}
+0181:               key={theme}
+0182:               srcSet={
+0183:                 isDark
+0184:                   ? `${airlineCrewSchedulingNewAssignment} 1280w, ${airlineCrewSchedulingNewAssignment} 2560w`
+0185:                   : `${airlineCrewSchedulingNewAssignment} 1280w, ${airlineCrewSchedulingNewAssignment} 2560w`
+0186:               }
+0187:               width={1280}
+0188:               height={800}
+0189:               placeholder={
+0190:                 isDark
+0191:                   ? airlineCrewSchedulingNewAssignment
+0192:                   : airlineCrewSchedulingNewAssignment
+0193:               }
+0194:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0195:               alt="This is how those assignment boxes are created"
+0196:             />
+0197:             <div className={styles.captionWrapper} data-align="left">
+0198:               <span className={styles.captionContent}>
+0199:                 <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+0200:                 <span className={styles.imageCaption}>
+0201:                   "Quite simply how those crew assignments are created. I managed to
+0202:                   squeeze this create button between the previous and next buttons. The
+0203:                   crew members can also be set here instead of dragging them in."
+0204:                 </span>
+0205:               </span>
+0206:             </div>
+0207:           </ProjectSectionContent>
+0208:         </ProjectSection>
+0209:         <ProjectSection ref={problemSection}>
+0210:           <ProjectTextRow>
+0211:             <ProjectSectionHeading>The Challenge</ProjectSectionHeading>
+0212:             <ProjectSectionText>
+0213:               This timeline was the hardest part to design. It took me a couple of days to
+0214:               wrap my head around how to make the CSS dynamic. Probably spent more time designing than just throwing around some lightning components. Only LWC is the easy part because it doesn't require much CSS.
+0215:               <br />
+0216:               <br />
+0217:               The main struggle was to make sure the assignment boxes were aligned with
+0218:               the timeline. Another struggle was that the width of each box had to be
+0219:               calculated based on the duration of the flight.
+0220:               <br />
+0221:               <br />
+0222:               And man, debugging in Salesforce is a whole different beast compared to
+0223:               React. There are so many limitations on building things in Salesforce.
+0224:               <br />
+0225:               <br />
+0226:               But hey, I made it work! I found some workarounds and practices that are way
+0227:               more suitable for making those features happen anyway. This project was a
+0228:               great learning experience for me, indeed.
+0229:               <br />
+0230:               <br />
+0231:               Next up, I'm thinking of adding maps to this project so users can see where
+0232:               the flights are headed. That'd be a sick feature to add, right? I'll be
+0233:               breaking that component out from the main timeline component, but I'll be
+0234:               using pub/sub to allow the two components to communicate to each other.
+0235:             </ProjectSectionText>
+0236:           </ProjectTextRow>
+0237:         </ProjectSection>
+0238:         <ProjectSection padding="top" ref={crewsSection}>
+0239:           <ProjectSectionContent className={styles.grid}>
+0240:             <div className={styles.gridImage}>
+0241:               <div className={styles.gridBackground}>
+0242:                 <Image
+0243:                   srcSet={`${airlineCrews} 440w, ${airlineCrews} 880w`}
+0244:                   width={440}
+0245:                   height={790}
+0246:                   placeholder={airlineCrews}
+0247:                   alt=""
+0248:                   role="presentation"
+0249:                   sizes={`(max-width: ${media.mobile}px) 312px, (max-width: ${media.tablet}px) 408px, 514px`}
+0250:                 />
+0251:               </div>
+0252:             </div>
+0253:             <div className={styles.gridText} data-spacing="compact">
+0254:               <ProjectSectionHeading>Crews</ProjectSectionHeading>
+0255:               <ProjectSectionText>
+0256:                 Crews can be either a Pilot or a Flight Attendant. The reason why I
+0257:                 separated them into two types is because I need to know which one is which
+0258:                 because the number of Pilots and Flight Attendants required for a flight
+0259:                 must be different.
+0260:                 <br />
+0261:                 <br />
+0262:                 This was much easier to design because it's only a list and some basic
+0263:                 fetching of data. I was able to get away with not using any of the complex
+0264:                 features of LWC like the lightning-tree-grid component. I was able to just
+0265:                 use a simple list and it worked great. Although now that I've mentioned
+0266:                 it, I'm planning to use the lightning-tree-grid component for another
+0267:                 project in the future just to demonstrate how it works.
+0268:                 <br />
+0269:                 <br />
+0270:                 But there's also a challenge here where I have to make these boxes
+0271:                 draggable and drop them in the timeline, on the assignment boxes to be
+0272:                 exact.
+0273:               </ProjectSectionText>
+0274:             </div>
+0275:           </ProjectSectionContent>
+0276:         </ProjectSection>
+0277:         <ProjectSection padding="top" ref={codeSection}>
+0278:           <ProjectSectionContent>
+0279:             <div>
+0280:               <ProjectSectionHeading>Custom Attributes</ProjectSectionHeading>
+0281:               <ProjectSectionText>
+0282:                 Surprisingly, I was also able to add custom attributes to Crew
+0283:                 Assignments. Fields that weren't part of the Crew Assignment object.
+0284:               </ProjectSectionText>
+0285:               <br />
+0286:               <br />
+0287: 
+0288:               <div className={styles.codeWrapper}>
+0289:                 <SyntaxHighlighter
+0290:                   language="javascript"
+0291:                   style={vscDarkPlus}
+0292:                   customStyle={{
+0293:                     borderRadius: '8px',
+0294:                     padding: '1.5em',
+0295:                     fontSize: '0.9em',
+0296:                   }}
+0297:                   showLineNumbers={true}
+0298:                 >
+0299:                   {assignmentsCode}
+0300:                 </SyntaxHighlighter>
+[TRUNCATED: 371 lines total]
+
+------------------------------------------------------------
+FILE 05: app\routes\projects.contact-management-app\contact-management-app.jsx
+------------------------------------------------------------
+0001: import dashboard from '~/assets/contact_management_app/contact-management-dashboard.png';
+0002: import tableView from '~/assets/contact_management_app/contact-management-table.png';
+0003: import {
+0004:   ProjectContainer,
+0005:   ProjectHeader,
+0006:   ProjectImage,
+0007:   ProjectSection,
+0008:   ProjectSectionContent,
+0009:   ProjectSectionHeading,
+0010:   ProjectSectionText,
+0011: } from '~/layouts/project';
+0012: import { baseMeta } from '~/utils/meta';
+0013: 
+0014: const title = 'Contact Management App';
+0015: const description =
+0016:   'A practical Angular contact manager with responsive card and table views, contact details, and complete create, edit, and delete workflows.';
+0017: const roles = ['Angular', 'TypeScript', 'Angular Material', 'RxJS', 'JSON Server'];
+0018: 
+0019: export const meta = () => baseMeta({ title, description, prefix: 'Projects' });
+0020: 
+0021: export const ContactManagementApp = () => (
+0022:   <ProjectContainer>
+0023:     <ProjectHeader
+0024:       title={title}
+0025:       description={description}
+0026:       url="https://github.com/julesmeister/Angular-Contact-Management-Demo"
+0027:       linkLabel="View on GitHub"
+0028:       roles={roles}
+0029:     />
+0030:     <ProjectSection padding="top">
+0031:       <ProjectSectionContent>
+0032:         <ProjectSectionHeading>Contact workspace</ProjectSectionHeading>
+0033:         <ProjectSectionText>
+0034:           Contacts can be browsed as cards or in a sortable-style table. Each view keeps the main actions close to the record, while the detail screen presents contact information clearly.
+0035:         </ProjectSectionText>
+0036:         <ProjectImage
+0037:           srcSet={`${dashboard} 1600w`}
+0038:           placeholder={dashboard}
+0039:           width={1600}
+0040:           height={1000}
+0041:           alt="Contact Management App card dashboard with fictional sample contacts"
+0042:         />
+0043:       </ProjectSectionContent>
+0044:     </ProjectSection>
+0045:     <ProjectSection>
+0046:       <ProjectSectionContent>
+0047:         <ProjectSectionHeading>Two ways to scan records</ProjectSectionHeading>
+0048:         <ProjectSectionText>
+0049:           Angular Material powers the responsive controls and table, with JSON Server providing a lightweight local API for contact CRUD operations.
+0050:         </ProjectSectionText>
+0051:         <ProjectImage
+0052:           srcSet={`${tableView} 1600w`}
+0053:           placeholder={tableView}
+0054:           width={1600}
+0055:           height={1000}
+0056:           alt="Contact Management App table view with fictional sample contacts"
+0057:         />
+0058:       </ProjectSectionContent>
+0059:     </ProjectSection>
+0060:   </ProjectContainer>
+0061: );
+
+------------------------------------------------------------
+FILE 06: app\routes\projects.sweldo\sweldo.jsx
+------------------------------------------------------------
+0001: /* eslint-disable react-hooks/exhaustive-deps */
+0002: /* eslint-disable react/no-unescaped-entities */
+0003: import sweldoHome from '~/assets/sweldo-nextron.png';
+0004: import { Footer } from '~/components/footer';
+0005: import { Image } from '~/components/image';
+0006: import { Icon } from '~/components/icon'; 
+0007: import wl20 from '~/assets/wl-20.jpg';	
+0008: import editAttendance from '~/assets/edit-attendance.png';
+0009: import settings from '~/assets/settings-sweldo.png';
+0010: import summaryPayroll from '~/assets/summary-payroll.png';
+0011: import { SegmentedControl, SegmentedControlOption } from '~/components/segmented-control';
+0012: import { ThemeProvider, useTheme } from '~/components/theme-provider';
+0013: 
+0014: import {
+0015:   ProjectBackground,
+0016:   ProjectContainer,
+0017:   ProjectHeader,
+0018:   ProjectImage,
+0019:   ProjectSection,
+0020:   ProjectSectionColumns,
+0021:   ProjectSectionContent,
+0022:   ProjectSectionHeading,
+0023:   ProjectSectionText,
+0024:   ProjectImageColumns,
+0025:   ProjectTextRow,
+0026: } from '~/layouts/project';
+0027: import { Fragment, useRef, useState, useEffect } from 'react';
+0028: import { media } from '~/utils/style';
+0029: import { baseMeta } from '~/utils/meta';
+0030: import styles from './sweldo.module.css';
+0031: 
+0032: const title = 'Sweldo Salary System (Windows and MacOS)';
+0033: const description =
+0034:   'We use the ZKTeco biometric scanner to capture attendance. This app allows the upload of time sheet data and has a dashboard to track employee performance. This offers similar features to the previous version but with [CUT]
+0035: const roles = ['CSV', 'Nextron', 'React', 'Electron'];
+0036: 
+0037: export const meta = () => {
+0038:   return baseMeta({ title, description, prefix: 'Projects' });
+0039: };
+0040: 
+0041: export const Sweldo = () => {
+0042:   const { theme } = useTheme();
+0043:   const isDark = theme === 'dark';
+0044:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0045: 
+0046:   // Create refs for each section
+0047:   const headerSection = useRef(); // Header section
+0048:   const introSection = useRef(); // Introduction section
+0049:   const problemSection = useRef(); // Problem statement section
+0050:   const pdfSection = useRef(); // PDF download section
+0051:   const attendanceSection = useRef(); // Attendance data section
+0052:   const payrollSummarySection = useRef(); // Payroll summary section
+0053: 
+0054:   const sections = [
+0055:     headerSection,
+0056:     introSection,
+0057:     problemSection,
+0058:     pdfSection,
+0059:     attendanceSection,
+0060:     payrollSummarySection,
+0061:   ];
+0062: 
+0063:   useEffect(() => {
+0064:     // Initialize sections observer only when refs are ready
+0065:     if (!sections.every(section => section.current)) return;
+0066: 
+0067:     const sectionObserver = new IntersectionObserver(
+0068:       (entries) => {
+0069:         entries.forEach(entry => {
+0070:           if (entry.isIntersecting) {
+0071:             const section = entry.target;
+0072:             const sectionIndex = sections.findIndex(s => s.current === section);
+0073: 
+0074:             if (sectionIndex !== -1) {
+0075:               setCurrentSectionIndex(sectionIndex);
+0076:             }
+0077:           }
+0078:         });
+0079:       },
+0080:       { 
+0081:         rootMargin: '-20% 0px -20% 0px',
+0082:         threshold: [0, 0.25, 0.5, 0.75, 1] 
+0083:       }
+0084:     );
+0085: 
+0086:     sections.forEach(section => {
+0087:       if (section.current) {
+0088:         sectionObserver.observe(section.current);
+0089:       }
+0090:     });
+0091: 
+0092:     return () => sectionObserver.disconnect();
+0093:   }, [sections]);
+0094: 
+0095:   useEffect(() => {
+0096:     const handleSectionNav = (event) => {
+0097:       const direction = event.detail;
+0098:       const newIndex = direction === 'up' ? currentSectionIndex - 1 : currentSectionIndex + 1;
+0099:       
+0100:       if (newIndex >= 0 && newIndex < sections.length) {
+0101:         setCurrentSectionIndex(newIndex);
+0102:         sections[newIndex].current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+0103:       }
+0104:     };
+0105: 
+0106:     window.addEventListener('navigate-section', handleSectionNav);
+0107:     return () => window.removeEventListener('navigate-section', handleSectionNav);
+0108:   }, [currentSectionIndex, sections]);
+0109: 
+0110: 
+0111: 
+0112: 
+0113:   return (
+0114:     <Fragment>
+0115:       <ProjectContainer className={styles.slice}>
+0116:         <ProjectBackground
+0117:           src={sweldoHome}
+0118:           srcSet={`${sweldoHome} 1280w, ${sweldoHome} 2560w`}
+0119:           width={1280}
+0120:           height={800}
+0121:           placeholder={sweldoHome}
+0122:           opacity={0.8}
+0123:         />
+0124:         <ProjectHeader
+0125:           title={title}
+0126:           description={description}
+0127:           url="https://github.com/julesmeister/sweldo"
+0128:           linkLabel="View on Github"
+0129:           roles={roles}
+0130:           ref={headerSection}
+0131:         />
+0132:         <ProjectSection padding="top" ref={attendanceSection}>
+0133:           <ProjectSectionContent className={styles.grid}>
+0134:             <div className={styles.gridImage}>
+0135:               <div className={styles.gridBackground}>
+0136:                 <Image
+0137:                   srcSet={`${wl20} 440w, ${wl20} 880w`}
+0138:                   width={440}
+0139:                   height={790}
+0140:                   placeholder={wl20}
+0141:                   alt=""
+0142:                   role="presentation"
+0143:                   sizes={`(max-width: ${media.mobile}px) 312px, (max-width: ${media.tablet}px) 408px, 514px`}
+0144:                 />
+0145:               </div>
+0146:             </div>
+0147:             <div className={styles.gridText}>
+0148:               <ProjectSectionHeading>ZKTeco Biometric Scanner</ProjectSectionHeading>
+0149:               <ProjectSectionText>
+0150:                 Not all attendance data from the biometric scanner is reliable. It's possible that some data is missing or incorrect or the employee forgot to clock in or out.
+0151: 
+0152:                 <br></br>
+0153:                 <br></br>
+0154:                 This scanner exports the data in an xls file. I have a script that parses everything and organizes all the data into CSV files. My app aims to make it easier to visualize the data and make it more user-fr [CUT]
+0155:               </ProjectSectionText>
+0156:             </div>
+0157:           </ProjectSectionContent>
+0158:         </ProjectSection>
+0159:         <ProjectSection padding="top" ref={introSection}>
+0160:           <ProjectSectionContent>
+0161:           <ProjectImage
+0162:               className={styles.themeImage}
+0163:               key={theme}
+0164:               srcSet={
+0165:                 isDark
+0166:                   ? `${editAttendance} 1280w, ${editAttendance} 2560w`
+0167:                   : `${editAttendance} 1280w, ${editAttendance} 2560w`
+0168:               }
+0169:               width={1280}
+0170:               height={800}
+0171:               placeholder={
+0172:                 isDark
+0173:                   ? sweldoHome
+0174:                   : sweldoHome
+0175:               }
+0176:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0177:               alt="Sweldo Time Sheet"
+0178:             />
+0179:             <div className={styles.captionWrapper}>
+0180:               <span className={styles.captionContent}>
+0181:                 <Icon icon="link" className={styles.captionIcon} />
+0182:                 <span className={styles.imageCaption}>
+0183:                   "Time Sheet shows the time in and out of each employee. With this, their summary can be easily calculated. As you can see, the data is editable. Absences do not include weekends and holidays."
+0184:                 </span>
+0185:               </span>
+0186:             </div>
+0187:           </ProjectSectionContent>
+0188:         </ProjectSection>
+0189:     
+0190:         <ProjectSection ref={problemSection}>
+0191:           <ProjectTextRow>
+0192:             <ProjectSectionHeading>The problem</ProjectSectionHeading>
+0193:             <ProjectSectionText>
+0194:               I am not aware of any post-processing system that can handle the data from the biometric scanner apart from the xls file. It is not user-friendly and it is not easy to understand. Hence, I decided to create [CUT]
+0195:               <br></br>
+0196:               <br></br>
+0197:               The xls file alone do not have computations for the pay of each employee. It only has the data that is needed to be computed. It also does not account for the holiday of that day, leave of absence of the em [CUT]
+0198:             </ProjectSectionText>
+0199:           </ProjectTextRow>
+0200:         </ProjectSection>
+0201: 
+0202:         <ProjectSection padding="top" ref={pdfSection}>
+0203:           <ProjectSectionContent>
+0204:           <ProjectImage
+0205:               className={styles.themeImage}
+0206:               key={theme}
+0207:               srcSet={
+0208:                 isDark
+0209:                   ? `${settings} 1280w, ${settings} 2560w`
+0210:                   : `${settings} 1280w, ${settings} 2560w`
+0211:               }
+0212:               width={1280}
+0213:               height={800}
+0214:               placeholder={
+0215:                 isDark
+0216:                   ? settings
+0217:                   : settings
+0218:               }
+0219:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0220:               alt="Sweldo Time Sheet"
+0221:             />
+0222:             <div className={styles.captionWrapper}>
+0223:               <span className={styles.captionContent}>
+0224:                 <Icon icon="link" className={styles.captionIcon} />
+0225:                 <span className={styles.imageCaption}>
+0226:                   "This is the settings page. It allows the user to configure the app to their liking. It also allows the user to make schedules for each employee type like in the image above. It also allows the HR to mo [CUT]
+0227:                 </span>
+0228:               </span>
+0229:             </div>
+0230:           </ProjectSectionContent>
+0231:         </ProjectSection>
+0232:        <ProjectSection padding="top" ref={payrollSummarySection}>
+0233:           <ProjectSectionContent>
+0234:           <ProjectImage
+0235:               className={styles.themeImage}
+0236:               key={theme}
+0237:               srcSet={
+0238:                 isDark
+0239:                   ? `${summaryPayroll} 1280w, ${summaryPayroll} 2560w`
+0240:                   : `${summaryPayroll} 1280w, ${summaryPayroll} 2560w`
+0241:               }
+0242:               width={1280}
+0243:               height={800}
+0244:               placeholder={
+0245:                 isDark
+0246:                   ? summaryPayroll
+0247:                   : summaryPayroll
+0248:               }
+0249:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0250:               alt="Sweldo Time Sheet"
+0251:             />
+0252:             <div className={styles.captionWrapper}>
+0253:               <span className={styles.captionContent}>
+0254:                 <Icon icon="link" className={styles.captionIcon} />
+0255:                 <span className={styles.imageCaption}>
+0256:                   "This is the summary payroll page. It shows the total pay of each employee. It also shows the total deductions and the net pay of each employee."
+0257:                 </span>
+0258:               </span>
+0259:             </div>
+0260:           </ProjectSectionContent>
+0261:         </ProjectSection>
+0262:       </ProjectContainer>
+0263:       <Footer />
+0264:     </Fragment>
+0265:   );
+0266: };
+0267: 
+
+------------------------------------------------------------
+FILE 07: app\routes\projects.sweldo-old\sweldo.jsx
+------------------------------------------------------------
+0001: /* eslint-disable no-unused-vars */
+0002: /* eslint-disable react/no-unescaped-entities */
+0003: import sweldoHomeLarge from '~/assets/Sweldo-Home-Cut.png';
+0004: import sweldoHomePlaceholder from '~/assets/Sweldo-Home-Cut.png';
+0005: import sweldoHome from '~/assets/Sweldo-Home-Cut.png';
+0006: import sweldoPDFLarge from '~/assets/PDF-Sweldo.png';
+0007: import sweldoPDFPlaceholder from '~/assets/PDF-Sweldo.png';
+0008: import sweldoPDF from '~/assets/PDF-Sweldo.png';
+0009: import attendanceEditor from '~/assets/attendance-editor.png';
+0010: import { Footer } from '~/components/footer';
+0011: import { Image } from '~/components/image';
+0012: import { Icon } from '~/components/icon'; 
+0013: import { SegmentedControl, SegmentedControlOption } from '~/components/segmented-control';
+0014: import { ThemeProvider, useTheme } from '~/components/theme-provider';
+0015: 
+0016: import {
+0017:   ProjectBackground,
+0018:   ProjectContainer,
+0019:   ProjectHeader,
+0020:   ProjectImage,
+0021:   ProjectSection,
+0022:   ProjectSectionColumns,
+0023:   ProjectSectionContent,
+0024:   ProjectSectionHeading,
+0025:   ProjectSectionText,
+0026:   ProjectImageColumns,
+0027:   ProjectTextRow,
+0028: } from '~/layouts/project';
+0029: import { Fragment, useRef, useState, useEffect } from 'react';
+0030: import { media } from '~/utils/style';
+0031: import { baseMeta } from '~/utils/meta';
+0032: import styles from './sweldo.module.css';
+0033: 
+0034: const title = 'Sweldo Salary System';
+0035: const description =
+0036:   'We use the ZKTeco biometric scanner to capture attendance. This app allows the upload of time sheet data and has a dashboard to track employee performance.';
+0037: const roles = ['Supabase', 'Flutterflow', 'Firebase', 'No-Code'];
+0038: 
+0039: export const meta = () => {
+0040:   return baseMeta({ title, description, prefix: 'Projects' });
+0041: };
+0042: 
+0043: export const Sweldo = () => {
+0044:   const { theme, toggleTheme } = useTheme();
+0045:   const isDark = theme === 'dark';
+0046:   const themes = ['dark', 'light'];
+0047:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0048: 
+0049:   // Create refs for each section
+0050:   const headerSection = useRef();
+0051:   const introSection = useRef();
+0052:   const problemSection = useRef();
+0053:   const pdfSection = useRef();
+0054:   const attendanceSection = useRef();
+0055: 
+0056:   const sections = [
+0057:     headerSection,
+0058:     introSection,
+0059:     problemSection,
+0060:     pdfSection,
+0061:     attendanceSection,
+0062:   ];
+0063: 
+0064:   useEffect(() => {
+0065:     // Initialize sections observer only when refs are ready
+0066:     if (!sections.every(section => section.current)) return;
+0067: 
+0068:     const sectionObserver = new IntersectionObserver(
+0069:       (entries) => {
+0070:         entries.forEach(entry => {
+0071:           if (entry.isIntersecting) {
+0072:             const section = entry.target;
+0073:             const sectionIndex = sections.findIndex(s => s.current === section);
+0074: 
+0075:             if (sectionIndex !== -1) {
+0076:               setCurrentSectionIndex(sectionIndex);
+0077:             }
+0078:           }
+0079:         });
+0080:       },
+0081:       { 
+0082:         rootMargin: '-20% 0px -20% 0px',
+0083:         threshold: [0, 0.25, 0.5, 0.75, 1] 
+0084:       }
+0085:     );
+0086: 
+0087:     sections.forEach(section => {
+0088:       if (section.current) {
+0089:         sectionObserver.observe(section.current);
+0090:       }
+0091:     });
+0092: 
+0093:     return () => sectionObserver.disconnect();
+0094:   }, [sections]);
+0095: 
+0096:   useEffect(() => {
+0097:     const handleSectionNav = (event) => {
+0098:       const direction = event.detail;
+0099:       const newIndex = direction === 'up' ? currentSectionIndex - 1 : currentSectionIndex + 1;
+0100:       
+0101:       if (newIndex >= 0 && newIndex < sections.length) {
+0102:         setCurrentSectionIndex(newIndex);
+0103:         sections[newIndex].current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+0104:       }
+0105:     };
+0106: 
+0107:     window.addEventListener('navigate-section', handleSectionNav);
+0108:     return () => window.removeEventListener('navigate-section', handleSectionNav);
+0109:   }, [currentSectionIndex, sections]);
+0110: 
+0111: 
+0112: 
+0113: 
+0114:   return (
+0115:     <Fragment>
+0116:       <ProjectContainer className={styles.slice}>
+0117:         <ProjectBackground
+0118:           src={sweldoHomeLarge}
+0119:           srcSet={`${sweldoHomeLarge} 1280w, ${sweldoHomeLarge} 2560w`}
+0120:           width={1280}
+0121:           height={800}
+0122:           placeholder={sweldoHomeLarge}
+0123:           opacity={0.8}
+0124:         />
+0125:         <ProjectHeader
+0126:           title={title}
+0127:           description={description}
+0128:           roles={roles}
+0129:           ref={headerSection}
+0130:         />
+0131:         <ProjectSection padding="top" ref={introSection}>
+0132:           <ProjectSectionContent>
+0133:           <ProjectImage
+0134:               className={styles.themeImage}
+0135:               key={theme}
+0136:               srcSet={
+0137:                 isDark
+0138:                   ? `${sweldoHomeLarge} 1280w, ${sweldoHomeLarge} 2560w`
+0139:                   : `${sweldoHomeLarge} 1280w, ${sweldoHomeLarge} 2560w`
+0140:               }
+0141:               width={1280}
+0142:               height={800}
+0143:               placeholder={
+0144:                 isDark
+0145:                   ? sweldoHomePlaceholder
+0146:                   : sweldoHomePlaceholder
+0147:               }
+0148:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0149:               alt="Sweldo Time Sheet"
+0150:             />
+0151:             <div className={styles.captionWrapper}>
+0152:               <span className={styles.captionContent}>
+0153:                 <Icon icon="link" className={styles.captionIcon} />
+0154:                 <span className={styles.imageCaption}>
+0155:                   "Time Sheet shows the time in and out of each employee. With this, their summary can be easily calculated. Don't worry, none of the data on the sidebar is real. It's just a mockup to show the flow of th [CUT]
+0156:                 </span>
+0157:               </span>
+0158:             </div>
+0159:           </ProjectSectionContent>
+0160:         </ProjectSection>
+0161:     
+0162:         <ProjectSection ref={problemSection}>
+0163:           <ProjectTextRow>
+0164:             <ProjectSectionHeading>The problem</ProjectSectionHeading>
+0165:             <ProjectSectionText>
+0166:               This is very intensive with database queries, so I opted to split my usage into two databases. Firestore and Supabase. It is a pain to work with two databases but it's the only way to go given the constrain [CUT]
+0167:               <br></br>
+0168:               <br></br>
+0169:               I'm afraid I can't share the link to the actual app because the information is sensitive. I don't want other people to alter the data especially for this project.
+0170:             </ProjectSectionText>
+0171:           </ProjectTextRow>
+0172:         </ProjectSection>
+0173: 
+0174:         <ProjectSection padding="top" ref={pdfSection}>
+0175:           <ProjectSectionContent>
+0176:           <ProjectImage
+0177:               className={styles.themeImage}
+0178:               key={theme}
+0179:               srcSet={
+0180:                 isDark
+0181:                   ? `${sweldoPDFPlaceholder} 1280w, ${sweldoPDFLarge} 2560w`
+0182:                   : `${sweldoPDFPlaceholder} 1280w, ${sweldoPDFLarge} 2560w`
+0183:               }
+0184:               width={1280}
+0185:               height={800}
+0186:               placeholder={
+0187:                 isDark
+0188:                   ? sweldoPDFPlaceholder
+0189:                   : sweldoPDFPlaceholder
+0190:               }
+0191:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0192:               alt="Sweldo Time Sheet"
+0193:             />
+0194:             <div className={styles.captionWrapper}>
+0195:               <span className={styles.captionContent}>
+0196:                 <Icon icon="link" className={styles.captionIcon} />
+0197:                 <span className={styles.imageCaption}>
+0198:                   "Once the pay slips are generated for each employee, it can be downloaded as a PDF."
+0199:                 </span>
+0200:               </span>
+0201:             </div>
+0202:           </ProjectSectionContent>
+0203:         </ProjectSection>
+0204:         <ProjectSection padding="top" ref={attendanceSection}>
+0205:           <ProjectSectionContent className={styles.grid}>
+0206:             <div className={styles.gridImage}>
+0207:               <div className={styles.gridBackground}>
+0208:                 <Image
+0209:                   srcSet={`${attendanceEditor} 440w, ${attendanceEditor} 880w`}
+0210:                   width={440}
+0211:                   height={790}
+0212:                   placeholder={attendanceEditor}
+0213:                   alt=""
+0214:                   role="presentation"
+0215:                   sizes={`(max-width: ${media.mobile}px) 312px, (max-width: ${media.tablet}px) 408px, 514px`}
+0216:                 />
+0217:               </div>
+0218:             </div>
+0219:             <div className={styles.gridText}>
+0220:               <ProjectSectionHeading>Attendance Editor</ProjectSectionHeading>
+0221:               <ProjectSectionText>
+0222:                 Not all attendance data from the biometric scanner is reliable. It's possible that some data is missing or incorrect or the employee forgot to clock in or out. This allows HR to correct the data.
+0223: 
+0224:                 <br></br>
+0225:                 <br></br>
+0226:                 This also takes into account the holiday of that day, leave of absence of the employee and other calculations needed to calculate the employee's pay of that particular day
+0227:               </ProjectSectionText>
+0228:             </div>
+0229:           </ProjectSectionContent>
+0230:         </ProjectSection>
+0231:       </ProjectContainer>
+0232:       <Footer />
+0233:     </Fragment>
+0234:   );
+0235: };
+0236: 
+
+------------------------------------------------------------
+FILE 08: app\routes\projects.testmanship\testmanship.jsx
+------------------------------------------------------------
+0001: /* eslint-disable react/no-unescaped-entities */
+0002: import backgroundSprLarge from '~/assets/spr-background-large.jpg';
+0003: import backgroundSprPlaceholder from '~/assets/spr-background-placeholder.jpg';
+0004: import backgroundSpr from '~/assets/spr-background.jpg';
+0005: import testChallengeDarkLarge from '~/assets/Test-Dark.jpg';
+0006: import testChallengeDarkPlaceholder from '~/assets/Test-Dark.jpg';
+0007: import testChallengeDark from '~/assets/Test-Dark.jpg';
+0008: import testChallengeLightLarge from '~/assets/Test.jpg';
+0009: import testChallengeLightPlaceholder from '~/assets/Test.jpg';
+0010: import testChallengeLight from '~/assets/Test.jpg';
+0011: import challengeGeneratorDarkLarge from '~/assets/Challenge-Generator-Dark.png';
+0012: import challengeGeneratorDarkPlaceholder from '~/assets/Challenge-Generator-Dark.png';
+0013: import challengeGeneratorDark from '~/assets/Challenge-Generator-Dark.png';
+0014: import challengeGeneratorLightLarge from '~/assets/Challenge-Generator.png';
+0015: import challengeGeneratorLightPlaceholder from '~/assets/Challenge-Generator.png';
+0016: import challengeGeneratorLight from '~/assets/Challenge-Generator.png';
+0017: import writingComparisonDarkLarge from '~/assets/Writing-Comparison-Dark.png';
+0018: import writingComparisonDarkPlaceholder from '~/assets/Writing-Comparison-Dark.png';
+0019: import writingComparisonDark from '~/assets/Writing-Comparison-Dark.png';
+0020: import writingComparisonLightLarge from '~/assets/Writing-Comparison.png';
+0021: import writingComparisonLightPlaceholder from '~/assets/Writing-Comparison.png';
+0022: import writingComparisonLight from '~/assets/Writing-Comparison.png';
+0023: import testmanshipScreenShotDarkLarge from '~/assets/Testmanship-Dark-Large.jpg';
+0024: import testmanshipScreenShotDarkPlaceholder from '~/assets/Testmanship-Dark-Large.jpg';
+0025: import testmanshipScreenShotDark from '~/assets/Testmanship-Dark.jpg';
+0026: import testmanshipScreenShotLightLarge from '~/assets/Testmanship-Light-Large.jpg';
+0027: import testmanshipScreenShotLightPlaceholder from '~/assets/Testmanship-Light-Large.jpg';
+0028: import testmanshipScreenShotLight from '~/assets/Testmanship-Light.jpg';
+0029: import testExercisesDarkLarge from '~/assets/test-exercises-dark.png';
+0030: import testExercisesDarkPlaceholder from '~/assets/test-exercises-dark.png';
+0031: import testExercisesDark from '~/assets/test-exercises-dark.png';
+0032: import testExercisesLightLarge from '~/assets/test-exercises.png';
+0033: import testExercisesLightPlaceholder from '~/assets/test-exercises.png';
+0034: import testExercisesLight from '~/assets/test-exercises.png';
+0035: 
+0036: import { Footer } from '~/components/footer';
+0037: import { Image } from '~/components/image';
+0038: import { Link } from '~/components/link';
+0039: import { SegmentedControl, SegmentedControlOption } from '~/components/segmented-control';
+0040: import { ThemeProvider, useTheme } from '~/components/theme-provider';
+0041: import {
+0042:   ProjectBackground,
+0043:   ProjectContainer,
+0044:   ProjectHeader,
+0045:   ProjectImage,
+0046:   ProjectSection,
+0047:   ProjectSectionColumns,
+0048:   ProjectSectionContent,
+0049:   ProjectSectionHeading,
+0050:   ProjectSectionText,
+0051:   ProjectTextRow,
+0052: } from '~/layouts/project';
+0053: import { List, ListItem } from '~/components/list';
+0054: import { baseMeta } from '~/utils/meta';
+0055: import { media } from '~/utils/style';
+0056: import styles from './testmanship.module.css';
+0057: import { useState, useEffect, useRef } from 'react';
+0058: import { Icon } from '~/components/icon';
+0059: 
+0060: const title = 'Testmanship';
+0061: const description =
+0062:   'I initially thought of this project as a future SaaS, because I saw a demand when I was studying german language and I thought there was a need for a tool that would help people track their progress in writing and spe [CUT]
+0063: const roles = [
+0064:   'Supabase',
+0065:   'Next.js',
+0066:   'React',
+0067:   'shadcn/ui',
+0068:   'Tailwind',
+0069:   'Openrouter AI',
+0070:   'Vercel',
+0071: ];
+0072: 
+0073: export const meta = () => {
+0074:   return baseMeta({ title, description, prefix: 'Projects' });
+0075: };
+0076: 
+0077: export const Testmanship = () => {
+0078:   const { theme, toggleTheme } = useTheme();
+0079:   const isDark = theme === 'dark';
+0080:   const themes = ['dark', 'light'];
+0081:   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
+0082: 
+0083:   // Create refs for each section
+0084:   const headerSection = useRef();
+0085:   const introSection = useRef();
+0086:   const problemSection = useRef();
+0087:   const testSection = useRef();
+0088:   const challengeSection = useRef();
+0089:   const comparisonSection = useRef();
+0090:   const exercisesSection = useRef();
+0091: 
+0092:   const sections = [
+0093:     headerSection,
+0094:     introSection,
+0095:     problemSection,
+0096:     testSection,
+0097:     challengeSection,
+0098:     comparisonSection,
+0099:     exercisesSection,
+0100:   ];
+0101: 
+0102:   useEffect(() => {
+0103:     // Initialize sections observer only when refs are ready
+0104:     if (!sections.every(section => section.current)) return;
+0105: 
+0106:     const sectionObserver = new IntersectionObserver(
+0107:       (entries) => {
+0108:         entries.forEach(entry => {
+0109:           if (entry.isIntersecting) {
+0110:             const section = entry.target;
+0111:             const sectionIndex = sections.findIndex(s => s.current === section);
+0112: 
+0113:             if (sectionIndex !== -1) {
+0114:               setCurrentSectionIndex(sectionIndex);
+0115:             }
+0116:           }
+0117:         });
+0118:       },
+0119:       { 
+0120:         rootMargin: '-20% 0px -20% 0px',
+0121:         threshold: [0, 0.25, 0.5, 0.75, 1] 
+0122:       }
+0123:     );
+0124: 
+0125:     sections.forEach(section => {
+0126:       if (section.current) {
+0127:         sectionObserver.observe(section.current);
+0128:       }
+0129:     });
+0130: 
+0131:     return () => sectionObserver.disconnect();
+0132:   }, [sections]);
+0133: 
+0134:   useEffect(() => {
+0135:     const handleSectionNav = (event) => {
+0136:       const direction = event.detail;
+0137:       const newIndex = direction === 'up' ? currentSectionIndex - 1 : currentSectionIndex + 1;
+0138:       
+0139:       if (newIndex >= 0 && newIndex < sections.length) {
+0140:         setCurrentSectionIndex(newIndex);
+0141:         sections[newIndex].current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+0142:       }
+0143:     };
+0144: 
+0145:     window.addEventListener('navigate-section', handleSectionNav);
+0146:     return () => window.removeEventListener('navigate-section', handleSectionNav);
+0147:   }, [currentSectionIndex, sections]);
+0148: 
+0149:   const handleThemeChange = index => {
+0150:     toggleTheme(themes[index]);
+0151:   };
+0152: 
+0153:   return (
+0154:     <>
+0155:       <ProjectContainer>
+0156:         <ProjectBackground
+0157:           opacity={isDark ? 0.5 : 0.8}
+0158:           src={backgroundSpr}
+0159:           srcSet={`${backgroundSpr} 1080w, ${backgroundSprLarge} 2160w`}
+0160:           placeholder={backgroundSprPlaceholder}
+0161:         />
+0162:         <ProjectHeader
+0163:           title={title}
+0164:           description={description}
+0165:           url="https://testmanship.vercel.app/"
+0166:           linkLabel="View website"
+0167:           secondaryUrl="https://github.com/julesmeister/testmanship"
+0168:           secondaryLinkLabel="View on Github"
+0169:           roles={roles}
+0170:           ref={headerSection}
+0171:         />
+0172:         <ProjectSection padding="top" ref={introSection}>
+0173:           <ProjectSectionContent>
+0174:             <ProjectImage
+0175:               className={styles.themeImage}
+0176:               key={theme}
+0177:               srcSet={
+0178:                 isDark
+0179:                   ? `${testmanshipScreenShotDark} 1280w, ${testmanshipScreenShotDarkLarge} 2560w`
+0180:                   : `${testmanshipScreenShotLight} 1280w, ${testmanshipScreenShotLightLarge} 2560w`
+0181:               }
+0182:               width={1280}
+0183:               height={800}
+0184:               placeholder={
+0185:                 isDark
+0186:                   ? testmanshipScreenShotDarkPlaceholder
+0187:                   : testmanshipScreenShotLightPlaceholder
+0188:               }
+0189:               sizes={`(max-width: ${media.mobile}px) 100vw, (max-width: ${media.tablet}px) 800px, 1000px`}
+0190:               alt="Testmanship dashboard showing a student's progress"
+0191:             />
+0192:             <div className={styles.captionWrapper} data-align="left">
+0193:               <span className={styles.captionContent}>
+0194:                 <Icon icon="link" className={styles.captionIcon} data-spacing="wide" />
+0195:                 <span className={styles.imageCaption}>
+0196:                   "Upon completing challenges, users are presented with an exercise on their dashboard tailored to their identified weak points, facilitating targeted learning and improvement."
+0197:               </span>
+0198:               </span>
+0199:             </div>
+0200:           </ProjectSectionContent>
+0201:         </ProjectSection>
+0202:         <ProjectSection ref={problemSection}>
+0203:           <ProjectTextRow>
+0204:             <ProjectSectionHeading>The problem</ProjectSectionHeading>
+0205:             <ProjectSectionText>
+0206:               While leveraging Openrouter's AI capabilities, I encountered some limitations. The chosen cost-effective models sometimes generate responses that deviate from the original prompt, which could lead to user c [CUT]
+0207:             </ProjectSectionText>
+0208:           </ProjectTextRow>
+0209:         </ProjectSection>
+0210:         <ProjectSection light={isDark} ref={testSection}>
+0211:           <ProjectSectionContent>
+0212:             <Image
+0213:               className={styles.themeImage}
+0214:               key={theme}
+0215:               srcSet={
+0216:                 isDark
+0217:                   ? `${testChallengeDark} 1024w, ${testChallengeDarkLarge} 2048w`
+0218:                   : `${testChallengeLight} 1024w, ${testChallengeLightLarge} 2048w`
+0219:               }
+0220:               width={1024}
+0221:               height={800}
+0222:               placeholder={
+0223:                 isDark
+0224:                   ? testChallengeDarkPlaceholder
+0225:                   : testChallengeLightPlaceholder
+0226:               }
+0227:               alt={`Taking a practice test in Testmanship`}
+0228:               sizes="100vw"
+0229:             />
+0230:             <ProjectTextRow>
+0231:               <SegmentedControl
+0232:                 currentIndex={themes.indexOf(theme)}
+0233:                 onChange={handleThemeChange}
+0234:               >
+0235:                 <SegmentedControlOption>Dark theme</SegmentedControlOption>
+0236:                 <SegmentedControlOption>Light theme</SegmentedControlOption>
+0237:               </SegmentedControl>
+0238:             </ProjectTextRow>
+0239:             <ProjectTextRow>
+0240:               <ProjectSectionHeading>Taking A Test</ProjectSectionHeading>
+0241:               <ProjectSectionText>
+0242:                 There are two types of taking a test: 
+0243:                 <List>
+0244:                   <ListItem>
+0245:                   Practice mode allows the user to use AI as a guide to help them know if there's anything they need to improve on their writing. It also gives them suggestions on what to write next if they've been idle  [CUT]
+0246:                   </ListItem>
+0247:                   <ListItem>
+0248:                   Exam mode only allows the user to take a test without AI assistance and see their evaluation when time is up or when they complete the word count threshold.
+0249:                   </ListItem>
+0250:                   </List> 
+0251:               </ProjectSectionText>
+0252:             </ProjectTextRow>
+0253:           </ProjectSectionContent>
+0254:         </ProjectSection>
+0255:         <ProjectSection ref={challengeSection}>
+0256:           <ProjectSectionContent>
+0257:             <Image
+0258:               key={theme}
+0259:               className={styles.themeImage}
+0260:               srcSet={
+0261:                 isDark
+0262:                   ? `${challengeGeneratorDark} 1280w, ${challengeGeneratorDarkLarge} 2560w`
+0263:                   : `${challengeGeneratorLight} 1280w, ${challengeGeneratorLightLarge} 2560w`
+0264:               }
+0265:               width={1280}
+0266:               height={800}
+0267:               placeholder={
+0268:                 isDark
+0269:                   ? challengeGeneratorDarkPlaceholder
+0270:                   : challengeGeneratorLightPlaceholder
+0271:               }
+0272:               alt={`The challenge generator is utilized to create practice tests when the user doesn't see a specific challenge they prefer to write about in the challenge selection area. Users can either manually create [CUT]
+0273:               sizes="100vw"
+0274:             />
+0275:             <ProjectTextRow>
+0276:               <ProjectSectionHeading>Challenge Generator</ProjectSectionHeading>
+0277:               <ProjectSectionText>
+0278:               The challenge generator is utilized to create practice tests when the user doesn't see a specific challenge they prefer to write about in the challenge selection area. Users can either manually create a cha [CUT]
+0279:               </ProjectSectionText>
+0280:             </ProjectTextRow>
+0281:           </ProjectSectionContent>
+0282:         </ProjectSection>
+0283: 
+0284:         <ProjectSection ref={comparisonSection}>
+0285:           <ProjectSectionContent>
+0286:             <Image
+0287:               key={theme}
+0288:               className={styles.themeImage}
+0289:               srcSet={
+0290:                 isDark
+0291:                   ? `${writingComparisonDark} 1280w, ${writingComparisonDarkLarge} 2560w`
+0292:                   : `${writingComparisonLight} 1280w, ${writingComparisonLightLarge} 2560w`
+0293:               }
+0294:               width={1280}
+0295:               height={800}
+0296:               placeholder={
+0297:                 isDark
+0298:                   ? writingComparisonDarkPlaceholder
+0299:                   : writingComparisonLightPlaceholder
+0300:               }
+[TRUNCATED: 346 lines total]
+
+=== 7. BUILD ERROR CONTEXT (no build was run) ===
+Latest saved log: profile-android-20261130-165720.log
+[2mbuild/server/[22m[36massets/articles.pivoting-to-salesforce-NzHIWTv6.js                [39m[1m[2m    3.99 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/index-Chg8TJJ_.js                                          [39m[1m[2m   18.05 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/server-build-B_xGK6rt.js                                   [39m[1m[33m  577.02 kB[39m[22m
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-Bxtp9_E1.css[22m
+
+[32mΓ£ô built in 2.74s[39m
+
+=== 8. GIT STATUS --SHORT ===
+?? .tmp/inspection/07-tipid-team-diagram-diagnostic.txt
+?? app/assets/tipid/role.png

@@ -53,15 +53,29 @@ export const tipidProject = {
       items: [
         { id: "meal-ideas", featureNumber: 4, image: mealIdeas, title: "Cook From What You Have",
           description: "Recommendations use pantry quantity, compatible units, freshness and " +
-            "recorded prices, with an Almost There list for meals one or two items short.",
+            "recorded prices, with an Almost There list for meals one or two items short. " +
+            "Instead of browsing recipes without context, you start from the ingredients " +
+            "already at home. The Almost There list makes the missing items visible, so one " +
+            "small purchase can turn into a full meal. " +
+            "It links pantry tracking to the daily question of what to cook.",
           alt: "Tipid Meal ideas on a phone with Ask AI, Paste and New recipe actions" },
         { id: "meal-photos", featureNumber: 5, image: mealPhotos, title: "Meal Photos, Offline",
           description: "Long-press a meal to open its gallery. Add photos, paste an image, set a " +
-            "cover, caption and reorder. Photos stay on the device, even offline.",
+            "cover, caption and reorder. Photos stay on the device, even offline. " +
+            "One meal can hold several photos, so you can keep each attempt and choose the " +
+            "cover that represents it best. " +
+            "Photos are compressed JPEG files in app-private storage, with one Room row per " +
+            "photo. Cloud storage for meal photos is still planned, and the sync-state " +
+            "fields on each photo are already in place.",
           alt: "Tipid meal photo gallery on a phone with a cover photo" },
         { id: "switch-view", featureNumber: 6, image: switchView, title: "Switch Views Fast",
           description: "A bottom sheet lists the six Discover views, from Dashboard and Cook " +
-            "today to Meal ideas, Store prices and Next grocery, and marks the current one.",
+            "today to Meal ideas, Store prices and Next grocery, and marks the current one. " +
+            "It puts all six views in one sheet instead of scattering them across separate " +
+            "screens. Marking the current view keeps you oriented as you move between " +
+            "cooking, pricing and shopping. " +
+            "The sheet is built from the shared Tipid components, so it matches the other " +
+            "bottom sheets in the app.",
           alt: "Tipid Switch view sheet on a phone listing the Discover views" },
       ],
     },
