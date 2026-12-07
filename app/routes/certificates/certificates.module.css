@@ -410,3 +410,48 @@
   .certificateCard, .documentSheet, .certificateImage { animation: none; transition: none; }
   .certificateCard:hover { transform: none; }
 }
+
+/* Compact header v2: same design, smaller footprint (this page only) */
+.header.header { padding-top: clamp(56px, 8vh, 88px); padding-bottom: var(--spaceL); }
+.header :has(> h1) { padding: clamp(1rem, 2.2vw, 1.6rem) clamp(1rem, 2.6vw, 2rem); }
+.header p:has(+ h1) { margin-bottom: var(--spaceS); }
+.header h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: var(--spaceS); max-width: none; }
+.header h1 + p { font-size: var(--fontSizeBodyM); line-height: 1.55; padding-bottom: 0; margin-bottom: 0; max-width: 62ch; }
+.header :has(> a[aria-label="Back to projects"]) { min-height: 36px; }
+.section.section { animation-delay: 0.25s; }
+.firstSection > div { padding-top: calc(var(--spaceM) + 2.25rem); }
+.firstSection .certificatesGrid { margin-top: var(--spaceL); }
+
+/* Readable view chip */
+.certificateOverlay { background: rgb(10 14 10 / 55%); }
+.viewIcon { display: inline-flex; align-items: center; gap: 0.5em; padding: 8px 14px; border-radius: 999px;
+  background: rgb(255 255 255 / 94%); color: #182019; font-family: var(--monoFontStack);
+  font-size: var(--fontSizeBodyXS); letter-spacing: 0.04em; box-shadow: 0 6px 18px rgb(0 0 0 / 25%); }
+.viewIcon::before { content: "\2922"; font-size: 1.1em; }
+
+/* PDF link tiles */
+.certificateDocuments { list-style: none; padding-left: 0; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--spaceXS); }
+.certificateDocuments li { margin: 0; padding: 0; }
+.certificateDocuments li::marker { content: none; }
+.certificateDocuments a, .pdfLink { display: flex; align-items: center; gap: 0.6em; padding: 8px 12px;
+  border: 1px solid color-mix(in lab, var(--text) 16%, transparent); border-radius: 6px;
+  background: color-mix(in lab, var(--background) 70%, var(--backgroundLight)); color: var(--textTitle);
+  font-family: var(--monoFontStack); font-size: var(--fontSizeBodyXS); line-height: 1.3; text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; }
+.certificateDocuments a::before, .pdfLink::before { content: "PDF"; flex: none; padding: 2px 5px; border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); font-size: 0.68rem; letter-spacing: 0.06em; }
+.certificateDocuments a::after, .pdfLink::after { content: "\2197"; margin-left: auto; color: var(--textLight); transition: transform 0.2s ease, color 0.2s ease; }
+.certificateDocuments a:hover, .certificateDocuments a:focus-visible, .pdfLink:hover, .pdfLink:focus-visible {
+  border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--backgroundLight)); transform: translateX(2px); }
+.certificateDocuments a:hover::after, .pdfLink:hover::after { color: var(--accent); transform: translate(2px, -2px); }
+.pdfLink { align-self: stretch; margin-top: auto; }
+.certificateDescription + .pdfLink, .certificateDescription + .certificateDocuments { margin-top: var(--spaceM); }
+@media (max-width: 768px) {
+  .header.header { padding-top: 64px; padding-bottom: var(--spaceM); }
+  .header h1 { font-size: 1.8rem; }
+  .firstSection > div { padding-top: calc(var(--spaceM) + 2rem); }
+}
+@media (max-width: 480px) { .certificateDocuments { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .certificateDocuments a, .pdfLink, .certificateDocuments a::after, .pdfLink::after { transition: none; transform: none; }
+}

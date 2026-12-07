@@ -1,0 +1,1895 @@
+CERTIFICATES HEADER, VIEW BUTTON AND PDF LINKS DIAGNOSTIC (read-only)
+Generated: 2026-12-07 18:21:54
+
+=== 1. LOCAL STATE OF THE LAST CERTIFICATES CHANGE ===
+certificates.module.css has certRise: True
+certificates.jsx has documentPreviewSingle: True
+certificates.jsx passes className to ProjectHeader: True
+
+=== 2. WHERE THE HEADER AND SECTION LABELS COME FROM ===
+app\layouts\project\project.jsx:55: <b aria-hidden="true">&gt;_</b> PROJECT.SYSTEM
+app\layouts\project\project.jsx:59: CASE FILE / 2026
+app\layouts\project\project.jsx:71: PROJECT / CASE STUDY
+app\layouts\project\project.jsx:134: width: '100vh',
+app\layouts\project\project.jsx:221: className={styles.sectionIndex}
+app\layouts\project\project.module.css:62: min-height: 100vh;
+app\layouts\project\project.module.css:70: .sectionIndex {
+app\layouts\project\project.module.css:80: content: 'SECTION / ' counter(project-section, decimal-leading-zero);
+app\layouts\project\project.module.css:263: min-height: 44px;
+app\layouts\project\project.module.css:332: min-height: 44px;
+app\layouts\project\project.module.css:357: min-height: 0;
+app\layouts\project\project.module.css:547: min-height: 42px;
+app\components\project-template\project-sections.module.css:253: min-height: 360px;
+app\components\project-template\project-sections.module.css:349: min-height: 0;
+app\components\project-template\project-template.jsx:46: currentSectionIndex,
+app\components\project-template\project-template.jsx:91: children({ sectionRefs, visibleSections, currentSectionIndex })
+
+=== 3. FILE CONTENTS ===
+
+------------------------------------------------------------
+FILE 01: app\layouts\project\project.jsx
+------------------------------------------------------------
+0001: import { Button } from '~/components/button';
+0002: import { Heading } from '~/components/heading';
+0003: import { Image } from '~/components/image';
+0004: import { Icon } from '~/components/icon';
+0005: import { Section } from '~/components/section';
+0006: import { Text } from '~/components/text';
+0007: import { tokens } from '~/components/theme-provider/theme';
+0008: import { Transition } from '~/components/transition';
+0009: import { useParallax } from '~/hooks';
+0010: import { forwardRef, useRef, useState } from 'react';
+0011: import { classes, cssProps, msToNum, numToMs } from '~/utils/style';
+0012: import { TechIcon } from '~/components/tech-icon';
+0013: import styles from './project.module.css';
+0014: import { Modal } from '~/components/Modal/Modal';
+0015: import { Link as RouterLink } from '@remix-run/react';
+0016: 
+0017: const initDelay = 300;
+0018: 
+0019: export const ProjectHeader = forwardRef(
+0020:   (
+0021:     {
+0022:       title,
+0023:       description,
+0024:       linkLabel = 'Visit website',
+0025:       url,
+0026:       secondaryLinkLabel,
+0027:       secondaryUrl,
+0028:       pdfLinkLabel,
+0029:       pdfUrl,
+0030:       roles,
+0031:       className,
+0032:     },
+0033:     ref
+0034:   ) => {
+0035:     const [isModalOpen, setIsModalOpen] = useState(false);
+0036: 
+0037:     return (
+0038:       <Section
+0039:         className={classes(styles.header, className)}
+0040:         as="section"
+0041:         ref={ref}
+0042:       >
+0043:         <div className={styles.headerShell}>
+0044:           <div className={styles.systemLine}>
+0045:             <RouterLink
+0046:               className={styles.backLink}
+0047:               to="/#projects"
+0048:               aria-label="Back to projects"
+0049:             >
+0050:               <Icon icon="arrow-left-line" size={12} />
+0051:               <span>Projects</span>
+0052:             </RouterLink>
+0053: 
+0054:             <span className={styles.systemName}>
+0055:               <b aria-hidden="true">&gt;_</b> PROJECT.SYSTEM
+0056:             </span>
+0057: 
+0058:             <span className={styles.systemMeta}>
+0059:               CASE FILE / 2026
+0060:             </span>
+0061:           </div>
+0062: 
+0063:           <div
+0064:             className={styles.headerContent}
+0065:             style={cssProps({
+0066:               initDelay: numToMs(initDelay),
+0067:             })}
+0068:           >
+0069:             <div className={styles.details}>
+0070:               <p className={styles.headerEyebrow}>
+0071:                 PROJECT / CASE STUDY
+0072:               </p>
+0073: 
+0074:               <Heading
+0075:                 className={styles.title}
+0076:                 level={2}
+0077:                 as="h1"
+0078:               >
+0079:                 {title}
+0080:               </Heading>
+0081: 
+0082:               <Text
+0083:                 className={styles.description}
+0084:                 size="xl"
+0085:                 as="p"
+0086:               >
+0087:                 {description}
+0088:               </Text>
+0089: 
+0090:               <div className={styles.headerActions}>
+0091:                 {!!url && (
+0092:                   <Button
+0093:                     secondary
+0094:                     iconHoverShift
+0095:                     className={styles.linkButton}
+0096:                     icon="chevron-right"
+0097:                     href={url}
+0098:                   >
+0099:                     {linkLabel}
+0100:                   </Button>
+0101:                 )}
+0102: 
+0103:                 {!!secondaryUrl && (
+0104:                   <Button
+0105:                     secondary
+0106:                     iconHoverShift
+0107:                     className={styles.linkButton}
+0108:                     icon="chevron-right"
+0109:                     href={secondaryUrl}
+0110:                   >
+0111:                     {secondaryLinkLabel}
+0112:                   </Button>
+0113:                 )}
+0114: 
+0115:                 {!!pdfUrl && (
+0116:                   <>
+0117:                     <Button
+0118:                       secondary
+0119:                       iconHoverShift
+0120:                       className={styles.linkButton}
+0121:                       icon="chevron-right"
+0122:                       onClick={() => setIsModalOpen(true)}
+0123:                     >
+0124:                       {pdfLinkLabel}
+0125:                     </Button>
+0126: 
+0127:                     <Modal
+0128:                       isOpen={isModalOpen}
+0129:                       onClose={() => setIsModalOpen(false)}
+0130:                     >
+0131:                       <iframe
+0132:                         src={pdfUrl}
+0133:                         style={{
+0134:                           width: '100vh',
+0135:                           height: '80vh',
+0136:                           border: 'none',
+0137:                         }}
+0138:                         title="PDF"
+0139:                       />
+0140:                     </Modal>
+0141:                   </>
+0142:                 )}
+0143:               </div>
+0144:             </div>
+0145: 
+0146:             {!!roles?.length && (
+0147:               <aside
+0148:                 className={styles.metaPanel}
+0149:                 aria-label="Project technologies"
+0150:               >
+0151:                 <p className={styles.metaLabel}>
+0152:                   TECH STACK / INDEX
+0153:                 </p>
+0154: 
+0155:                 <ul className={styles.meta}>
+0156:                   {roles.map((role, index) => (
+0157:                     <li
+0158:                       className={styles.metaItem}
+0159:                       style={cssProps({
+0160:                         delay: numToMs(
+0161:                           initDelay +
+0162:                             300 +
+0163:                             index * 140
+0164:                         ),
+0165:                       })}
+0166:                       key={role}
+0167:                     >
+0168:                       <span className={styles.metaIndex}>
+0169:                         {String(index + 1).padStart(2, '0')}
+0170:                       </span>
+0171: 
+0172:                       <TechIcon name={role} className={styles.metaIcon} />
+0173: 
+0174:                       <Text secondary>
+0175:                         {role}
+0176:                       </Text>
+0177:                     </li>
+0178:                   ))}
+0179:                 </ul>
+0180:               </aside>
+0181:             )}
+0182:           </div>
+0183:         </div>
+0184:       </Section>
+0185:     );
+0186:   }
+0187: );
+0188: 
+0189: export const ProjectContainer = ({
+0190:   className,
+0191:   ...rest
+0192: }) => (
+0193:   <article
+0194:     className={classes(styles.project, className)}
+0195:     {...rest}
+0196:   />
+0197: );
+0198: 
+0199: export const ProjectSection = forwardRef(
+0200:   (
+0201:     {
+0202:       className,
+0203:       light,
+0204:       padding = 'both',
+0205:       fullHeight,
+0206:       backgroundOverlayOpacity = 0.9,
+0207:       backgroundElement,
+0208:       children,
+0209:       ...rest
+0210:     },
+0211:     ref
+0212:   ) => (
+0213:     <section
+0214:       className={classes(styles.section, className)}
+0215:       data-light={light}
+0216:       data-full-height={fullHeight}
+0217:       ref={ref}
+0218:       {...rest}
+0219:     >
+0220:       <span
+0221:         className={styles.sectionIndex}
+0222:         aria-hidden="true"
+0223:       />
+0224: 
+0225:       {!!backgroundElement && (
+0226:         <div
+0227:           className={styles.sectionBackground}
+0228:           style={cssProps({
+0229:             opacity: backgroundOverlayOpacity,
+0230:           })}
+0231:         >
+0232:           {backgroundElement}
+0233:         </div>
+0234:       )}
+0235: 
+0236:       <Section
+0237:         className={styles.sectionInner}
+0238:         data-padding={padding}
+0239:       >
+0240:         {children}
+0241:       </Section>
+0242:     </section>
+0243:   )
+0244: );
+0245: 
+0246: export const ProjectBackground = ({
+0247:   opacity = 0.7,
+0248:   className,
+0249:   ...rest
+0250: }) => {
+0251:   const imageRef = useRef();
+0252: 
+0253:   useParallax(0.6, value => {
+0254:     if (!imageRef.current) {
+0255:       return;
+0256:     }
+0257: 
+0258:     imageRef.current.style.setProperty(
+0259:       '--offset',
+0260:       `${value}px`
+0261:     );
+0262:   });
+0263: 
+0264:   return (
+0265:     <Transition
+0266:       in
+0267:       timeout={msToNum(tokens.base.durationM)}
+0268:     >
+0269:       {({ visible, nodeRef }) => (
+0270:         <div
+0271:           className={classes(
+0272:             styles.backgroundImage,
+0273:             className
+0274:           )}
+0275:           data-visible={visible}
+0276:           ref={nodeRef}
+0277:         >
+0278:           <div
+0279:             className={styles.backgroundImageElement}
+0280:             ref={imageRef}
+0281:           >
+0282:             <Image
+0283:               cover
+0284:               alt=""
+0285:               role="presentation"
+0286:               {...rest}
+0287:             />
+0288:           </div>
+0289: 
+0290:           <div
+0291:             className={styles.backgroundScrim}
+0292:             style={cssProps({
+0293:               opacity,
+0294:             })}
+0295:           />
+0296:         </div>
+0297:       )}
+0298:     </Transition>
+0299:   );
+0300: };
+0301: 
+0302: export const ProjectImage = ({
+0303:   className,
+0304:   alt,
+0305:   ...rest
+0306: }) => (
+0307:   <div
+0308:     className={classes(styles.image, className)}
+0309:   >
+0310:     <Image
+0311:       reveal
+0312:       alt={alt}
+0313:       delay={300}
+0314:       {...rest}
+0315:     />
+0316:   </div>
+0317: );
+0318: 
+0319: export const ProjectImageColumns = ({
+0320:   images,
+0321: }) => (
+0322:   <div className={styles.imageColumns}>
+0323:     {images.map((image, index) => (
+0324:       <div
+0325:         key={index}
+0326:         className={styles.imageColumn}
+0327:       >
+0328:         <Image
+0329:           reveal
+0330:           alt={image.alt}
+0331:           delay={300}
+0332:           {...image}
+0333:         />
+0334:       </div>
+0335:     ))}
+0336:   </div>
+0337: );
+0338: 
+0339: export const ProjectSectionContent = ({
+0340:   className,
+0341:   width = 'l',
+0342:   ...rest
+0343: }) => (
+0344:   <div
+0345:     className={classes(
+0346:       styles.sectionContent,
+0347:       className
+0348:     )}
+0349:     data-width={width}
+0350:     {...rest}
+0351:   />
+0352: );
+0353: 
+0354: export const ProjectSectionHeading = ({
+0355:   className,
+0356:   level = 3,
+0357:   as = 'h2',
+0358:   ...rest
+0359: }) => (
+0360:   <Heading
+0361:     className={classes(
+0362:       styles.sectionHeading,
+0363:       className
+0364:     )}
+0365:     as={as}
+0366:     level={level}
+0367:     align="auto"
+0368:     {...rest}
+0369:   />
+0370: );
+0371: 
+0372: export const ProjectSectionText = ({
+0373:   className,
+0374:   ...rest
+0375: }) => (
+0376:   <Text
+0377:     className={classes(
+0378:       styles.sectionText,
+0379:       className
+0380:     )}
+0381:     size="l"
+0382:     as="p"
+0383:     {...rest}
+0384:   />
+0385: );
+0386: 
+0387: export const ProjectTextRow = ({
+0388:   center,
+0389:   stretch,
+0390:   justify = 'center',
+0391:   width = 'm',
+0392:   noMargin,
+0393:   className,
+0394:   centerMobile,
+0395:   ...rest
+0396: }) => (
+0397:   <div
+0398:     className={classes(
+0399:       styles.textRow,
+0400:       className
+0401:     )}
+0402:     data-center={center}
+0403:     data-stretch={stretch}
+0404:     data-center-mobile={centerMobile}
+0405:     data-no-margin={noMargin}
+0406:     data-width={width}
+0407:     data-justify={justify}
+0408:     {...rest}
+0409:   />
+0410: );
+0411: 
+0412: export const ProjectSectionColumns = ({
+0413:   className,
+0414:   centered,
+0415:   ...rest
+0416: }) => (
+0417:   <ProjectSectionContent
+0418:     className={classes(
+0419:       styles.sectionColumns,
+0420:       className
+0421:     )}
+0422:     data-centered={centered}
+0423:     {...rest}
+0424:   />
+0425: );
+
+------------------------------------------------------------
+FILE 02: app\layouts\project\project.module.css
+------------------------------------------------------------
+0001: @layer layout {
+0002:   @property --background1 {
+0003:     syntax: '<color>';
+0004:     inherits: true;
+0005:     initial-value: transparent;
+0006:   }
+0007: 
+0008:   @property --background2 {
+0009:     syntax: '<color>';
+0010:     inherits: true;
+0011:     initial-value: transparent;
+0012:   }
+0013: 
+0014:   @property --background3 {
+0015:     syntax: '<color>';
+0016:     inherits: true;
+0017:     initial-value: transparent;
+0018:   }
+0019: 
+0020:   .project {
+0021:     --background: #11100f;
+0022:     --backgroundLight: #1b1a18;
+0023:     --primary: #a8e063;
+0024:     --accent: #a8e063;
+0025:     --text: #f1f0ec;
+0026:     --textTitle: #f1f0ec;
+0027:     --textBody: #c9c6c0;
+0028:     --textLight: #a19e97;
+0029: 
+0030:     position: relative;
+0031:     width: 100%;
+0032:     display: flex;
+0033:     justify-content: center;
+0034:     flex-direction: column;
+0035:     align-items: center;
+0036:     color: var(--textBody);
+0037:     background: var(--background);
+0038:     font-family: var(--monoFontStack);
+0039:     counter-reset: project-section;
+0040:   }
+0041: 
+0042:   :global(body[data-theme='light']) .project {
+0043:     --background: #f4f6f2;
+0044:     --backgroundLight: #ffffff;
+0045:     --primary: #4d742d;
+0046:     --accent: #4d742d;
+0047:     --text: #1c241c;
+0048:     --textTitle: #182019;
+0049:     --textBody: #414b41;
+0050:     --textLight: #626e62;
+0051:   }
+0052: 
+0053:   .section {
+0054:     width: 100%;
+0055:     position: relative;
+0056:     display: grid;
+0057:     place-content: stretch;
+0058:     counter-increment: project-section;
+0059:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0060: 
+0061:     &[data-full-height='true'] {
+0062:       min-height: 100vh;
+0063:     }
+0064: 
+0065:     &[data-light='true'] {
+0066:       background: var(--backgroundLight);
+0067:     }
+0068:   }
+0069: 
+0070:   .sectionIndex {
+0071:     position: absolute;
+0072:     z-index: var(--zIndex2);
+0073:     top: var(--spaceM);
+0074:     left: max(var(--spaceOuter), calc((100vw - 1160px) / 2));
+0075:     color: var(--accent);
+0076:     font-size: var(--fontSizeBodyXS);
+0077:     letter-spacing: 0.08em;
+0078: 
+0079:     &::before {
+0080:       content: 'SECTION / ' counter(project-section, decimal-leading-zero);
+0081:     }
+0082:   }
+0083: 
+0084:   .sectionInner {
+0085:     --sectionPadding: clamp(2.75rem, 6vw, 5.25rem);
+0086: 
+0087:     grid-area: 1 / 1;
+0088:     display: flex;
+0089:     flex-direction: column;
+0090:     align-items: stretch;
+0091:     justify-content: flex-start;
+0092:     width: min(calc(100% - (var(--spaceOuter) * 2)), 1160px);
+0093:     max-width: 1160px;
+0094:     margin-inline: auto;
+0095:     padding-top: var(--sectionPadding);
+0096:     padding-bottom: var(--sectionPadding);
+0097:     position: relative;
+0098: 
+0099:     &[data-padding='none'] {
+0100:       padding-top: 0;
+0101:       padding-bottom: 0;
+0102:     }
+0103: 
+0104:     &[data-padding='both'] {
+0105:       padding-top: var(--sectionPadding);
+0106:       padding-bottom: var(--sectionPadding);
+0107:     }
+0108: 
+0109:     &[data-padding='top'] {
+0110:       padding-top: var(--sectionPadding);
+0111:     }
+0112: 
+0113:     &[data-padding='bottom'] {
+0114:       padding-bottom: var(--sectionPadding);
+0115:     }
+0116: 
+0117:     @media (--mediaLaptop) {
+0118:       --sectionPadding: var(--space5XL);
+0119:     }
+0120: 
+0121:     @media (--mediaTablet) {
+0122:       --sectionPadding: var(--space3XL);
+0123: 
+0124:       height: auto;
+0125:     }
+0126: 
+0127:     @media (--mediaMobile) {
+0128:       --sectionPadding: var(--space2XL);
+0129:     }
+0130:   }
+0131: 
+0132:   .sectionBackground {
+0133:     grid-area: 1 / 1;
+0134:     display: grid;
+0135:     place-content: stretch;
+0136: 
+0137:     & img {
+0138:       object-fit: cover;
+0139:       justify-self: stretch;
+0140:       align-self: stretch;
+0141:     }
+0142: 
+0143:     &::after {
+0144:       --background1: var(--background);
+0145:       --background2: color-mix(in lab, var(--background) var(--opacity), transparent);
+0146:       --background3: color-mix(in lab, var(--background) 0%, transparent);
+0147: 
+0148:       content: '';
+0149:       position: absolute;
+0150:       inset: 0;
+0151:       transition: var(--durationM) ease;
+0152:       transition-property: --background1, --background2, --background3;
+0153:       background: linear-gradient(
+0154:           var(--background1) 0%,
+0155:           var(--background2) 20%,
+0156:           var(--background3) 100%
+0157:         ),
+0158:         linear-gradient(
+0159:           var(--background3) 0%,
+0160:           var(--background2) 80%,
+0161:           var(--background1) 100%
+0162:         );
+0163: 
+0164:       @supports (background: linear-gradient(in lab, red, red)) {
+0165:         background: linear-gradient(
+0166:             in lab,
+0167:             var(--background1) 0%,
+0168:             var(--background2) 20%,
+0169:             var(--background3) 100%
+0170:           ),
+0171:           linear-gradient(
+0172:             in lab,
+0173:             var(--background3) 0%,
+0174:             var(--background2) 80%,
+0175:             var(--background1) 100%
+0176:           );
+0177:       }
+0178:     }
+0179:   }
+0180: 
+0181:   .backgroundImage {
+0182:     --imageHeight: clamp(140px, 18vw, 260px);
+0183: 
+0184:     position: absolute;
+0185:     top: 0;
+0186:     right: 0;
+0187:     left: 0;
+0188:     height: var(--imageHeight);
+0189:     overflow: hidden;
+0190:     opacity: 0;
+0191:     transition: opacity 2s ease;
+0192:     transform: translateZ(0);
+0193:     isolation: isolate;
+0194: 
+0195:     &[data-visible='true'] {
+0196:       opacity: 0.1;
+0197:     }
+0198:   }
+0199: 
+0200:   .backgroundImageElement {
+0201:     z-index: var(--zIndex0);
+0202:     position: absolute;
+0203:     inset: 0;
+0204:     height: var(--imageHeight);
+0205:     overflow: hidden;
+0206:     will-change: transform;
+0207:     display: grid;
+0208: 
+0209:     img,
+0210:     video {
+0211:       height: var(--imageHeight);
+0212:     }
+0213: 
+0214:     @media (--mediaUseMotion) {
+0215:       transform: translate3d(0, var(--offset), 0);
+0216:     }
+0217:   }
+0218: 
+0219:   .backgroundScrim {
+0220:     --background1: color-mix(in lab, var(--background) var(--opacity), transparent);
+0221:     --background2: var(--background);
+0222: 
+0223:     position: absolute;
+0224:     inset: 0;
+0225:     transition: var(--durationM) ease;
+0226:     transition-property: --background1, --background2;
+0227:     z-index: var(--zIndex1);
+0228:     background: color-mix(in lab, var(--background) 72%, transparent);
+0229: 
+0230:     @supports (background: linear-gradient(in lab, red, red)) {
+0231:       background: color-mix(in lab, var(--background) 72%, transparent);
+0232:     }
+0233:   }
+0234: 
+0235:   .header {
+0236:     z-index: var(--zIndex1);
+0237:     padding: clamp(2rem, 6vw, 4rem) var(--spaceOuter) var(--space2XL);
+0238: 
+0239:     @media (--mediaLaptop) {
+0240:       padding-bottom: var(--spaceXL);
+0241:     }
+0242: 
+0243:     @media (--mediaTablet) {
+0244:       padding-top: var(--space4XL);
+0245:     }
+0246: 
+0247:     @media (--mediaMobile) {
+0248:       padding-top: var(--space3XL);
+0249:     }
+0250:   }
+0251: 
+0252:   .headerShell {
+0253:     width: min(100%, 1160px);
+0254:     margin: 0 auto;
+0255:     overflow: hidden;
+0256:     border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0257:     border-radius: 4px;
+0258:     background: color-mix(in lab, var(--backgroundLight) 86%, var(--background));
+0259:     box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
+0260:   }
+0261: 
+0262:   .systemLine {
+0263:     min-height: 44px;
+0264:     padding: 0 clamp(1rem, 2.5vw, 1.6rem);
+0265:     display: flex;
+0266:     align-items: center;
+0267:     justify-content: space-between;
+0268:     gap: var(--spaceM);
+0269:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0270:     color: var(--textLight);
+0271:     font-size: inherit;
+0272:     line-height: 1.35;
+0273:     letter-spacing: 0.08em;
+0274:     text-transform: uppercase;
+0275: 
+0276:     & b {
+0277:       margin-right: var(--spaceS);
+0278:       color: var(--accent);
+0279:       font-weight: var(--fontWeightMedium);
+0280:     }
+0281:   }
+0282: 
+0283:   .headerContent {
+0284:     position: relative;
+0285:     display: grid;
+0286:     grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+0287:     gap: 0;
+0288:     max-width: 100%;
+0289: 
+0290:     @media (--mediaTablet) {
+0291:       grid-template-columns: minmax(0, 1fr);
+0292:     }
+0293:   }
+0294: 
+0295:   .headerShell {
+0296:     width: 100%;
+0297:     border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0298:     border-radius: 4px;
+0299:     background: color-mix(in lab, var(--backgroundLight) 86%, var(--background));
+0300:     box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
+0301:     overflow: hidden;
+0302:   }
+0303: 
+0304:   @media (--mediaMobile) {
+0305:     .headerShell .systemLine {
+0306:       grid-template-columns: auto minmax(0, 1fr);
+0307:       row-gap: 0.1rem;
+0308:       padding-block: 0.35rem;
+0309:     }
+0310: 
+0311:     .headerShell .backLink {
+0312:       grid-row: 1 / span 2;
+0313:       align-self: center;
+0314:     }
+0315: 
+0316:     .headerShell .systemName,
+0317:     .headerShell .systemMeta {
+0318:       grid-column: 2;
+0319:       justify-self: end;
+0320:       font-size: 0.65rem;
+0321:       line-height: 1.25;
+0322:     }
+0323: 
+0324:     .headerShell .backLink :global(svg) {
+0325:       width: 1em;
+0326:       height: 1em;
+0327:       flex-basis: 1em;
+0328:     }
+0329:   }
+0330: 
+0331:   .systemLine {
+0332:     min-height: 44px;
+0333:     padding: 0 clamp(1rem, 2.5vw, 1.6rem);
+0334:     display: flex;
+0335:     align-items: center;
+0336:     justify-content: space-between;
+0337:     gap: var(--spaceM);
+0338:     border-bottom: 1px solid color-mix(in lab, var(--text) 16%, transparent);
+0339:     color: var(--textLight);
+0340:     font-size: var(--fontSizeBodyXS);
+0341:     line-height: 1.35;
+0342:     letter-spacing: 0.08em;
+0343:     text-transform: uppercase;
+0344: 
+0345:     & b {
+0346:       margin-right: var(--spaceS);
+0347:       color: var(--accent);
+0348:     }
+0349:   }
+0350: 
+0351:   .systemLine {
+0352:     display: grid;
+0353:     grid-template-columns: auto minmax(0, 1fr) auto;
+0354:   }
+0355: 
+0356:   .backLink {
+0357:     min-height: 0;
+0358:     padding: 8px 0;
+0359:     display: inline-flex;
+0360:     flex-direction: row;
+0361:     align-items: center;
+0362:     justify-self: start;
+0363:     gap: 0.35rem;
+0364:     color: var(--accent);
+0365:     font-size: var(--fontSizeBodyXS);
+0366:     line-height: 1.35;
+0367:     letter-spacing: 0.08em;
+0368:     text-decoration: none;
+0369:     text-transform: uppercase;
+0370:     white-space: nowrap;
+0371: 
+0372:     &:hover,
+0373:     &:focus-visible {
+0374:       color: var(--accent);
+0375:     }
+0376: 
+0377:     &:focus-visible {
+0378:       outline: 2px solid var(--accent);
+0379:       outline-offset: 2px;
+0380:     }
+0381: 
+0382:     & :global(svg) {
+0383:       align-self: center;
+0384:       overflow: visible;
+0385:     }
+0386: 
+0387:     & :global(svg) {
+0388:       display: block;
+0389:       width: 1em;
+0390:       height: 1em;
+0391:       flex: 0 0 1em;
+0392:     }
+0393:   }
+0394: 
+0395:   .systemName {
+0396:     min-width: 0;
+0397:     justify-self: center;
+0398:     white-space: nowrap;
+0399:   }
+0400: 
+0401:   .systemMeta {
+0402:     justify-self: end;
+0403:     text-align: right;
+0404:     letter-spacing: 0;
+0405:   }
+0406: 
+0407:   .headerEyebrow,
+0408:   .metaLabel {
+0409:     margin: 0 0 var(--spaceM);
+0410:     color: var(--textLight);
+0411:     font-size: var(--fontSizeBodyXS);
+0412:     letter-spacing: 0.08em;
+0413:     text-transform: uppercase;
+0414:   }
+0415: 
+0416:   .metaPanel {
+0417:     min-width: 0;
+0418:     padding: clamp(1.25rem, 3vw, 2rem);
+0419:     display: flex;
+0420:     flex-direction: column;
+0421:     border-left: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0422:     background: color-mix(in lab, var(--backgroundLight) 65%, var(--background));
+0423: 
+0424:     @media (--mediaTablet) {
+0425:       border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0426:       border-left: 0;
+0427:     }
+0428:   }
+0429: 
+0430:   .metaLabel {
+0431:     margin-bottom: var(--spaceL);
+0432:   }
+0433: 
+0434:   .metaIndex {
+0435:     flex: 0 0 auto;
+0436:     color: var(--accent);
+0437:     font-size: var(--fontSizeBodyXS);
+0438:   }
+0439: 
+0440:   @keyframes projectFadeSlide {
+0441:     0% {
+0442:       opacity: 0;
+0443:       transform: translate3d(0, var(--space3XL), 0);
+0444:     }
+0445: 
+0446:     100% {
+0447:       opacity: 1;
+0448:       transform: translate3d(0, 0, 0);
+0449:     }
+0450:   }
+0451: 
+0452:   .details {
+0453:     position: relative;
+0454:     min-width: 0;
+0455:     padding: clamp(1.25rem, 3.2vw, 2.6rem);
+0456: 
+0457:     &:only-child {
+0458:       grid-column: 1 / -1;
+0459:     }
+0460:   }
+0461: 
+0462:   .headerEyebrow,
+0463:   .metaLabel {
+0464:     margin: 0 0 var(--spaceM);
+0465:     color: var(--textLight);
+0466:     font-size: var(--fontSizeBodyXS);
+0467:     letter-spacing: 0.08em;
+0468:     text-transform: uppercase;
+0469:   }
+0470: 
+0471:   .title {
+0472:     max-width: 18ch;
+0473:     margin: 0 0 var(--spaceL);
+0474:     color: var(--textTitle);
+0475:     font-family: var(--monoFontStack);
+0476:     font-size: var(--fontSizeH2);
+0477:     line-height: 1.08;
+0478:     overflow-wrap: anywhere;
+0479: 
+0480:     @media (--mediaUseMotion) {
+0481:       opacity: 0;
+0482:       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin) var(--initDelay)
+0483:         forwards;
+0484:     }
+0485:   }
+0486: 
+0487:   .description {
+0488:     max-width: 70ch;
+0489:     padding-bottom: var(--spaceM);
+0490:     color: var(--textBody);
+0491:     font-size: var(--fontSizeBodyM);
+0492:     line-height: var(--lineHeightBody);
+0493: 
+0494:     @media (--mediaUseMotion) {
+0495:       opacity: 0;
+0496:       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)
+0497:         calc(var(--initDelay) + 100ms) forwards;
+0498:     }
+0499:   }
+0500: 
+0501:   .linkButton {
+0502:     padding-left: var(--spaceXS);
+0503: 
+0504:     @media (--mediaUseMotion) {
+0505:       opacity: 0;
+0506:       animation: projectFadeSlide 1.4s var(--bezierFastoutSlowin)
+0507:         calc(var(--initDelay) + 200ms) forwards;
+0508:     }
+0509:   }
+0510: 
+0511:   .headerActions {
+0512:     display: flex;
+0513:     flex-wrap: wrap;
+0514:     gap: var(--spaceS) var(--spaceL);
+0515:   }
+0516: 
+0517:   .metaPanel {
+0518:     min-width: 0;
+0519:     padding: clamp(1.25rem, 3vw, 2rem);
+0520:     display: flex;
+0521:     flex-direction: column;
+0522:     border-left: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0523:     background: color-mix(in lab, var(--backgroundLight) 65%, var(--background));
+0524: 
+0525:     @media (--mediaTablet) {
+0526:       border-top: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0527:       border-left: 0;
+0528:     }
+0529:   }
+0530: 
+0531:   .metaLabel {
+0532:     margin-bottom: var(--spaceL);
+0533:   }
+0534: 
+0535:   .meta {
+0536:     display: grid;
+0537:     grid-template-columns: minmax(0, 1fr);
+0538:     gap: var(--spaceS);
+0539:     margin: 0;
+0540:     padding: 0;
+0541:     list-style: none;
+0542:   }
+0543: 
+0544:   .metaItem {
+0545:     min-width: 0;
+0546:     width: 100%;
+0547:     min-height: 42px;
+0548:     padding: var(--spaceS) var(--spaceM);
+0549:     display: flex;
+0550:     align-items: center;
+0551:     gap: var(--spaceS);
+0552:     border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+0553:     border-radius: 3px;
+0554:     background: color-mix(in lab, var(--backgroundLight) 78%, var(--background));
+0555:     font-size: var(--fontSizeBodyXS);
+0556:     transition: border-color var(--durationS) ease, background-color var(--durationS) ease;
+0557: 
+0558:     @media (--mediaUseMotion) {
+0559:       opacity: 0;
+0560:       transition: translate var(--durationS) var(--bezierFastoutSlowin), border-color var(--durationS) ease, background-color var(--durationS) ease;
+0561:       animation: projectFadeSlide 1.5s var(--bezierFastoutSlowin) var(--delay) forwards;
+0562:     }
+0563: 
+0564:     & :global(p) {
+0565:       min-width: 0;
+0566:       margin: 0;
+0567:       overflow-wrap: anywhere;
+0568:       white-space: normal;
+0569:     }
+0570:   }
+0571: 
+0572:   .metaItem:hover {
+0573:     translate: 4px 0;
+0574:     border-color: var(--accent);
+0575:     background: color-mix(in lab, var(--backgroundLight) 88%, var(--accent));
+0576:   }
+0577: 
+0578:   .metaIndex {
+0579:     flex: 0 0 auto;
+0580:     color: var(--accent);
+0581:     font-size: 0.65rem;
+0582:   }
+0583: 
+0584:   .metaIcon {
+0585:     width: 16px;
+0586:     height: 16px;
+0587:     flex: 0 0 16px;
+0588:   }
+0589: 
+0590:   .image {
+0591:     position: relative;
+0592:     display: grid;
+0593:     transform: translate3d(0, 0, 0);
+0594:     max-width: 100%;
+0595:     width: 100%;
+0596:     overflow: hidden;
+0597:     border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0598:     border-radius: 4px;
+0599:     background: var(--backgroundLight);
+0600: 
+0601:     & :global(img) {
+0602:       border-radius: 0;
+0603:     }
+0604:   }
+0605: 
+0606:   .sectionContent {
+0607:     max-width: 1160px;
+0608:     width: 100%;
+0609:     display: grid;
+0610:     gap: var(--space2XL);
+0611: 
+0612:     @media (--mediaLaptop) {
+0613:       gap: var(--spaceXL);
+0614:     }
+0615: 
+0616:     &[data-width='l'] {
+0617:       max-width: var(--maxWidthL);
+0618:     }
+0619: 
+0620:     &[data-width='xl'] {
+0621:       max-width: var(--maxWidthXL);
+0622:     }
+0623: 
+0624:     &[data-width='full'] {
+0625:       max-width: 100%;
+0626:     }
+0627:   }
+0628: 
+0629:   .sectionHeading {
+0630:     margin-bottom: var(--spaceL);
+0631:     color: var(--textTitle);
+0632:     font-family: var(--monoFontStack);
+0633:   }
+0634: 
+0635:   .sectionText {
+0636:     + a,
+0637:     + & {
+0638:       margin-top: var(--spaceL);
+0639:     }
+0640:   }
+0641: 
+0642:   .textRow {
+0643:     align-self: center;
+0644:     text-align: left;
+0645:     position: relative;
+0646:     display: flex;
+0647:     flex-direction: column;
+0648:     align-items: flex-start;
+0649: 
+0650:     @media (--mediaMobile) {
+0651:       text-align: left;
+0652:       align-items: flex-start;
+0653:     }
+0654: 
+0655:     &[data-width='s'] {
+0656:       max-width: var(--maxWidthS);
+0657:     }
+0658: 
+0659:     &[data-width='m'] {
+0660:       max-width: var(--maxWidthM);
+0661:     }
+0662: 
+0663:     &[data-width='l'] {
+0664:       max-width: var(--maxWidthL);
+0665:     }
+0666: 
+0667:     &[data-no-margin='true'] {
+0668:       margin-bottom: 0;
+0669:     }
+0670: 
+0671:     &[data-stretch='true'] {
+0672:       width: 100%;
+0673:     }
+0674: 
+0675:     &[data-center='true'] {
+0676:       align-items: center;
+0677:       text-align: center;
+0678:     }
+0679: 
+0680:     &[data-justify='start'] {
+0681:       justify-self: flex-start;
+0682:     }
+0683: 
+0684:     &[data-justify='center'] {
+0685:       justify-self: center;
+0686:     }
+0687: 
+0688:     &[data-justify='end'] {
+0689:       justify-self: flex-end;
+0690: 
+0691:       @media (--mediaMobile) {
+0692:         align-items: center;
+0693:         text-align: center;
+0694:       }
+0695:     }
+0696:   }
+0697: 
+0698:   .sectionColumns {
+0699:     display: grid;
+0700:     align-items: center;
+0701:     grid-template-columns: 1fr 1fr;
+0702:     gap: var(--space3XL);
+0703:     margin: 0;
+0704: 
+0705:     & p {
+0706:       hyphens: auto;
+0707:     }
+0708: 
+0709:     @media (--mediaTablet) {
+0710:       grid-template-columns: 1fr;
+0711:     }
+0712:   }
+0713: 
+0714:   .imageColumns {
+0715:     display: grid;
+0716:     grid-template-columns: repeat(3, 1fr);
+0717:     gap: var(--space-l);
+0718:     margin: 0 auto;
+0719:   }
+0720: 
+0721:   .imageColumn {
+0722:     position: relative;
+0723:     display: flex;
+0724:     align-items: flex-start;
+0725:     justify-content: center;
+0726:     aspect-ratio: 1;
+0727:     width: 100%;
+0728:   }
+0729: 
+0730:   .imageColumn img {
+0731:     border-radius: 12px;
+0732:     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+0733:     transition: transform 0.3s ease;
+0734:   }
+0735: 
+0736:   .imageColumn img:hover {
+0737:     transform: translateY(-4px);
+0738:   }
+0739: 
+0740:   @media (max-width: 1024px) {
+0741:     .imageColumns {
+0742:       grid-template-columns: repeat(2, 1fr);
+0743:     }
+0744:   }
+0745: 
+0746:   @media (max-width: 696px) {
+0747:     .imageColumns {
+0748:       grid-template-columns: 1fr;
+0749:     }
+0750:   }
+0751: }
+0752: 
+
+------------------------------------------------------------
+FILE 03: app\layouts\project\index.js
+------------------------------------------------------------
+0001: export {
+0002:   ProjectHeader,
+0003:   ProjectContainer,
+0004:   ProjectBackground,
+0005:   ProjectImage,
+0006:   ProjectImageColumns,
+0007:   ProjectSectionContent,
+0008:   ProjectSectionHeading,
+0009:   ProjectSectionText,
+0010:   ProjectTextRow,
+0011:   ProjectSectionColumns,
+0012:   ProjectSection,
+0013: } from './project';
+0014: 
+
+------------------------------------------------------------
+FILE 04: app\routes\certificates\certificates.jsx
+------------------------------------------------------------
+0001: import { Footer } from '~/components/footer';
+0002: import { Image } from '~/components/image';
+0003: import { List, ListItem } from '~/components/list';
+0004: import {
+0005:   ProjectContainer,
+0006:   ProjectHeader,
+0007:   ProjectSection,
+0008:   ProjectSectionContent,
+0009:   ProjectSectionHeading,
+0010:   ProjectSectionText,
+0011:   ProjectTextRow,
+0012: } from '~/layouts/project';
+0013: import { baseMeta } from '~/utils/meta';
+0014: import { media } from '~/utils/style';
+0015: import { Fragment, useState } from 'react';
+0016: import { Modal } from '~/components/Modal/Modal';
+0017: import { certificatesData } from './certificates-data';
+0018: import styles from './certificates.module.css';
+0019: 
+0020: export const meta = () => {
+0021:   return baseMeta({
+0022:     title: 'Certificates',
+0023:     description: 'Course certificates in software development and creative tools',
+0024:   });
+0025: };
+0026: 
+0027: const CertificateImageButton = ({ image, title, className, imageClassName, sizes, onImageClick, children }) => (
+0028:   <button
+0029:     className={className}
+0030:     type="button"
+0031:     onClick={() => onImageClick(image, title)}
+0032:     aria-label={`View ${title} certificate`}
+0033:   >
+0034:     <Image
+0035:       src={image}
+0036:       alt=""
+0037:       className={imageClassName}
+0038:       width={600}
+0039:       height={400}
+0040:       sizes={sizes}
+0041:     />
+0042:     {children}
+0043:   </button>
+0044: );
+0045: 
+0046: const PdfDocumentPreview = ({ documents, title }) => {
+0047:   const single = documents.length === 1;
+0048:   const className = [styles.certificateImageWrapper, styles.documentPreview, single ? styles.documentPreviewSingle : ""].join(" ");
+0049:   const sheets = (
+0050:     <div className={styles.documentPreviewStack}>
+0051:       {documents.slice(0, 3).map((document, index) => (
+0052:         <div className={styles.documentSheet} key={document.title}>
+0053:           <span className={styles.pdfBadge}>PDF</span>
+0054:           <span className={styles.documentPreviewTitle}>{single ? title : document.title}</span>
+0055:           <span className={styles.documentPreviewIndex}>
+0056:             {single
+0057:               ? "Open PDF \u2197"
+0058:               : `${String(index + 1).padStart(2, "0")} / ${String(documents.length).padStart(2, "0")}`}
+0059:           </span>
+0060:         </div>
+0061:       ))}
+0062:     </div>
+0063:   );
+0064: 
+0065:   if (single) {
+0066:     return (
+0067:       <a className={className} href={documents[0].file} target="_blank" rel="noreferrer"
+0068:         aria-label={`Open ${title} certificate PDF`}>
+0069:         {sheets}
+0070:       </a>
+0071:     );
+0072:   }
+0073: 
+0074:   return (
+0075:     <div className={className} role="img" aria-label={`${documents.length} PDF certificates`}>
+0076:       {sheets}
+0077:       <span className={styles.documentCount}>{documents.length} PDF FILES</span>
+0078:     </div>
+0079:   );
+0080: };
+0081: 
+0082: const CertificateCard = ({ image, gallery, title, issuer, date, description, documents, index = 0, onImageClick }) => (
+0083:   <article
+0084:     className={`${styles.certificateCard} ${gallery ? styles.mergedCertificateCard : ""}`}
+0085:     style={{ "--card-index": index }}
+0086:   >
+0087:     {gallery ? (
+0088:       <div className={`${styles.certificateImageWrapper} ${styles.mergedCertificateImages}`}>
+0089:         <span className={styles.projectIndex}>FLUTTER / DART</span>
+0090:         {gallery.map((certificate) => (
+0091:           <CertificateImageButton
+0092:             className={styles.mergedCertificateImage}
+0093:             imageClassName={styles.certificateImage}
+0094:             image={certificate.image}
+0095:             title={certificate.title}
+0096:             sizes={`(max-width: ${media.mobile}px) 42vw, 360px`}
+0097:             onImageClick={onImageClick}
+0098:             key={certificate.title}
+0099:           >
+0100:             <span className={styles.mergedCertificateLabel}>
+0101:               {certificate.label}
+0102:               <small>{certificate.date}</small>
+0103:             </span>
+0104:           </CertificateImageButton>
+0105:         ))}
+0106:       </div>
+0107:     ) : image ? (
+0108:       <CertificateImageButton
+0109:         className={styles.certificateImageWrapper}
+0110:         imageClassName={styles.certificateImage}
+0111:         image={image}
+0112:         title={title}
+0113:         sizes={`(max-width: ${media.mobile}px) 90vw, 400px`}
+0114:         onImageClick={onImageClick}
+0115:       >
+0116:         <span className={styles.certificateOverlay}>
+0117:           <span className={styles.viewIcon}>View</span>
+0118:         </span>
+0119:       </CertificateImageButton>
+0120:     ) : documents ? (
+0121:       <PdfDocumentPreview documents={documents} title={title} />
+0122:     ) : null}
+0123:     <div className={styles.certificateContent}>
+0124:       <h3 className={styles.certificateTitle}>{title}</h3>
+0125:       {(issuer || date) && (
+0126:         <p className={styles.certificateMeta}>
+0127:           {issuer && <span className={styles.certificateIssuer}>{issuer}</span>}
+0128:           {date && <span className={styles.certificateDate}>{date}</span>}
+0129:         </p>
+0130:       )}
+0131:       {description && <p className={styles.certificateDescription}>{description}</p>}
+0132:       {documents && documents.length > 1 && (
+0133:         <ul className={styles.certificateDocuments}>
+0134:           {documents.map((document) => (
+0135:             <li key={document.title}>
+0136:               <a href={document.file} target="_blank" rel="noreferrer">{document.title}</a>
+0137:             </li>
+0138:           ))}
+0139:         </ul>
+0140:       )}
+0141:       {documents && documents.length === 1 && (
+0142:         <a className={styles.pdfLink} href={documents[0].file} target="_blank" rel="noreferrer">
+0143:           Open certificate PDF
+0144:         </a>
+0145:       )}
+0146:     </div>
+0147:   </article>
+0148: );
+0149: 
+0150: export const Certificates = () => {
+0151:   const [selectedImage, setSelectedImage] = useState(null);
+0152: 
+0153:   const handleImageClick = (imageSrc, title) => {
+0154:     setSelectedImage({ src: imageSrc, alt: title });
+0155:   };
+0156: 
+0157:   return (
+0158:     <Fragment>
+0159:       <ProjectContainer className={styles.certificates}>
+0160:         <ProjectHeader
+0161:           className={styles.header}
+0162:           title="Certificates"
+0163:           description="Course certificates documenting structured learning in software development and creative tools."
+0164:         />
+0165:         
+0166:         <ProjectSection padding="top" className={styles.section}>
+0167:           <ProjectSectionContent>
+0168:             <ProjectTextRow width="m">
+0169:               <ProjectSectionHeading>Course Certificates</ProjectSectionHeading>
+0170:               <ProjectSectionText>
+0171:                 A selection of learning across software development, data, and creative tools.
+0172:               </ProjectSectionText>
+0173:             </ProjectTextRow>
+0174:             
+0175:             <div className={styles.certificatesGrid}>
+0176:               {certificatesData.map((certificate, index) => (
+0177:                 <CertificateCard
+0178:                   key={certificate.title}
+0179:                   {...certificate}
+0180:                   onImageClick={handleImageClick}
+0181:                   index={index}
+0182:                 />
+0183:               ))}
+0184:             </div>
+0185:           </ProjectSectionContent>
+0186:         </ProjectSection>
+0187: 
+0188:         <ProjectSection padding="none" className={styles.section}>
+0189:           <ProjectSectionContent>
+0190:             <ProjectTextRow width="m">
+0191:               <ProjectSectionHeading>Learning Approach</ProjectSectionHeading>
+0192:               <ProjectSectionText as="div">
+0193:                 <List>
+0194:                   <ListItem>
+0195:                     I prioritize hands-on, project-based learning to ensure skills are 
+0196:                     immediately applicable to real-world scenarios.
+0197:                   </ListItem>
+0198:                   <ListItem>
+0199:                     I apply what I learn through hands-on projects and practical work.
+0200:                   </ListItem>
+0201:                   <ListItem>
+0202:                     I focus on technologies and skills that complement my existing 
+0203:                     expertise while opening new creative and technical possibilities.
+0204:                   </ListItem>
+0205:                 </List>
+0206:               </ProjectSectionText>
+0207:             </ProjectTextRow>
+0208:           </ProjectSectionContent>
+0209:         </ProjectSection>
+0210:       </ProjectContainer>
+0211:       
+0212:       {selectedImage && (
+0213:         <Modal isOpen={!!selectedImage} onClose={() => setSelectedImage(null)}>
+0214:           <div className={styles.modalContent}>
+0215:             <Image
+0216:               src={selectedImage.src}
+0217:               alt={selectedImage.alt}
+0218:               className={styles.modalImage}
+0219:             />
+0220:             <p className={styles.modalCaption}>{selectedImage.alt}</p>
+0221:           </div>
+0222:         </Modal>
+0223:       )}
+0224:       
+0225:       <Footer />
+0226:     </Fragment>
+0227:   );
+0228: };
+0229: 
+
+------------------------------------------------------------
+FILE 05: app\routes\certificates\certificates.module.css
+------------------------------------------------------------
+0001: .certificates {
+0002:   --maxWidthL: 1000px;
+0003: }
+0004: 
+0005: .section {
+0006:   opacity: 0;
+0007:   padding-top: var(--space2XL);
+0008:   padding-bottom: var(--space2XL);
+0009:   margin-top: var(--space2XL);
+0010: 
+0011:   &:global {
+0012:     animation: fade-in 1s ease 1s forwards;
+0013:   }
+0014: 
+0015:   + & {
+0016:     margin-top: 0;
+0017:   }
+0018: }
+0019: 
+0020: .certificatesGrid {
+0021:   display: grid;
+0022:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0023:   gap: var(--space2XL);
+0024:   margin-top: var(--space3XL);
+0025: }
+0026: 
+0027: .certificateCard {
+0028:   display: flex;
+0029:   flex-direction: column;
+0030:   overflow: hidden;
+0031:   border-radius: var(--borderRadius);
+0032:   background: var(--colorBackgroundLight);
+0033:   transition: transform 0.3s ease, box-shadow 0.3s ease;
+0034: }
+0035: 
+0036: .certificateCard:hover {
+0037:   transform: translateY(-5px);
+0038: }
+0039: 
+0040: .mergedCertificateCard {
+0041:   border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+0042:   background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 8%, var(--backgroundLight)), var(--backgroundLight) 58%);
+0043: }
+0044: 
+0045: .certificateImageWrapper {
+0046:   width: 100%;
+0047:   position: relative;
+0048:   display: block;
+0049:   overflow: hidden;
+0050:   padding: 0;
+0051:   border: 0;
+0052:   aspect-ratio: 4 / 3;
+0053:   background: var(--background);
+0054:   cursor: pointer;
+0055: }
+0056: 
+0057: .certificateImage {
+0058:   width: 100%;
+0059:   height: 100%;
+0060:   object-fit: cover;
+0061:   transition: transform 0.3s ease;
+0062: }
+0063: 
+0064: .certificateImageWrapper:hover .certificateImage {
+0065:   transform: scale(1.05);
+0066: }
+0067: 
+0068: .certificateOverlay {
+0069:   position: absolute;
+0070:   inset: 0;
+0071:   display: flex;
+0072:   align-items: center;
+0073:   justify-content: center;
+0074:   background: rgba(0, 0, 0, 0.5);
+0075:   opacity: 0;
+0076:   transition: opacity 0.3s ease;
+0077: }
+0078: 
+0079: .certificateImageWrapper:hover .certificateOverlay,
+0080: .certificateImageWrapper:focus-visible .certificateOverlay {
+0081:   opacity: 1;
+0082: }
+0083: 
+0084: .viewIcon {
+0085:   padding: var(--spaceS) var(--spaceM);
+0086:   border-radius: var(--borderRadius);
+0087:   background: var(--accent);
+0088:   color: var(--textTitle);
+0089:   font-size: var(--fontSizeBodyS);
+0090:   font-weight: var(--fontWeightMedium);
+0091: }
+0092: 
+0093: .mergedCertificateImages {
+0094:   display: grid;
+0095:   grid-template-columns: repeat(2, minmax(0, 1fr));
+0096:   gap: var(--spaceM);
+0097:   padding: var(--spaceL);
+0098:   background:
+0099:     linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--background)), var(--backgroundLight));
+0100: }
+0101: 
+0102: .mergedCertificateImages > .projectIndex {
+0103:   position: absolute;
+0104:   top: var(--spaceS);
+0105:   left: var(--spaceS);
+0106:   z-index: 2;
+0107:   padding: 5px 8px;
+0108:   background: color-mix(in lab, var(--background) 90%, transparent);
+0109:   color: var(--textBody);
+0110:   font-size: var(--fontSizeBodyXS);
+0111: }
+0112: 
+0113: .mergedCertificateImage {
+0114:   min-width: 0;
+0115:   position: relative;
+0116:   display: grid;
+0117:   place-items: center;
+0118:   overflow: hidden;
+0119:   padding: var(--spaceS);
+0120:   border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+0121:   background: var(--backgroundLight);
+0122:   cursor: pointer;
+0123: }
+0124: 
+0125: .mergedCertificateImage:first-of-type {
+0126:   transform: translateY(5px) rotate(-2deg);
+0127: }
+0128: 
+0129: .mergedCertificateImage:last-of-type {
+0130:   transform: translateY(-5px) rotate(2deg);
+0131: }
+0132: 
+0133: .mergedCertificateImage .certificateImage {
+0134:   object-fit: contain;
+0135: }
+0136: 
+0137: .mergedCertificateLabel {
+0138:   position: absolute;
+0139:   right: 4px;
+0140:   bottom: 4px;
+0141:   left: 4px;
+0142:   padding: 5px;
+0143:   background: color-mix(in lab, var(--background) 92%, transparent);
+0144:   color: var(--textTitle);
+0145:   font-size: var(--fontSizeBodyXS);
+0146:   text-align: center;
+0147: }
+0148: 
+0149: .mergedCertificateLabel small {
+0150:   display: block;
+0151:   color: var(--textLight);
+0152: }
+0153: 
+0154: .documentPreview {
+0155:   display: grid;
+0156:   place-items: center;
+0157:   cursor: default;
+0158:   background: linear-gradient(
+0159:     135deg,
+0160:     color-mix(in srgb, var(--accent) 12%, var(--background)),
+0161:     var(--backgroundLight)
+0162:   );
+0163: }
+0164: 
+0165: .documentPreviewStack {
+0166:   width: 76%;
+0167:   height: 76%;
+0168:   position: relative;
+0169:   display: grid;
+0170:   place-items: center;
+0171: }
+0172: 
+0173: .documentSheet {
+0174:   width: 68%;
+0175:   height: 82%;
+0176:   position: absolute;
+0177:   display: flex;
+0178:   flex-direction: column;
+0179:   justify-content: space-between;
+0180:   gap: var(--spaceS);
+0181:   padding: var(--spaceM);
+0182:   border: 1px solid color-mix(in lab, var(--text) 24%, transparent);
+0183:   background: var(--backgroundLight);
+0184:   box-shadow: 0 12px 28px rgb(0 0 0 / 14%);
+0185: }
+0186: 
+0187: .documentSheet:nth-child(1) {
+0188:   z-index: 0;
+0189:   transform: translateX(-30%) rotate(-9deg) scale(0.84);
+0190: }
+0191: 
+0192: .documentSheet:nth-child(2) {
+0193:   z-index: 1;
+0194:   transform: translateX(18%) rotate(7deg) scale(0.91);
+0195: }
+0196: 
+0197: .documentSheet:last-child {
+0198:   z-index: 2;
+0199:   transform: none;
+0200: }
+0201: 
+0202: .documentSheet:only-child {
+0203:   width: 58%;
+0204:   height: 82%;
+0205:   transform: none;
+0206: }
+0207: 
+0208: .pdfBadge {
+0209:   width: fit-content;
+0210:   padding: 4px 7px;
+0211:   background: color-mix(in srgb, var(--accent) 18%, var(--background));
+0212:   color: var(--textTitle);
+0213:   font-family: var(--monoFontStack);
+0214:   font-size: var(--fontSizeBodyXS);
+0215: }
+0216: 
+0217: .documentPreviewTitle {
+0218:   display: -webkit-box;
+0219:   overflow: hidden;
+0220:   color: var(--textTitle);
+0221:   font-family: var(--monoFontStack);
+0222:   font-size: var(--fontSizeBodyS);
+0223:   line-height: 1.35;
+0224:   -webkit-box-orient: vertical;
+0225:   -webkit-line-clamp: 3;
+0226: }
+0227: 
+0228: .documentPreviewIndex {
+0229:   color: var(--textLight);
+0230:   font-size: var(--fontSizeBodyXS);
+0231: }
+0232: 
+0233: .documentCount {
+0234:   position: absolute;
+0235:   top: var(--spaceS);
+0236:   right: var(--spaceS);
+0237:   padding: 5px 8px;
+0238:   background: color-mix(in lab, var(--background) 90%, transparent);
+0239:   color: var(--textBody);
+0240:   font-family: var(--monoFontStack);
+0241:   font-size: var(--fontSizeBodyXS);
+0242: }
+0243: 
+0244: .projectIndex {
+0245:   font-family: var(--monoFontStack);
+0246: }
+0247: 
+0248: .certificateContent {
+0249:   padding: var(--spaceL);
+0250:   flex: 1;
+0251:   display: flex;
+0252:   flex-direction: column;
+0253: }
+0254: 
+0255: .certificateTitle {
+0256:   margin-bottom: var(--spaceS);
+0257:   color: var(--textTitle);
+0258:   font-size: var(--fontSizeH4);
+0259:   font-weight: var(--fontWeightMedium);
+0260:   line-height: 1.3;
+0261: }
+0262: 
+0263: .certificateMeta {
+0264:   display: flex;
+0265:   flex-wrap: wrap;
+0266:   gap: var(--spaceM);
+0267:   margin-bottom: var(--spaceM);
+0268:   color: var(--textBody);
+0269:   font-size: var(--fontSizeBodyS);
+0270: }
+0271: 
+0272: .certificateIssuer {
+0273:   color: var(--accent);
+0274:   font-weight: var(--fontWeightMedium);
+0275: }
+0276: 
+0277: .certificateDate {
+0278:   opacity: 0.7;
+0279: }
+0280: 
+0281: .certificateDescription {
+0282:   margin-top: auto;
+0283:   color: var(--textBody);
+0284:   font-size: var(--fontSizeBodyM);
+0285:   line-height: 1.6;
+0286: }
+0287: 
+0288: .certificateDocuments {
+0289:   display: grid;
+0290:   gap: var(--spaceS);
+0291:   margin: var(--spaceL) 0 0;
+0292:   padding-left: var(--spaceL);
+0293:   font-size: var(--fontSizeBodyS);
+0294: }
+0295: 
+0296: .certificateDocuments a {
+0297:   color: var(--accent);
+0298:   text-decoration: underline;
+0299:   text-underline-offset: 0.2em;
+0300: }
+0301: 
+0302: .modalContent {
+0303:   display: flex;
+0304:   flex-direction: column;
+0305:   align-items: center;
+0306:   gap: var(--spaceL);
+0307:   padding: var(--spaceL);
+0308: }
+0309: 
+0310: .modalImage {
+0311:   max-width: 90vw;
+0312:   max-height: 70vh;
+0313:   object-fit: contain;
+0314:   border-radius: var(--borderRadius);
+0315: }
+0316: 
+0317: .modalCaption {
+0318:   margin: 0;
+0319:   color: var(--textBody);
+0320:   font-size: var(--fontSizeBodyM);
+0321:   text-align: center;
+0322: }
+0323: 
+0324: @media (max-width: 768px) {
+0325:   .certificatesGrid {
+0326:     grid-template-columns: 1fr;
+0327:     gap: var(--spaceXL);
+0328:   }
+0329: 
+0330:   .certificateCard {
+0331:     max-width: 100%;
+0332:   }
+0333: 
+0334:   .certificateContent {
+0335:     padding: var(--spaceM);
+0336:   }
+0337: 
+0338:   .certificateTitle {
+0339:     font-size: var(--fontSizeH5);
+0340:   }
+0341: }
+0342: 
+0343: @media (max-width: 480px) {
+0344:   .mergedCertificateImages {
+0345:     gap: var(--spaceS);
+0346:     padding: var(--spaceM);
+0347:   }
+0348: 
+0349:   .mergedCertificateLabel {
+0350:     font-size: var(--fontSizeBodyXS);
+0351:   }
+0352: 
+0353:   .certificateOverlay {
+0354:     opacity: 1;
+0355:     background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+0356:     align-items: flex-end;
+0357:     padding-bottom: var(--spaceM);
+0358:   }
+0359: 
+0360:   .viewIcon {
+0361:     font-size: var(--fontSizeBodyXS);
+0362:     padding: var(--spaceXS) var(--spaceS);
+0363:   }
+0364: }
+0365: 
+0366: /* Compact, responsive layout and subtle motion */
+0367: .header.header { min-height: 0; height: auto; padding-top: clamp(96px, 12vh, 140px); padding-bottom: var(--spaceXL); }
+0368: .header.header h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); line-height: 1.1; }
+0369: .header.header h1 + p { font-size: var(--fontSizeBodyL, 1.125rem); max-width: 60ch; }
+0370: .section.section { padding-top: var(--spaceXL); padding-bottom: var(--spaceXL); margin-top: 0; }
+0371: .certificatesGrid { gap: var(--spaceXL); margin-top: var(--spaceXL); }
+0372: @keyframes certRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+0373: .certificateCard {
+0374:   animation: certRise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+0375:   animation-delay: calc(1.05s + min(var(--card-index, 0), 8) * 70ms);
+0376: }
+0377: .certificateCard:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgb(0 0 0 / 10%); }
+0378: .certificateImageWrapper { aspect-ratio: 16 / 10; }
+0379: .certificateImageWrapper:hover .certificateImage { transform: scale(1.03); }
+0380: .certificateContent { padding: var(--spaceM) var(--spaceL) var(--spaceL); }
+0381: .certificateTitle { font-size: var(--fontSizeH5); margin-bottom: var(--spaceXS); }
+0382: .certificateMeta { margin-bottom: var(--spaceS); }
+0383: .certificateDescription { margin-top: 0; font-size: var(--fontSizeBodyS); line-height: 1.55; }
+0384: .certificateDocuments { margin-top: auto; padding-top: var(--spaceM); grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--spaceXS) var(--spaceL); }
+0385: .pdfLink { align-self: flex-start; margin-top: auto; padding-top: var(--spaceM); color: var(--accent); font-family: var(--monoFontStack); font-size: var(--fontSizeBodyS); text-decoration: underline; text-underline-offset: 0.2em; }
+0386: .documentSheet { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease; }
+0387: .documentPreview:not(.documentPreviewSingle):hover .documentSheet:nth-child(1) { transform: translateX(-38%) rotate(-11deg) scale(0.84); }
+0388: .documentPreview:not(.documentPreviewSingle):hover .documentSheet:nth-child(2) { transform: translateX(26%) rotate(9deg) scale(0.91); }
+0389: .documentPreviewSingle { cursor: pointer; color: inherit; text-decoration: none; }
+0390: .documentPreviewSingle .documentSheet { width: 42%; height: 84%; transform: rotate(-1.5deg); }
+0391: .documentPreviewSingle:hover .documentSheet, .documentPreviewSingle:focus-visible .documentSheet {
+0392:   transform: translateY(-5px) rotate(0deg); box-shadow: 0 20px 38px rgb(0 0 0 / 18%);
+0393: }
+0394: .documentPreviewSingle .documentPreviewIndex { color: var(--accent); font-family: var(--monoFontStack); }
+0395: @media (min-width: 769px) and (max-width: 1024px) {
+0396:   .certificatesGrid { gap: var(--spaceL); }
+0397:   .certificateContent { padding: var(--spaceM); }
+0398: }
+0399: @media (max-width: 768px) {
+0400:   .header.header { padding-top: 88px; padding-bottom: var(--spaceL); }
+0401:   .certificatesGrid { gap: var(--spaceL); margin-top: var(--spaceL); }
+0402:   .certificateImageWrapper { aspect-ratio: 16 / 9; }
+0403:   .documentPreviewSingle .documentSheet { width: 46%; }
+0404: }
+0405: @media (max-width: 480px) {
+0406:   .certificateDocuments { grid-template-columns: 1fr; }
+0407:   .documentPreviewSingle .documentSheet { width: 58%; }
+0408: }
+0409: @media (prefers-reduced-motion: reduce) {
+0410:   .certificateCard, .documentSheet, .certificateImage { animation: none; transition: none; }
+0411:   .certificateCard:hover { transform: none; }
+0412: }
+0413: 
+
+=== 4. LATEST BUILD LOG TAIL (no build was run) ===
+Log: certificates-compact-20261207-180937.log
+[2mbuild/server/[22m[36massets/articles.from-salesforce-to-personal-projects-CV5ISLXi.js  [39m[1m[2m    3.68 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.teaching-german-tech-DhZaYpVZ.js                  [39m[1m[2m    3.97 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/articles.pivoting-to-salesforce-NzHIWTv6.js                [39m[1m[2m    3.99 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/index-KMaGWkd7.js                                          [39m[1m[2m   18.05 kB[22m[1m[22m
+[2mbuild/server/[22m[36massets/server-build-Cr64Ddw9.js                                   [39m[1m[33m  580.47 kB[39m[22m
+
+[32mΓ£ô[39m 1 asset moved from Remix server build to client assets.
+[2mbuild\client\assets\server-build-Dvlhqfg-.css[22m
+
+[32mΓ£ô built in 3.56s[39m
+
+=== 5. GIT STATUS --SHORT ===
