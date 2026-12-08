@@ -13,14 +13,16 @@ import javaDevelopmentEnvironmentCert from '~/assets/certificates/java-foundatio
 import javaConceptsFeaturesCert from '~/assets/certificates/java-foundations-java-concepts-and-features.pdf';
 import javaOperatorsCert from '~/assets/certificates/java-foundations-java-operators.pdf';
 import harnessEngineeringCapstoneCert from '~/assets/certificates/Harness-Engineering-Capstone-Jules-Lee.pdf';
+import boundedAutonomyCert from '~/assets/certificates/Bounded-Autonomy-and-Guardrails-Jules-Lee.pdf';
 
 export const certificatesData = [
   {
-    title: 'Harness Engineering Capstone',
+    title: 'Harness Engineering and Guardrails',
     issuer: 'Udacity',
-    description: 'Capstone certificate in Harness Engineering, issued by Udacity.',
+    description: 'Two Udacity certificates on harness engineering and on keeping Claude and Claude Code within bounded autonomy and guardrails.',
     documents: [
-      { title: 'View certificate PDF', file: harnessEngineeringCapstoneCert },
+      { title: 'Harness Engineering Capstone', file: harnessEngineeringCapstoneCert },
+      { title: 'Bounded Autonomy and Guardrails', file: boundedAutonomyCert },
     ],
   },
   {
