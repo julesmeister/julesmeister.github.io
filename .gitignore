@@ -13,3 +13,6 @@ storybook-static
 build/github-pages/
 vite.config.*.timestamp-*.mjs
 vite.config.js.timestamp-*.mjs
+
+# Local implementation backups and logs
+.tmp/
