@@ -170,11 +170,15 @@
 }
 
 .screenImage {
+  /* Auto size capped on both axes keeps the real aspect ratio when the
+     overview squeezes its screens, instead of letterboxing them. */
   min-height: 0;
   max-width: 100%;
+  max-height: 100%;
   display: block;
   width: auto;
-  height: 100%;
+  height: auto;
+  align-self: center;
   justify-self: center;
   object-fit: contain;
   border: 1px solid var(--catalogRule);
