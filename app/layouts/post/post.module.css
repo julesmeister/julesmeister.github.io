@@ -534,6 +534,10 @@
     & > * {
       grid-column: auto;
     }
+
+    & > :first-child {
+      margin-top: 0;
+    }
   }
 
   @media (--mediaMobile) {
@@ -585,7 +589,10 @@
       align-self: center;
     }
 
-    .systemName,
+    .systemName {
+      display: none;
+    }
+
     .systemMeta {
       grid-column: 2;
       justify-self: end;
