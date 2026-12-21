@@ -1,11 +1,11 @@
 .projects {
-  padding: clamp(4rem, 9vw, 7rem) var(--spaceOuter);
+  padding: clamp(1.25rem, 5dvh, clamp(4rem, 9vw, 7rem)) var(--spaceOuter);
   border-top: 1px solid color-mix(in lab, var(--text) 16%, transparent);
 }
 
 .sectionHeading {
   max-width: 1000px;
-  margin: 0 auto var(--space2XL);
+  margin: 0 auto clamp(1rem, 3dvh, var(--space2XL));
   text-align: left;
 
   & h2 {
@@ -35,9 +35,9 @@
 
 .carousel {
   --project-stack-card-width: min(28rem, 56vw);
-  --project-stack-card-height: clamp(28rem, 38vw, 30rem);
+  --project-stack-card-height: clamp(23.5rem, min(38vw, calc(100dvh - 21rem)), 30rem);
   --project-stack-side-space: clamp(4rem, 11vw, 9rem);
-  --project-stack-bottom-space: clamp(2.25rem, 4vw, 3rem);
+  --project-stack-bottom-space: clamp(1rem, 3dvh, 3rem);
 
   max-width: 1000px;
   margin: 0 auto;
@@ -155,7 +155,8 @@
   width: 100%;
   aspect-ratio: 2.2;
   overflow: hidden;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-height: 7rem;
   border-bottom: 1px solid color-mix(in lab, var(--text) 20%, transparent);
   background: var(--background);
 
@@ -168,7 +169,7 @@
 
 .phoneCardImage {
   height: clamp(8rem, 36vw, 11.5rem);
-  flex: 0 0 clamp(8rem, 36vw, 11.5rem);
+  flex: 0 1 clamp(8rem, 36vw, 11.5rem);
   aspect-ratio: auto;
   display: grid;
   place-items: center;
@@ -375,7 +376,7 @@
 
 .carouselControls {
   width: var(--project-stack-card-width);
-  margin: var(--spaceL) auto 0;
+  margin: clamp(var(--spaceS), 2dvh, var(--spaceL)) auto 0;
   display: flex;
   align-items: center;
   justify-content: space-between;

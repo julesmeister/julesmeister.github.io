@@ -65,7 +65,17 @@ export type TextSection = {
   blocks?: TextBlock[];
 };
 
+export type CodeSection = {
+  id: string;
+  type: 'code';
+  heading: string;
+  paragraphs?: string[];
+  code: string;
+  language?: string;
+};
+
 export type ProjectSection =
+  | CodeSection
   | TimelineSection
   | FeatureSection
   | ImageTextSection
