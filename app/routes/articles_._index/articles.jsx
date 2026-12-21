@@ -67,7 +67,7 @@ function ArticlesPost({ slug, frontmatter, timecode, index }) {
             <Divider notchWidth="64px" notchHeight="8px" />
             {dateTime}
           </div>
-          <Heading as="h2" level={featured ? 2 : 4}>
+          <Heading as="h2" level={featured ? 2 : 4} id={featured ? 'featured-article-title' : undefined}>
             {title}
           </Heading>
           <Text size={featured ? 'l' : 's'} as="p">

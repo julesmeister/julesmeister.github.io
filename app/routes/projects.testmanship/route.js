@@ -1,1 +1,1 @@
-export { Testmanship as default, meta } from './testmanship';
+export { Testmanship as default, meta } from './testmanship.page';

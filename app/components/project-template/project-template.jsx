@@ -9,7 +9,7 @@ import { useProjectPage } from '~/hooks/use-project-page';
 import { useProjectImageViewer } from '~/hooks/use-project-image-viewer';
 import { baseMeta } from '~/utils/meta';
 import { ProjectImageViewer } from './project-image-viewer';
-import { ProjectSections } from './project-sections';
+import { ProjectCatalog } from './project-catalog';
 
 const defaultSectionNames = ['header', 'intro', 'details'];
 
@@ -22,6 +22,7 @@ export const ProjectTemplate = ({
   description,
   roles,
   url,
+  linkLabel,
   secondaryUrl,
   secondaryLinkLabel,
   pdfUrl,
@@ -57,6 +58,22 @@ export const ProjectTemplate = ({
   return (
     <Fragment>
       <ProjectContainer className={className} style={themeStyles}>
+        {sections ? (
+          <ProjectCatalog
+            title={title}
+            description={description}
+            roles={roles}
+            url={url}
+            linkLabel={linkLabel}
+            secondaryUrl={secondaryUrl}
+            secondaryLinkLabel={secondaryLinkLabel}
+            pdfUrl={pdfUrl}
+            pdfLinkLabel={pdfLinkLabel}
+            sections={sections}
+            getImageHandlers={sectionImageHandlers}
+          />
+        ) : (
+          <>
         {backgroundImage && (
           <ProjectBackground
             src={backgroundImage}
@@ -81,15 +98,11 @@ export const ProjectTemplate = ({
         />
         
         {/* Render children with section refs passed down */}
-        {sections ? (
-          <ProjectSections
-            sections={sections}
-            sectionRefs={sectionRefs}
-            getImageHandlers={sectionImageHandlers}
-          />
-        ) : typeof children === 'function' ? (
+        {typeof children === 'function' ? (
           children({ sectionRefs, visibleSections, currentSectionIndex })
         ) : children}
+          </>
+        )}
       </ProjectContainer>
       {imageViewerEnabled && (
         <ProjectImageViewer {...imageViewer} />

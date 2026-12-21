@@ -8,9 +8,20 @@ import { Children } from 'react';
 import styles from './post-markdown.module.css';
 import { Link as RouterLink } from '@remix-run/react';
 
-const PostHeadingLink = ({ id }) => {
+const textOf = node =>
+  Children.toArray(node)
+    .map(child => (typeof child === 'string' ? child : textOf(child?.props?.children)))
+    .join('');
+
+const PostHeadingLink = ({ id, children }) => {
+  const label = textOf(children).trim();
+
   return (
-    <RouterLink className={styles.headingLink} to={`#${id}`} aria-label="Link to heading">
+    <RouterLink
+      className={styles.headingLink}
+      to={`#${id}`}
+      aria-label={label ? `Link to section: ${label}` : 'Link to this section'}
+    >
       <Icon icon="link" />
     </RouterLink>
   );
@@ -18,28 +29,28 @@ const PostHeadingLink = ({ id }) => {
 
 const PostH1 = ({ children, id, ...rest }) => (
   <Heading className={styles.heading} id={id} level={2} as="h1" {...rest}>
-    <PostHeadingLink id={id} />
+    <PostHeadingLink id={id}>{children}</PostHeadingLink>
     {children}
   </Heading>
 );
 
 const PostH2 = ({ children, id, ...rest }) => (
   <Heading className={styles.heading} id={id} level={3} as="h2" {...rest}>
-    <PostHeadingLink id={id} />
+    <PostHeadingLink id={id}>{children}</PostHeadingLink>
     {children}
   </Heading>
 );
 
 const PostH3 = ({ children, id, ...rest }) => (
   <Heading className={styles.heading} id={id} level={4} as="h3" {...rest}>
-    <PostHeadingLink id={id} />
+    <PostHeadingLink id={id}>{children}</PostHeadingLink>
     {children}
   </Heading>
 );
 
 const PostH4 = ({ children, id, ...rest }) => (
   <Heading className={styles.heading} id={id} level={5} as="h4" {...rest}>
-    <PostHeadingLink id={id} />
+    <PostHeadingLink id={id}>{children}</PostHeadingLink>
     {children}
   </Heading>
 );

@@ -1,1 +1,1 @@
-export { Slice as default, meta } from './cTrader';
+export { Slice as default, meta } from './cTrader.page';

@@ -21,7 +21,10 @@
     position: absolute;
     top: 0.6em;
     transform: translate(-100%, -50%);
-    padding: var(--spaceS);
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
     opacity: 0;
     transition: opacity var(--durationS) ease;
 
@@ -30,9 +33,6 @@
       opacity: 1;
     }
 
-    @media (--mediaMobile) {
-      padding: 0;
-    }
   }
 
   .paragraph,
@@ -187,8 +187,13 @@
   .list {
     color: var(--textBody);
     font-family: var(--monoFontStack);
+    max-width: 70ch;
     font-size: var(--fontSizeBodyS);
     line-height: 1.75;
+
+    @media (--mediaMobile) {
+      font-size: max(1rem, var(--fontSizeBodyS));
+    }
   }
 
   .image {
