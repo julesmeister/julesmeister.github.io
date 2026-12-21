@@ -610,3 +610,14 @@
     }
   }
 }
+
+/* Fit v2: header scales with the screen so the article starts in the first view */
+.post .header { padding-top: clamp(1rem, 5dvh, 4rem); padding-bottom: clamp(0.75rem, 2.5dvh, var(--space2XL)); }
+.post .headerText { padding: clamp(1rem, 2.4vw, 2rem); gap: clamp(0.5rem, 1.8dvh, var(--spaceL)); }
+.post .title { max-width: 32ch; font-size: clamp(1.6rem, 1rem + 2vw, 2.75rem); }
+.post .abstract { max-width: 68ch; font-size: clamp(var(--fontSizeBodyS), 0.85rem + 0.3vw, var(--fontSizeBodyM)); }
+.post .banner { aspect-ratio: auto; height: clamp(4.5rem, 14dvh, 9rem); }
+.post .wrapper { padding-top: 0; }
+@media (max-height: 760px) and (min-width: 769px) {
+  .post .continueLink, .post .timecode { padding-block: var(--spaceS); }
+}
