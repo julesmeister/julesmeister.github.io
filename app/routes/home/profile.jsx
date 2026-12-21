@@ -157,9 +157,10 @@ const ProfileText = ({ visible, titleId }) => (
       size="l"
       as="p"
     >
-      I'm currently training at Accenture in Angular and Java Spring Boot,
-      strengthening my fundamentals and broadening my perspective through the
-      collaborative, systems-minded reality of corporate software development.
+      I'm now at Accenture, where I maintain a mobile project in Android Studio
+      and Xcode. After training in Angular and Java Spring Boot, I'm applying
+      those fundamentals to the collaborative, systems-minded reality of
+      corporate software development.
     </Text>
   </>
 );
