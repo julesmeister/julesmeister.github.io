@@ -1,1 +1,1 @@
-export { Airline as default, meta } from './airline';
+export { Airline as default, meta } from './airline.page';

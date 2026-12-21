@@ -1,1 +1,1 @@
-export { OrbitAndChill as default, meta } from './orbitandchill';
+export { OrbitAndChill as default, meta } from './orbitandchill.page';
