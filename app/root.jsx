@@ -21,10 +21,14 @@ import { Navbar } from '~/layouts/navbar';
 import { Progress } from '~/components/progress';
 import config from '~/config.json';
 import styles from './root.module.css';
-import './reset.module.css';
-import './global.module.css';
+// Global styles are plain CSS loaded as links: a bare side-effect import of a
+// CSS module is tree-shaken by the current Vite/Remix build.
+import resetCss from './reset.css?url';
+import globalCss from './global.css?url';
 
 export const links = () => [
+  { rel: 'stylesheet', href: resetCss },
+  { rel: 'stylesheet', href: globalCss },
   {
     rel: 'preload',
     href: GothamMedium,

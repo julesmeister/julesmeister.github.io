@@ -798,7 +798,7 @@ Use those shared layout classes for grids, columns, sidebars, and captions inste
 ```
 
 ### CSS Variables Reference
-The portfolio uses these CSS variables (from `global.module.css`):
+The portfolio uses these CSS variables (from `global.css`):
 
 **Spacing**: `--spaceS`, `--spaceM`, `--spaceL`, `--spaceXL`, `--space2XL`, `--space3XL`, `--space4XL`
 
@@ -1007,7 +1007,7 @@ sizes={`(max-width: ${media.mobile}px) 90vw, (max-width: ${media.tablet}px) 70vw
 - **Shared Components**: `app/components/`
 - **Utilities**: `app/utils/project-helpers.js`
 - **Hooks**: `app/hooks/use-project-page.js`, `app/hooks/use-magnifier.js`
-- **Global Styles**: `app/global.module.css`
+- **Global Styles**: `app/global.css`
 - **Example Projects**: All projects in `app/routes/projects.*/`
 
 ### Other Page Types
