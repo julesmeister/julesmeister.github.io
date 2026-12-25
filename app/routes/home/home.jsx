@@ -68,6 +68,7 @@ const experienceItems = [
       'Built three Android apps in Kotlin with Jetpack Compose.',
       'Maintain a client project on iOS and Android: fix bugs and monitor CloudWatch logs.',
       'Gained hands-on Angular experience with TypeScript and RxJS, building an end-to-end project with an Angular frontend on S3 + CloudFront.',
+      'Worked in an agile team with code reviews and Git workflows.',
     ],
   },
   {
