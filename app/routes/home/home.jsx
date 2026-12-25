@@ -66,8 +66,7 @@ const experienceItems = [
     dates: 'July 2026 - Present',
     details: [
       'Built three Android apps in Kotlin with Jetpack Compose.',
-      'Maintain a client project on iOS and Android: fix bugs, monitor CloudWatch logs, and submit them to the client.',
-      'Ran all of their backend on AWS, with each service containerized using Docker and deployed through ECR and ECS Fargate.',
+      'Maintain a client project on iOS and Android: fix bugs and monitor CloudWatch logs.',
       'Gained hands-on Angular experience with TypeScript and RxJS, building an end-to-end project with an Angular frontend on S3 + CloudFront.',
     ],
   },
