@@ -61,13 +61,14 @@ const SectionHeading = ({ id, eyebrow, title, description }) => (
 
 const experienceItems = [
   {
-    title: 'Android Developer',
-    organization: 'Accenture, Mandaluyong City',
+    title: 'Mobile Developer',
+    organization: 'Accenture, Manila',
     dates: 'July 2026 - Present',
     details: [
-      'Completed hands-on Angular training through coding exercises, assessments, and application projects.',
-      'Built Contact Management and Inventory Manager applications with Angular, TypeScript, Angular Material, RxJS, Signals, Reactive Forms, Routing, and JSON Server.',
-      'Applied CRUD, validation, responsive layouts, route guards, lazy loading, dependency injection, and service-based architecture.',
+      'Built three Android apps in Kotlin with Jetpack Compose.',
+      'Maintain a client project on iOS and Android: fix bugs, monitor CloudWatch logs, and submit them to the client.',
+      'Ran all of their backend on AWS, with each service containerized using Docker and deployed through ECR and ECS Fargate.',
+      'Gained hands-on Angular experience with TypeScript and RxJS, building an end-to-end project with an Angular frontend on S3 + CloudFront.',
     ],
   },
   {
@@ -75,23 +76,23 @@ const experienceItems = [
     organization: 'Serenity Pension Inn, Zamboanga City',
     dates: 'January 2019 - June 2026',
     details: [
-      'Developed and maintained an internal business system with Kotlin, Firebase, and Firestore.',
-      'Implemented authentication, role-based access, CRUD, PDF reporting, and sales-trend monitoring.',
-      'Managed staff coordination, procurement, inventory, financial reconciliation, payroll, and sales audits.',
+      'Developed and maintained an internal business management system using Kotlin and Firestore.',
+      'Implemented authentication, role-based access, CRUD operations, PDF reporting, and sales trend monitoring for daily operations.',
+      'Manage staff coordination, procurement, inventory, financial reconciliation, payroll, and sales record auditing.',
     ],
   },
   {
     title: 'Temporary German Language Instructor',
     organization: 'Volant Academy, Silang, Cavite',
     dates: 'September 2022 - October 2022',
-    details: ['Taught German at the A1 proficiency level.'],
+    details: ['Interim instructor specializing in teaching German at the A1 proficiency level.'],
   },
   {
     title: 'iOS Developer Intern',
     organization: '4k Software under UKLWD LTD., Baguio City',
     dates: 'January 2016 - July 2016',
     details: [
-      'Contributed to an MVP for iOS after the team shifted focus from a Laravel backend.',
+      'Developed an iOS MVP after the team shifted from a shared Laravel backend to device-specific prototypes.',
     ],
   },
 ];
